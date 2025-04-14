@@ -233,10 +233,8 @@ namespace ScreenRecorder
                         if (!System.IO.File.Exists(filePath))
                         {
                             /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
-                            var videoCodec = AppConfig.Instance.AdvancedSettings ?
-                                AppConfig.Instance.SelectedRecordVideoCodec : MediaEncoder.VideoCodec.H264;
-                            var audioCodec = AppConfig.Instance.AdvancedSettings ?
-                                AppConfig.Instance.SelectedRecordAudioCodec : MediaEncoder.AudioCodec.Aac;
+                            var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
+                            var audioCodec =  AppConfig.Instance.SelectedRecordAudioCodec;
                             var displayDeviceName = o is string target ? target : AppConfig.Instance.ScreenCaptureMonitor;
                             var region = new Rect(0, 0, double.MaxValue, double.MaxValue);
 

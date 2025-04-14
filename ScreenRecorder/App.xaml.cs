@@ -26,11 +26,9 @@ namespace ScreenRecorder
                     AppManager.Instance.Initialize();
                     AppConfig.Instance.WhenChanged(() =>
                     {
-                        VideoClockEvent.Framerate = AppConfig.Instance.AdvancedSettings ?
-                            AppConfig.Instance.SelectedRecordFrameRate : 60;
+                        VideoClockEvent.Framerate = AppConfig.Instance.SelectedRecordFrameRate;
                     },
-                    nameof(AppConfig.SelectedRecordFrameRate),
-                    nameof(AppConfig.AdvancedSettings));
+                    nameof(AppConfig.SelectedRecordFrameRate));
 
                     base.OnStartup(e);
                 }

@@ -29,9 +29,8 @@ namespace ScreenRecorder
             source.AddHook(new HwndSourceHook(WndProc));
             _windowHandle = source.Handle;
 
-            // 자기 자신은 캡쳐가 안 되도록 하기 위해 사용
             // https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity
-            AppManager.Instance.ScreenEncoder.EncoderFirstStarting += (_, __) => UpdateWindowDisplayedOnlyMonitor(AppConfig.Instance.ExcludeFromCapture);
+            AppManager.Instance.ScreenEncoder.EncoderFirstStarting += (_, __) => UpdateWindowDisplayedOnlyMonitor(true);
             AppManager.Instance.ScreenEncoder.EncoderStopped += (_, __) => UpdateWindowDisplayedOnlyMonitor(false);
         }
 

@@ -41,7 +41,7 @@ namespace ScreenRecorder.Behaviors
                     IntPtr popupWindowHandle = popup.GetPopupWindowHandle();
                     if (popupWindowHandle != IntPtr.Zero)
                     {
-                        var excludeFromCapture = AppManager.Instance.ScreenEncoder.IsStarted && AppConfig.Instance.ExcludeFromCapture;
+                        var excludeFromCapture = AppManager.Instance.ScreenEncoder.IsStarted;
 
                         var isWindowDisplayedOnlyMonitor = Utils.IsWindowDisplayedOnlyMonitor(popupWindowHandle);
                         if (excludeFromCapture != isWindowDisplayedOnlyMonitor)

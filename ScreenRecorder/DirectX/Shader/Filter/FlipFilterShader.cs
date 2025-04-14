@@ -16,7 +16,6 @@ namespace ScreenRecorder.DirectX.Shader.Filter
             InitializeShader(device);
         }
 
-        #endregion
 
         #region Properties
 

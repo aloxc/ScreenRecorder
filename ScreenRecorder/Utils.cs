@@ -43,11 +43,11 @@ namespace ScreenRecorder
 
             if (VideoClockEvent.Framerate >= 100)
             {
-                return $"{hour:00}:{minute:00}:{second:00}.{frames:000}";
+                return $"{hour:00}:{minute:00}:{second:00}";
             }
             else
             {
-                return $"{hour:00}:{minute:00}:{second:00}.{frames:00}";
+                return $"{hour:00}:{minute:00}:{second:00}";
             }
         }
 

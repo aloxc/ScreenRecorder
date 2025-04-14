@@ -9,7 +9,6 @@ namespace ScreenRecorder
 {
     public sealed class AppConfig : NotifyPropertyBase, IConfigFile, IDisposable
     {
-        #region Constructors
 
         private static volatile AppConfig _instance;
         private static readonly object SyncRoot = new object();
@@ -57,11 +56,6 @@ namespace ScreenRecorder
             };
         }
 
-        #endregion
-
-
-        #region IConfigFile
-
         public void Save(string filePath)
         {
             lock (_syncObject)
@@ -69,10 +63,6 @@ namespace ScreenRecorder
                 var config = new Dictionary<string, string>();
                 config.Add(nameof(ScreenCaptureMonitor), ScreenCaptureMonitor);
                 config.Add(nameof(ScreenCaptureCursorVisible), ScreenCaptureCursorVisible.ToString());
-
-                config.Add(nameof(AdvancedSettings), AdvancedSettings.ToString());
-
-                config.Add(nameof(ExcludeFromCapture), ExcludeFromCapture.ToString());
 
                 config.Add(nameof(SelectedRecordFormat), SelectedRecordFormat);
                 config.Add(nameof(SelectedRecordVideoCodec), Enum.GetName(typeof(VideoCodec), SelectedRecordVideoCodec));
@@ -104,11 +94,6 @@ namespace ScreenRecorder
                 {
                     ScreenCaptureMonitor = Config.Config.GetString(config, nameof(ScreenCaptureMonitor), CaptureTarget.PrimaryCaptureTargetDeviceName);
                     ScreenCaptureCursorVisible = Config.Config.GetBool(config, nameof(ScreenCaptureCursorVisible), true);
-
-                    AdvancedSettings = Config.Config.GetBool(config, nameof(AdvancedSettings), false);
-
-                    ExcludeFromCapture = Config.Config.GetBool(config, nameof(ExcludeFromCapture), true);
-
                     SelectedRecordFormat = Config.Config.GetString(config, nameof(SelectedRecordFormat), "mp4");
                     SelectedRecordVideoCodec = Config.Config.GetEnum<VideoCodec>(config, nameof(SelectedRecordVideoCodec), VideoCodec.H264);
                     SelectedRecordAudioCodec = Config.Config.GetEnum<AudioCodec>(config, nameof(SelectedRecordAudioCodec), AudioCodec.Aac);
@@ -138,10 +123,6 @@ namespace ScreenRecorder
             ScreenCaptureMonitor = CaptureTarget.PrimaryCaptureTargetDeviceName;
             ScreenCaptureCursorVisible = true;
 
-            AdvancedSettings = false;
-
-            ExcludeFromCapture = true;
-
             SelectedRecordFormat = "mp4";
             SelectedRecordVideoCodec = VideoCodec.H264;
             SelectedRecordAudioCodec = AudioCodec.Aac;
@@ -150,16 +131,10 @@ namespace ScreenRecorder
             SelectedRecordFrameRate = 60;
             RecordDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
             RegionSelectionMode = RegionSelectionMode.UserRegion;
-
             RecordMicrophone = false;
         }
 
-        #endregion
 
-
-        #region Properties
-
-        #region Window
         private double _windowLeft;
         public double WindowLeft
         {
@@ -173,10 +148,8 @@ namespace ScreenRecorder
             get => Math.Max(0, _windowTop);
             set => SetProperty(ref _windowTop, value);
         }
-        #endregion
 
 
-        #region Record
 
         private string _selectedRecordFormat;
 
@@ -330,20 +303,6 @@ namespace ScreenRecorder
             set => SetProperty(ref _regionSelectionMode, value);
         }
 
-
-        private bool _excludeFromCapture;
-
-        public bool ExcludeFromCapture
-        {
-            get => _excludeFromCapture;
-            set => SetProperty(ref _excludeFromCapture, value);
-        }
-
-        #endregion
-
-
-        #region ScreenCapture
-
         private string _screenCaptureMonitor;
 
         public string ScreenCaptureMonitor
@@ -361,10 +320,8 @@ namespace ScreenRecorder
             set => SetProperty(ref _screenCaptureCursorVisible, value);
         }
 
-        #endregion
 
 
-        #region Audio
 
         private bool _recordMicrophone;
 
@@ -374,20 +331,9 @@ namespace ScreenRecorder
             set => SetProperty(ref _recordMicrophone, value);
         }
 
-        #endregion
-
-        private bool _advancedSettings;
-
-        public bool AdvancedSettings
-        {
-            get => _advancedSettings;
-            set => SetProperty(ref _advancedSettings, value);
-        }
-
-        #endregion
 
 
-        #region Helpers
+
 
         private void Validation()
         {
@@ -433,6 +379,5 @@ namespace ScreenRecorder
             catch { }
         }
 
-        #endregion
     }
 }
