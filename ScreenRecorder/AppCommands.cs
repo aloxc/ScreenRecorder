@@ -192,7 +192,6 @@ namespace ScreenRecorder
         private DelegateCommand _openFolderInWindowExplorerCommand;
         private DelegateCommand _openRecordDirecotryCommand;
         private DelegateCommand _selectRecordDirectory;
-        private DelegateCommand _openShortcutSettingsCommand;
         private DelegateCommand _windowCloseCommand;
 
         #endregion
@@ -385,25 +384,6 @@ namespace ScreenRecorder
 
         #endregion
 
-        #region Shortcut Commands
-
-        public DelegateCommand OpenShortcutSettingsCommand => _openShortcutSettingsCommand ??
-            (_openShortcutSettingsCommand = new DelegateCommand(o =>
-            {
-                try
-                {
-                    Shortcut.GlobalHotKey.PassthroughGlobalHotKey = true;
-                    Shortcut.ShortcutEditorWindow shortcutEditorWindow = new Shortcut.ShortcutEditorWindow();
-                    shortcutEditorWindow.Owner = Application.Current.MainWindow;
-                    shortcutEditorWindow.ShowDialog();
-                }
-                finally
-                {
-                    Shortcut.GlobalHotKey.PassthroughGlobalHotKey = false;
-                }
-            }));
-
-        #endregion
 
         #region Window Commands
 
