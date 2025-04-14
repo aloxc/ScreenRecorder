@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Controls;
+using ScreenRecorder.Region;
 
 namespace ScreenRecorder
 {
@@ -16,5 +17,23 @@ namespace ScreenRecorder
         {
             InitializeComponent();
         }
+        void ShowHideMainWindow(object Sender, RoutedEventArgs Args)
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                Hide();
+            }
+            else
+            {
+                if (IsVisible)
+                {
+                    WindowState = WindowState.Normal;
+                }
+                Show();
+                Activate();
+            }
+        }
+        void MenuExit_Click(object Sender, RoutedEventArgs Args) => Close();
+
     }
 }

@@ -193,6 +193,7 @@ namespace ScreenRecorder
         private DelegateCommand _openRecordDirecotryCommand;
         private DelegateCommand _selectRecordDirectory;
         private DelegateCommand _windowCloseCommand;
+        private DelegateCommand _windowExpandCommand;
 
         #endregion
 
@@ -393,6 +394,14 @@ namespace ScreenRecorder
                 if (o is Window window)
                 {
                     window.Close();
+                }
+            }, o => o is Window));
+        public DelegateCommand WindowExpandCommand => _windowExpandCommand ??
+            (_windowCloseCommand = new DelegateCommand(o =>
+            {
+                if (o is Window window)
+                {
+                    window.Hide();
                 }
             }, o => o is Window));
 

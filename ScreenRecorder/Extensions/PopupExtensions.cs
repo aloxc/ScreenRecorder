@@ -8,6 +8,7 @@ namespace ScreenRecorder.Extensions
 {
     public static class PopupExtensions
     {
+
         /// <summary>
         /// Obtain the handle of the window used by the pop-up control
         /// It is recommended for use in the OnOpen Event Handler. The handle value changes each time the corresponding event is called.

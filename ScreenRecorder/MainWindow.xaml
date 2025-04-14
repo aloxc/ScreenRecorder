@@ -9,6 +9,7 @@
     xmlns:mediaEncoder="clr-namespace:MediaEncoder;assembly=MediaEncoder"
     xmlns:properties="clr-namespace:ScreenRecorder.Properties"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:tb="http://www.hardcodet.net/taskbar"
     Title=""
     Height="72"
     MinWidth="240"
@@ -214,7 +215,6 @@
         </DataTemplate>
 
     </Window.Resources>
-
     <Border
         behaviors:DragMoveBehavior.IsActivated="True"
         Background="{StaticResource DarkGrayBrush}"
@@ -225,6 +225,27 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
+            <tb:TaskbarIcon
+                x:Name="AppTaskbarIcon"
+                IconSource="./icon.ico"
+                MenuActivation="RightClick"
+                ToolTipText="屏幕录像机"
+                TrayMouseDoubleClick="ShowHideMainWindow">
+                <tb:TaskbarIcon.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem
+                            Click="ShowHideMainWindow"
+                            FontSize="15"
+                            Foreground="Black"
+                            Header="隐藏|显示屏幕录像机(Alt+H)" />
+                        <MenuItem
+                            Click="MenuExit_Click"
+                            FontSize="15"
+                            Foreground="Black"
+                            Header="退出(Alt+C)" />
+                    </ContextMenu>
+                </tb:TaskbarIcon.ContextMenu>
+            </tb:TaskbarIcon>
             <Border
                 Grid.Column="0"
                 Margin="5,5,3,5"
@@ -462,6 +483,7 @@
 
             <Grid Grid.Column="1" Margin="0,5,3,5">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
@@ -789,7 +811,16 @@
                         </Border>
                     </Popup>
                 </Grid>
-
+                <Button
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Margin="3"
+                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=WindowExpandCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                    Content="{StaticResource Icon_Expand}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="{x:Static properties:Resources.Hide}" />
             </Grid>
         </Grid>
     </Border>

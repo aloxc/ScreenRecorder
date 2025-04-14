@@ -277,6 +277,15 @@ namespace ScreenRecorder.Properties {
         }
         
         /// <summary>
+        ///   查找类似 隐藏窗口(Alt+H) 的本地化字符串。
+        /// </summary>
+        public static string Hide {
+            get {
+                return ResourceManager.GetString("Hide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Include app from capture. 的本地化字符串。
         /// </summary>
         public static string IncludeAppFromCapture {
@@ -376,7 +385,7 @@ namespace ScreenRecorder.Properties {
         }
         
         /// <summary>
-        ///   查找类似 点击录屏 的本地化字符串。
+        ///   查找类似 点击录屏(F3) 的本地化字符串。
         /// </summary>
         public static string StartRecording {
             get {
@@ -385,7 +394,7 @@ namespace ScreenRecorder.Properties {
         }
         
         /// <summary>
-        ///   查找类似 停止录屏 的本地化字符串。
+        ///   查找类似 停止录屏(F3) 的本地化字符串。
         /// </summary>
         public static string StopRecording {
             get {
