@@ -9,7 +9,7 @@ namespace ScreenRecorder.DirectX.Shader.Filter
 {
     public class FlipFilterShader : NotifyPropertyBase, IFilterShader
     {
-        #region Constructor
+        // Constructor
 
         public FlipFilterShader(Device device)
         {
