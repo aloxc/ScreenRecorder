@@ -376,7 +376,7 @@ namespace ScreenRecorder
         
         
         public DelegateCommand WindowExpandCommand => _windowExpandCommand ??
-            (_windowCloseCommand = new DelegateCommand(o =>
+            (_windowExpandCommand = new DelegateCommand(o =>
             {
                 if (o is Window window)
                 {

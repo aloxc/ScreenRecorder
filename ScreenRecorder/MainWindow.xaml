@@ -10,7 +10,7 @@
     xmlns:properties="clr-namespace:ScreenRecorder.Properties"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:tb="http://www.hardcodet.net/taskbar"
-    Title=""
+    Title="屏幕录像机"
     Height="72"
     MinWidth="240"
     AllowsTransparency="False"
