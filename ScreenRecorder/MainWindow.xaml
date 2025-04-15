@@ -260,106 +260,98 @@
                             Grid.Column="0"
                             Margin="0,0,2,0"
                             Orientation="Horizontal">
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d1}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d2}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                BorderBrush="SpringGreen"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d3}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d4}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="框选区域"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d5}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d6}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d7}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d8}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
-                            <Button
-                                Width="20"
-                                Height="20"
-                                Margin="1,0,1,0"
-                                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
-                                CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
-                                Content="{StaticResource Icon_d9}"
-                                Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
+                            <StackPanel Name="RegionButtonContainer" Orientation="Horizontal">
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d1}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d2}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d3}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d4}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="框选区域" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d5}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d6}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d7}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d8}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                <Button
+                                    Width="20"
+                                    Height="20"
+                                    Margin="1,0,1,0"
+                                    behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=ChangeConfigCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                    Content="{StaticResource Icon_d9}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                            </StackPanel>
                             <Button
                                 Width="20"
                                 Height="20"
@@ -368,9 +360,9 @@
                                 Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
                                 CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
                                 Content="{StaticResource Icon_CursorClick}"
+                                IsEnabled="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}"
                                 Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
-                                Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
+                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
                             <Button
                                 Width="20"
                                 Height="20"

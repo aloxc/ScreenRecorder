@@ -1,12 +1,17 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using GalaSoft.MvvmLight.Command;
 using ScreenRecorder.Command;
 using ScreenRecorder.Encoder;
+using ScreenRecorder.Properties;
+using ScreenRecorder.Rename;
 
 namespace ScreenRecorder
 {
@@ -14,7 +19,8 @@ namespace ScreenRecorder
     {
         private static volatile AppCommands _instance;
         private static readonly object SyncRoot = new object();
-
+        private static System.Windows.Media.Brush RedBrush = System.Windows.Media.Brushes.Red;
+        private static System.Windows.Media.Brush DarkGrayBrush = System.Windows.Media.Brushes.DarkGray;
         public static AppCommands Instance
         {
             get
@@ -59,14 +65,108 @@ namespace ScreenRecorder
         private ICommand _openFileCommand;
         private ICommand _deleteVideoCommand;
         public ICommand DeleteVideoCommand =>
-            _deleteVideoCommand ?? (_deleteVideoCommand = new RelayCommand<object>(o => { }));
+            _deleteVideoCommand ?? (_deleteVideoCommand = new RelayCommand<object>(o => {
+                if (
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                        || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
+                        || AppManager.Instance.FileName == null
+                        || AppManager.Instance.FileName.Length == 0
+                    )
+                {
+                    return;
+                }
+                FileInfo file = new FileInfo(AppManager.Instance.FileName);
+                if (!file.Exists)
+                {
+                    return;
+                }
+                File.Delete(AppManager.Instance.FileName);
+                AppManager.Instance.FileName = string.Empty;
+
+            }));
         public ICommand OpenFileCommand =>
-            _openFileCommand ?? (_openFileCommand = new RelayCommand<object>(o => { }));
+            _openFileCommand ?? (_openFileCommand = new RelayCommand<object>(o => {
+                if (
+                            AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                            || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
+                            || AppManager.Instance.FileName == null
+                            || AppManager.Instance.FileName.Length == 0
+                        )
+                {
+                    return;
+                }
+                FileInfo file = new FileInfo(AppManager.Instance.FileName);
+                if (!file.Exists)
+                {
+                    MessageBox.Show("文件已被删除", "无法播放");
+                    return;
+                }
+                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName);
+            }));
 
         public ICommand ChangeConfigCommand =>
-            _changeConfigCommand ?? (_changeConfigCommand = new RelayCommand<object>(o => { }));
+            _changeConfigCommand ?? (_changeConfigCommand = new RelayCommand<object>(param => {
+                int _region = 1;
+                var children = MainWindow.Instance.RegionButtonContainer.Children;
+                if (param is Button btn)
+                {
+                    for (int i = 0; i < children.Count; i++)
+                    {
+                        if (children[i] is Button btn2)
+                        {
+                            if (btn2 == btn)
+                            {
+                                _region = i + 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+                else if (param is int region)
+                {
+                    _region = region;
+                }
+                if (
+                    AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start
+                    || AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Pause
+                )
+                {
+                    return;
+                }
+                foreach (var child in children)
+                {
+                    ((child as Button).Content as System.Windows.Shapes.Path).Fill = DarkGrayBrush;
+                }
+                ((children[_region - 1] as Button).Content as System.Windows.Shapes.Path).Fill = RedBrush;
+                //Settings.Instance.CurrentRegion = _region;
+                //Setting.Region pos = Settings.Instance.Regions[Settings.Instance.CurrentRegion - 1];
+                //RegionSelectorViewModel.Instance.SetRegion();
+                //double widthDip = _regionSelectorViewModel.WidthDip;
+                //double topDip = _regionSelectorViewModel.TopDip;
+                //double heightDip = _regionSelectorViewModel.HeightDip;
+                //double leftDip = _regionSelectorViewModel.LeftDip;
+                //double top = topDip - 27;
+                //if (top < 10)
+                //{
+                //    top = topDip + heightDip + 2;
+                //}
+                //MainWindow.Instance.Left = leftDip;
+                //MainWindow.Instance.Top = top;
+
+            }));
         public ICommand OpenRenameWindowCommand =>
-            _openRenameWindowCommand ?? (_openRenameWindowCommand = new RelayCommand<object>(o => { }));
+            _openRenameWindowCommand ?? (_openRenameWindowCommand = new RelayCommand<object>(o => {
+                if (
+                                AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                                || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
+                                || AppManager.Instance.FileName == null
+                                || AppManager.Instance.FileName.Length == 0
+                            )
+                {
+                    return;
+                }
+                RenameWindow.ShowInstance();
+            }));
         public ICommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (

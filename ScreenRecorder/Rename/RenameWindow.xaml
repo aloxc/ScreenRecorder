@@ -9,60 +9,62 @@
     xmlns:properties="clr-namespace:ScreenRecorder.Properties"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     Title="重命名"
-    Width="{Binding Source={StaticResource settingWidth}}"
-    Height="50"
+    Width="420"
+    Height="40"
     Margin="0,0,0,0"
-    Background="Lavender"
+    Background="{StaticResource DarkGrayBrush}"
+    BorderBrush="{StaticResource BlackBrush}"
     ResizeMode="NoResize"
+    Topmost="True"
     WindowStartupLocation="CenterScreen"
     WindowStyle="None">
     <DockPanel Margin="0,0,0,0">
         <DockPanel Margin="5,0,0,0" DockPanel.Dock="Top">
             <Label>
                 <TextBlock
-                    Width="80"
-                    Height="30"
-                    Margin="0,10,0,0"
-                    Foreground="#00bcd4"
-                    Text="文件名:" />
+                    Width="40"
+                    Height="20"
+                    Margin="0,8,0,0"
+                    Foreground="DarkGray"
+                    Text="文件名" />
             </Label>
             <TextBox
                 x:Name="tbxFileName"
                 Grid.Column="1"
                 Width="280"
-                Height="30"
-                Margin="10,0,0,0"
+                Height="20"
+                Margin="0,0,0,0"
                 BorderThickness="1"
-                FontSize="15"
-                Foreground="#00bcd4"
-                Text="{Binding Source={x:Static local:AppManager.Instance}, Path=FileName, Mode=TwoWay}" />
+                FontSize="14"
+                Foreground="Gray"
+                Text="a" />
             <Button
                 Grid.Column="2"
-                Width="70"
-                Height="30"
+                Width="50"
+                Height="20"
                 Margin="10,0,0,0"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="#00bcd4"
+                Background="{StaticResource DarkGrayBrush}"
                 Click="Renameit"
                 Content="重命名"
                 Cursor="Hand"
-                Foreground="Red"
+                Foreground="DarkGray"
                 IsDefault="True"
-                IsTabStop="False" />
+                IsTabStop="False"
+                Style="{StaticResource IconButtonStyle}" />
             <!--  开始关闭按钮  -->
 
 
             <Button
-                Width="30"
-                Height="30"
+                Width="15"
+                Height="15"
                 Margin="5,0,5,0"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
                 behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                Background="#00bcd4"
+                Background="{StaticResource DarkGrayBrush}"
                 Click="CloseRename"
-                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=WindowCloseCommand}"
                 CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
                 Content="{StaticResource Icon_Close}"
                 RenderTransformOrigin="0.5,0.5"
