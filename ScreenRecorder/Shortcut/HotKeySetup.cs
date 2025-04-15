@@ -155,7 +155,7 @@ namespace ScreenRecorder.Shortcut
                             Keys.C,
                             Modifiers.Alt,
                             true,
-                            cmd.WindowExpandCommand
+                            cmd.WindowCloseCommand
                         ),
                     }
                 );
@@ -202,7 +202,7 @@ namespace ScreenRecorder.Shortcut
                         }
                         else
                         {
-                            item.Command.Execute(null);
+                            item.Command.ExecuteIfCan();
                         }
                     }
                 }

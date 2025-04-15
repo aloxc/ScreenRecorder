@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using ScreenRecorder.Command;
 using ScreenRecorder.Encoder;
 
@@ -45,31 +46,31 @@ namespace ScreenRecorder
             _isDisposed = true;
         }
 
-        private DelegateCommand _startScreenRecordCommand;
-        private DelegateCommand _pauseScreenRecordCommand;
-        private DelegateCommand _stopScreenRecordCommand;
-        private DelegateCommand _openFolderInWindowExplorerCommand;
-        private DelegateCommand _openRecordDirecotryCommand;
-        private DelegateCommand _selectRecordDirectory;
-        private DelegateCommand _windowCloseCommand;
-        private DelegateCommand _windowExpandCommand;
-        private DelegateCommand _openRenameWindowCommand;
-        private DelegateCommand _changeConfigCommand;
-        private DelegateCommand _openFileCommand;
-        private DelegateCommand _deleteVideoCommand;
-        public DelegateCommand DeleteVideoCommand =>
-            _deleteVideoCommand ?? (_deleteVideoCommand = new DelegateCommand(o => { }));
-        public DelegateCommand OpenFileCommand =>
-            _openFileCommand ?? (_openFileCommand = new DelegateCommand(o => { }));
+        private ICommand _startScreenRecordCommand;
+        private ICommand _pauseScreenRecordCommand;
+        private ICommand _stopScreenRecordCommand;
+        private ICommand _openFolderInWindowExplorerCommand;
+        private ICommand _openRecordDirecotryCommand;
+        private ICommand _selectRecordDirectory;
+        public ICommand _windowCloseCommand { get; private set; }
+        private ICommand _windowExpandCommand;
+        private ICommand _openRenameWindowCommand;
+        private ICommand _changeConfigCommand;
+        private ICommand _openFileCommand;
+        private ICommand _deleteVideoCommand;
+        public ICommand DeleteVideoCommand =>
+            _deleteVideoCommand ?? (_deleteVideoCommand = new RelayCommand<object>(o => { }));
+        public ICommand OpenFileCommand =>
+            _openFileCommand ?? (_openFileCommand = new RelayCommand<object>(o => { }));
 
-        public DelegateCommand ChangeConfigCommand =>
-            _changeConfigCommand ?? (_changeConfigCommand = new DelegateCommand(o => { }));
-        public DelegateCommand OpenRenameWindowCommand =>
-            _openRenameWindowCommand ?? (_openRenameWindowCommand = new DelegateCommand(o => { }));
-        public DelegateCommand StartScreenRecordCommand =>
+        public ICommand ChangeConfigCommand =>
+            _changeConfigCommand ?? (_changeConfigCommand = new RelayCommand<object>(o => { }));
+        public ICommand OpenRenameWindowCommand =>
+            _openRenameWindowCommand ?? (_openRenameWindowCommand = new RelayCommand<object>(o => { }));
+        public ICommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (
-                _startScreenRecordCommand = new DelegateCommand(o =>
+                _startScreenRecordCommand = new RelayCommand<object>(o =>
                 {
                     if (AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Stop)
                     {
@@ -223,10 +224,10 @@ namespace ScreenRecorder
                 })
             );
 
-        public DelegateCommand PauseScreenRecordCommand =>
+        public ICommand PauseScreenRecordCommand =>
             _pauseScreenRecordCommand
             ?? (
-                _pauseScreenRecordCommand = new DelegateCommand(o =>
+                _pauseScreenRecordCommand = new RelayCommand<object>(o =>
                 {
                     if (AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start)
                     {
@@ -235,10 +236,10 @@ namespace ScreenRecorder
                 })
             );
 
-        public DelegateCommand StopScreenRecordCommand =>
+        public ICommand StopScreenRecordCommand =>
             _stopScreenRecordCommand
             ?? (
-                _stopScreenRecordCommand = new DelegateCommand(o =>
+                _stopScreenRecordCommand = new RelayCommand<object>(o =>
                 {
                     if (AppManager.Instance.ScreenEncoder.Status != EncoderStatus.Stop)
                     {
@@ -247,10 +248,10 @@ namespace ScreenRecorder
                 })
             );
 
-        public DelegateCommand SelectRecordDirectory =>
+        public ICommand SelectRecordDirectory =>
             _selectRecordDirectory
             ?? (
-                _selectRecordDirectory = new DelegateCommand(o =>
+                _selectRecordDirectory = new RelayCommand<object>(o =>
                 {
                     var folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
                     folderBrowserDialog.Description = Properties.Resources.SetsTheRecordingPath;
@@ -262,10 +263,10 @@ namespace ScreenRecorder
                 })
             );
 
-        public DelegateCommand OpenRecordDirecotryCommand =>
+        public ICommand OpenRecordDirecotryCommand =>
             _openRecordDirecotryCommand
             ?? (
-                _openRecordDirecotryCommand = new DelegateCommand(o =>
+                _openRecordDirecotryCommand = new RelayCommand<object>(o =>
                 {
                     try
                     {
@@ -298,10 +299,10 @@ namespace ScreenRecorder
                 })
             );
 
-        public DelegateCommand OpenFolderInWindowExplorerCommand =>
+        public ICommand OpenFolderInWindowExplorerCommand =>
             _openFolderInWindowExplorerCommand
             ?? (
-                _openFolderInWindowExplorerCommand = new DelegateCommand(
+                _openFolderInWindowExplorerCommand = new RelayCommand<object>(
                     o =>
                     {
                         if (o is string folder)
@@ -324,24 +325,17 @@ namespace ScreenRecorder
                 )
             );
 
-        public DelegateCommand WindowCloseCommand =>
-            _windowCloseCommand
-            ?? (
-                _windowCloseCommand = new DelegateCommand(
-                    o =>
-                    {
-                        if (o is Window window)
-                        {
-                            window.Close();
-                        }
-                    },
-                    o => o is Window
-                )
-            );
-        public DelegateCommand WindowExpandCommand =>
+        public ICommand WindowCloseCommand =>
+           _windowCloseCommand
+           ?? (
+               _windowCloseCommand = new RelayCommand<object>(param => {
+                   MainWindow.Instance.Close();
+               })
+           );
+        public ICommand WindowExpandCommand =>
             _windowExpandCommand
             ?? (
-                _windowCloseCommand = new DelegateCommand(
+                _windowExpandCommand = new RelayCommand<object>(
                     o =>
                     {
                         if (o is Window window)

@@ -4,15 +4,16 @@ using ScreenRecorder.Shortcut;
 
 namespace ScreenRecorder
 {
-    /// <summary>
-    /// MainWindow.xaml에 대한 상호 작용 논리
-    /// </summary>
     public partial class MainWindow : Window
     {
+        public static MainWindow Instance;
         public MainWindow()
         {
             InitializeComponent();
+            
             Loaded += MainWindow_Loaded ;
+
+            Instance = this;
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
