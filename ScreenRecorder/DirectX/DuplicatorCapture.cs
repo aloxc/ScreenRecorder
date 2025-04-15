@@ -55,7 +55,8 @@ namespace ScreenRecorder.DirectX
 
                 try
                 {
-                                        _device = new SharpDX.Direct3D11.Device(adapter, DeviceCreationFlags.SingleThreaded);
+                    #region DirectX Device Initialize
+                    _device = new SharpDX.Direct3D11.Device(adapter, DeviceCreationFlags.SingleThreaded);
                     _context = _device.ImmediateContext;
                     Texture2DDescription renderTargetTexture2DDescription = new Texture2DDescription()
                     {
@@ -77,13 +78,15 @@ namespace ScreenRecorder.DirectX
                         Dimension = RenderTargetViewDimension.Texture2D,
                         Texture2D = new RenderTargetViewDescription.Texture2DResource() { MipSlice = 0 }
                     });
-                    
+                    #endregion
 
-                                        _output1 = output.QueryInterface<Output1>();
+                    #region DuplicatedOutput Initialize
+                    _output1 = output.QueryInterface<Output1>();
                     _duplicatedOutput = _output1.DuplicateOutput(_device);
-                    
+                    #endregion
 
-                                        // Create Textures for Region Capture
+                    #region Region Texture Initialize
+                    // Create Textures for Region Capture
                     _regionTexture = new Texture2D(_device, new Texture2DDescription()
                     {
                         Width = _screenWidth,
@@ -98,9 +101,10 @@ namespace ScreenRecorder.DirectX
                         OptionFlags = ResourceOptionFlags.None
                     });
                     _regionShaderResourceView = new ShaderResourceView(_device, _regionTexture);
-                    
+                    #endregion
 
-                                        /// Create resources for converting to NV12 to reduce the amount of transmitted from GPU memory to system memory as much as possible.
+                    #region NV12 Texture Initialize
+                    /// Create resources for converting to NV12 to reduce the amount of transmitted from GPU memory to system memory as much as possible.
                     Texture2DDescription nv12TextureDesc = new Texture2DDescription()
                     {
                         Width = _screenWidth,
@@ -124,17 +128,19 @@ namespace ScreenRecorder.DirectX
                     _readableNv12Texture = new Texture2D(_device, readableNv12TextureDesc);
 
                     _nv12Converter = new Nv12Converter(_device, _context);
-                    
+                    #endregion
 
-                                        _context.OutputMerger.BlendState = CreateAlphaBlendState(_device, true);
+                    #region BlendState
+                    _context.OutputMerger.BlendState = CreateAlphaBlendState(_device, true);
                     _context.OutputMerger.BlendFactor = new Color4(0.0f, 0.0f, 0.0f, 0.0f);
                     unchecked
                     {
                         _context.OutputMerger.BlendSampleMask = (int)0xffffffff;
                     }
-                    
+                    #endregion
 
-                                        _context.Rasterizer.State = new RasterizerState(_device, new RasterizerStateDescription()
+                    #region Rasterizer Initialize
+                    _context.Rasterizer.State = new RasterizerState(_device, new RasterizerStateDescription()
                     {
                         IsAntialiasedLineEnabled = false,
                         CullMode = CullMode.None,
@@ -148,9 +154,10 @@ namespace ScreenRecorder.DirectX
                         SlopeScaledDepthBias = 0.0f
                     });
                     _context.Rasterizer.SetViewport(new Viewport(0, 0, _screenWidth, _screenHeight, 0.0f, 1.0f));
-                    
+                    #endregion
 
-                                        _colorShader = new ColorShader();
+                    #region Shader Initialize
+                    _colorShader = new ColorShader();
                     _colorShader.Initialize(_device);
 
                     if (drawCursor)
@@ -158,12 +165,13 @@ namespace ScreenRecorder.DirectX
                         _cursorShader = new CursorShader();
                         _cursorShader.Initialize(_device);
                     }
-                    
+                    #endregion
 
-                                        _verticesBuffer = new SharpDX.Direct3D11.Buffer(_device, (Vector3.SizeInBytes + Vector2.SizeInBytes) * 6,
+                    #region Initialize Buffers
+                    _verticesBuffer = new SharpDX.Direct3D11.Buffer(_device, (Vector3.SizeInBytes + Vector2.SizeInBytes) * 6,
                         ResourceUsage.Dynamic, BindFlags.VertexBuffer, CpuAccessFlags.Write, ResourceOptionFlags.None, 0);
                     _vertexBufferBinding = new VertexBufferBinding(_verticesBuffer, Vector3.SizeInBytes + Vector2.SizeInBytes, 0);
-                    
+                    #endregion
 
                     _context.OutputMerger.SetTargets(_renderTargetView);
                     _context.ClearRenderTargetView(_renderTargetView, new Color4(0, 0, 0, 0));
@@ -186,7 +194,8 @@ namespace ScreenRecorder.DirectX
             throw new InvalidOperationException("create output failed");
         }
 
-                private bool GetOutputFromDeviceName(string deviceName, out Adapter1 deviceAdapter1, out Output deviceOutput)
+        #region Private Methods
+        private bool GetOutputFromDeviceName(string deviceName, out Adapter1 deviceAdapter1, out Output deviceOutput)
         {
             using (var factory = new Factory1())
             {
@@ -327,9 +336,10 @@ namespace ScreenRecorder.DirectX
                 }
             }
         }
-        
+        #endregion
 
-                public bool AcquireNextFrame(out IntPtr dataPointer, out int width, out int height, out int stride, out MediaEncoder.PixelFormat pixelFormat)
+        #region Public Methods
+        public bool AcquireNextFrame(out IntPtr dataPointer, out int width, out int height, out int stride, out MediaEncoder.PixelFormat pixelFormat)
         {
             SharpDX.DXGI.Resource screenResource;
             OutputDuplicateFrameInformation duplicateFrameInformation;
@@ -352,7 +362,8 @@ namespace ScreenRecorder.DirectX
                             {
                                 using (ShaderResourceView shaderResourceView = new ShaderResourceView(_device, _regionTexture))
                                 {
-                                                                        UpdateBuffers(_context, 0, 0, _screenWidth, _screenHeight);
+                                    #region Draw Cursor
+                                    UpdateBuffers(_context, 0, 0, _screenWidth, _screenHeight);
                                     _context.InputAssembler.SetVertexBuffers(0, _vertexBufferBinding);
                                     _colorShader.Render(_context, shaderResourceView);
 
@@ -408,7 +419,7 @@ namespace ScreenRecorder.DirectX
                                         _cursorTexture.Render(_context, _pointerInfo.Position.X - (int)_region.X, _pointerInfo.Position.Y - (int)_region.Y, _pointerInfo.ShapeInfo.Width, _pointerInfo.ShapeInfo.Height);
                                         _cursorShader.Render(_context, _cursorTexture.GetTexture(), _cursorBackgroundShaderResourceView, (OutputDuplicatePointerShapeType)_pointerInfo.ShapeInfo.Type);
                                     }
-                                    
+                                    #endregion
 
                                     _nv12Converter.Convert(_renderTargetTexture, _nv12Texture);
                                 }
@@ -529,9 +540,10 @@ namespace ScreenRecorder.DirectX
                 _device = null;
             }
         }
-        
+        #endregion
 
-                private class PointerInfo
+        #region Private Inner Class
+        private class PointerInfo
         {
             public byte[] PtrShapeBuffer;
             public OutputDuplicatePointerShapeInformation ShapeInfo;
@@ -545,6 +557,6 @@ namespace ScreenRecorder.DirectX
             public int Right { get => (Position.X + ShapeInfo.Width); }
             public int Bottom { get => (Position.Y + ShapeInfo.Height); }
         }
-        
+        #endregion
     }
 }

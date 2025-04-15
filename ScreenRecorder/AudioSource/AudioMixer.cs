@@ -12,7 +12,8 @@ namespace ScreenRecorder.AudioSource
     /// </summary>
     public class AudioMixer : IAudioSource, IDisposable
     {
-        
+        #region Fields
+
         private readonly IAudioSource[] _audioSources;
         private readonly CircularBuffer _circularMixerBuffer;
         private readonly int _samplesPerFrame;
@@ -22,9 +23,10 @@ namespace ScreenRecorder.AudioSource
         private Thread _mixerThread, _renderThread;
         private ManualResetEvent _needToStop;
 
-        
+        #endregion
 
-        
+        #region Constructors
+
         public AudioMixer(params IAudioSource[] audioSources)
         {
             _audioSources = audioSources;
@@ -45,9 +47,10 @@ namespace ScreenRecorder.AudioSource
             _renderThread.Start();
         }
 
-        
+        #endregion
 
-        
+        #region Helpers
+
         [DllImport("Kernel32.dll", EntryPoint = "RtlZeroMemory", SetLastError = false)]
         internal static extern void ZeroMemory(IntPtr dest, IntPtr size);
 
@@ -190,9 +193,10 @@ namespace ScreenRecorder.AudioSource
             Marshal.FreeHGlobal(mixerAudioBuffer);
         }
 
-        
+        #endregion
 
-        
+        #region Events
+
         public event NewAudioPacketEventHandler NewAudioPacket;
 
         public void OnNewAudioPacket(NewAudioPacketEventArgs args)
@@ -200,6 +204,6 @@ namespace ScreenRecorder.AudioSource
             NewAudioPacket?.Invoke(this, args);
         }
 
-        
+        #endregion
     }
 }

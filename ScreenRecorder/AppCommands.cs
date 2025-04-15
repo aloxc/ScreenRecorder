@@ -11,9 +11,8 @@ using ScreenRecorder.Encoder;
 
 namespace ScreenRecorder
 {
-    public sealed class AppCommands : IConfig, IConfigFile, IDisposable
+    public sealed class AppCommands : IDisposable
     {
-        
         private static volatile AppCommands _instance;
         private static readonly object SyncRoot = new object();
 
@@ -36,354 +35,315 @@ namespace ScreenRecorder
             }
         }
 
-        private readonly string _configFilePath = Path.Combine(AppConstants.AppDataFolderPath, "commands");
-        private ConfigFileSaveWorker _configFileSaveWorker;
         private volatile bool _isDisposed;
 
-        private AppCommands()
-        {
-            Load(_configFilePath);
+        private AppCommands() { }
 
-            foreach (var propertyInfo in this.GetType().GetProperties())
-            {
-                if (propertyInfo.PropertyType == typeof(DelegateCommand))
-                {
-                    if (propertyInfo.GetValue(this, null) is DelegateCommand command)
-                    {
-                        command.WhenChanged(() =>
-                        {
-                            _configFileSaveWorker?.SetModifiedConfigData();
-                        },
-                        nameof(DelegateCommand.KeyGesture));
-                    }
-                }
-            }
-
-            // then use globalhotkey
-            //EventManager.RegisterClassHandler(typeof(Window), System.Windows.Input.Keyboard.PreviewKeyDownEvent, new KeyEventHandler(PreviewKeyDown), true);
-
-            _configFileSaveWorker = new ConfigFileSaveWorker(this, _configFilePath);
-        }
-
-        private void PreviewKeyDown(object sender, KeyEventArgs e)
-        {
-            Key key = e.Key == Key.System ? e.SystemKey : e.Key;
-
-            foreach (var propertyInfo in this.GetType().GetProperties())
-            {
-                if (propertyInfo.PropertyType == typeof(DelegateCommand))
-                {
-                    var command = propertyInfo.GetValue(this, null) as DelegateCommand;
-                    if (command?.KeyGesture != null)
-                    {
-                        if (Keyboard.Modifiers.HasFlag(command.Modifiers) && key == command.Key)
-                        {
-                            command.Execute();
-                        }
-                    }
-                }
-            }
-        }
-
-        
-
-        
-        public Dictionary<string, string> SaveConfig()
-        {
-            Dictionary<string, string> config = new Dictionary<string, string>();
-
-            foreach (var propertyInfo in this.GetType().GetProperties())
-            {
-                if (propertyInfo.PropertyType == typeof(DelegateCommand))
-                {
-                    var command = propertyInfo.GetValue(this, null) as DelegateCommand;
-                    if (command != null)
-                    {
-                        config.Add(propertyInfo.Name, Config.Config.SaveToString(command));
-                    }
-                }
-            }
-
-            return config;
-        }
-
-        public void LoadConfig(Dictionary<string, string> config)
-        {
-            if (config != null)
-            {
-                foreach (var propertyInfo in this.GetType().GetProperties())
-                {
-                    if (propertyInfo.PropertyType == typeof(DelegateCommand))
-                    {
-                        var command = propertyInfo.GetValue(this, null) as DelegateCommand;
-                        if (command != null)
-                        {
-                            if (config.ContainsKey(propertyInfo.Name))
-                            {
-                                command.LoadConfig(Config.Config.GetConfig(config, propertyInfo.Name));
-                            }
-                            else
-                            {
-                                command.KeyGesture = command.DefaultKeyGesture;
-                            }
-                        }
-                    }
-                }
-            }
-            else
-            {
-                SetDefault();
-            }
-        }
-
-        public void SetDefault()
-        {
-            foreach (var propertyInfo in this.GetType().GetProperties())
-            {
-                if (propertyInfo.PropertyType == typeof(DelegateCommand))
-                {
-                    var command = propertyInfo.GetValue(this, null) as DelegateCommand;
-                    if (command != null && command.KeyGesture != command.DefaultKeyGesture)
-                    {
-                        command.KeyGesture = command.DefaultKeyGesture;
-                    }
-                }
-            }
-        }
-
-        
-
-        
-        public void Save(string filePath)
-        {
-            Config.Config.SaveToFile(filePath, this.SaveConfig());
-        }
-
-        public void Load(string filePath)
-        {
-            this.LoadConfig(Config.Config.LoadFromFile(filePath, true));
-        }
-
-        
-
-        
         public void Dispose()
         {
             if (_isDisposed)
                 return;
 
-            _configFileSaveWorker?.Dispose();
-            _configFileSaveWorker = null;
-
             _isDisposed = true;
         }
 
-        
-
-        
         private DelegateCommand _startScreenRecordCommand;
         private DelegateCommand _pauseScreenRecordCommand;
         private DelegateCommand _stopScreenRecordCommand;
         private DelegateCommand _openFolderInWindowExplorerCommand;
         private DelegateCommand _openRecordDirecotryCommand;
         private DelegateCommand _selectRecordDirectory;
+        private DelegateCommand _windowCloseCommand;
         private DelegateCommand _windowExpandCommand;
 
-        public DelegateCommand StartScreenRecordCommand => _startScreenRecordCommand ??
-            (_startScreenRecordCommand = new DelegateCommand(o =>
-            {
-                if (AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Stop)
+        public DelegateCommand StartScreenRecordCommand =>
+            _startScreenRecordCommand
+            ?? (
+                _startScreenRecordCommand = new DelegateCommand(o =>
                 {
-                    var encodeFormat = AppManager.Instance.EncoderFormats.FirstOrDefault((x => x.Format.Equals(AppConfig.Instance.SelectedRecordFormat, StringComparison.OrdinalIgnoreCase)));
-                    if (encodeFormat == null)
-                        return;
-
-                    if (!Directory.Exists(AppConfig.Instance.RecordDirectory))
+                    if (AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Stop)
                     {
-                        if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
-                            MessageBox.Show(ScreenRecorder.Properties.Resources.TheRecordingPathIsNotSet,
-                                ScreenRecorder.Properties.Resources.OpenEncodingFolderInFileExplorer,
-                                MessageBoxButton.OK, MessageBoxImage.Error);
-                        else
-                            MessageBox.Show(ScreenRecorder.Properties.Resources.RecordingPathDoesNotExist,
-                                ScreenRecorder.Properties.Resources.OpenEncodingFolderInFileExplorer,
-                                MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                    else
-                    {
-                        string ext = ".";
-                        string[] exts = encodeFormat.Extensions?.Split(',');
-                        if (exts != null && exts.Length > 0)
-                            ext += exts[0];
+                        var encodeFormat = AppManager.Instance.EncoderFormats.FirstOrDefault(
+                            (
+                                x =>
+                                    x.Format.Equals(
+                                        AppConfig.Instance.SelectedRecordFormat,
+                                        StringComparison.OrdinalIgnoreCase
+                                    )
+                            )
+                        );
+                        if (encodeFormat == null)
+                            return;
 
-                        DateTime now = DateTime.Now;
-
-                        AppManager.Instance.FileName = $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
-
-                        if (!System.IO.File.Exists(AppManager.Instance.FileName))
+                        if (!Directory.Exists(AppConfig.Instance.RecordDirectory))
                         {
-                            /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
-                            var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
-                            var audioCodec =  AppConfig.Instance.SelectedRecordAudioCodec;
-                            var displayDeviceName = o is string target ? target : AppConfig.Instance.ScreenCaptureMonitor;
-                            var region = new Rect(0, 0, double.MaxValue, double.MaxValue);
+                            if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
+                                MessageBox.Show(
+                                    ScreenRecorder.Properties.Resources.TheRecordingPathIsNotSet,
+                                    ScreenRecorder
+                                        .Properties
+                                        .Resources
+                                        .OpenEncodingFolderInFileExplorer,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error
+                                );
+                            else
+                                MessageBox.Show(
+                                    ScreenRecorder.Properties.Resources.RecordingPathDoesNotExist,
+                                    ScreenRecorder
+                                        .Properties
+                                        .Resources
+                                        .OpenEncodingFolderInFileExplorer,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error
+                                );
+                        }
+                        else
+                        {
+                            string ext = ".";
+                            string[] exts = encodeFormat.Extensions?.Split(',');
+                            if (exts != null && exts.Length > 0)
+                                ext += exts[0];
 
-                            switch (displayDeviceName)
+                            DateTime now = DateTime.Now;
+
+                            string filePath =
+                                $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
+
+                            if (!System.IO.File.Exists(filePath))
                             {
-                                case CaptureTarget.PrimaryCaptureTargetDeviceName:
-                                                                        displayDeviceName = System.Windows.Forms.Screen.PrimaryScreen.DeviceName;
-                                    
-                                    break;
-                                case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                                                        var regionSelectorWindow = new Regionor.RegionSelectorWindow()
-                                    {
-                                        RegionSelectionMode = AppConfig.Instance.RegionSelectionMode
-                                    };
-                                    try
-                                    {
-                                        if (!regionSelectorWindow.ShowDialog().Value)
-                                        {
-                                            return;
-                                        }
+                                /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
+                                var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
+                                var audioCodec = AppConfig.Instance.SelectedRecordAudioCodec;
+                                var displayDeviceName = o is string target
+                                    ? target
+                                    : AppConfig.Instance.ScreenCaptureMonitor;
+                                var region = new Rect(0, 0, double.MaxValue, double.MaxValue);
 
-                                        var result = regionSelectorWindow.RegionSelectionResult;
-                                        if (result != null)
-                                        {
-                                            displayDeviceName = result.DeviceName;
-                                            region = result.Region;
-
-                                            region.Width = ((int)region.Width) & (~0x01);
-                                            region.Height = ((int)region.Height) & (~0x01);
-
-                                            if (region.Width < 100 || region.Height < 100)
+                                switch (displayDeviceName)
+                                {
+                                    case CaptureTarget.PrimaryCaptureTargetDeviceName:
+                                        #region Select PrimayDisplay
+                                        displayDeviceName = System
+                                            .Windows
+                                            .Forms
+                                            .Screen
+                                            .PrimaryScreen
+                                            .DeviceName;
+                                        #endregion
+                                        break;
+                                    case CaptureTarget.ByUserChoiceTargetDeviceName:
+                                        #region Select Region
+                                        var regionSelectorWindow =
+                                            new Regionor.RegionSelectorWindow()
                                             {
-                                                MessageBox.Show(ScreenRecorder.Properties.Resources.RegionSizeError,
-                                                    AppConstants.AppName, MessageBoxButton.OK, MessageBoxImage.Error);
+                                                RegionSelectionMode = AppConfig
+                                                    .Instance
+                                                    .RegionSelectionMode,
+                                            };
+                                        try
+                                        {
+                                            if (!regionSelectorWindow.ShowDialog().Value)
+                                            {
                                                 return;
                                             }
-                                        }
-                                    }
-                                    finally
-                                    {
-                                        AppConfig.Instance.RegionSelectionMode = regionSelectorWindow.RegionSelectionMode;
-                                    }
-                                    break;
-                                    
-                            }
 
-                            // Start Record
-                            try
-                            {
-                                AppManager.Instance.ScreenEncoder.Start(encodeFormat.Format, AppManager.Instance.FileName,
-                                    videoCodec, AppConfig.Instance.SelectedRecordVideoBitrate,
-                                    audioCodec, AppConfig.Instance.SelectedRecordAudioBitrate,
-                                    displayDeviceName, region,
-                                    AppConfig.Instance.ScreenCaptureCursorVisible,
-                                    AppConfig.Instance.RecordMicrophone);
-                            }
-                            catch
-                            {
-                                MessageBox.Show(Properties.Resources.FailedToStartRecording,
-                                    AppConstants.AppName,
-                                    MessageBoxButton.OK, MessageBoxImage.Error);
+                                            var result = regionSelectorWindow.RegionSelectionResult;
+                                            if (result != null)
+                                            {
+                                                displayDeviceName = result.DeviceName;
+                                                region = result.Region;
+
+                                                region.Width = ((int)region.Width) & (~0x01);
+                                                region.Height = ((int)region.Height) & (~0x01);
+
+                                                if (region.Width < 100 || region.Height < 100)
+                                                {
+                                                    MessageBox.Show(
+                                                        ScreenRecorder
+                                                            .Properties
+                                                            .Resources
+                                                            .RegionSizeError,
+                                                        AppConstants.AppName,
+                                                        MessageBoxButton.OK,
+                                                        MessageBoxImage.Error
+                                                    );
+                                                    return;
+                                                }
+                                            }
+                                        }
+                                        finally
+                                        {
+                                            AppConfig.Instance.RegionSelectionMode =
+                                                regionSelectorWindow.RegionSelectionMode;
+                                        }
+                                        break;
+                                        #endregion
+                                }
+
+                                // Start Record
+                                try
+                                {
+                                    AppManager.Instance.ScreenEncoder.Start(
+                                        encodeFormat.Format,
+                                        filePath,
+                                        videoCodec,
+                                        AppConfig.Instance.SelectedRecordVideoBitrate,
+                                        audioCodec,
+                                        AppConfig.Instance.SelectedRecordAudioBitrate,
+                                        displayDeviceName,
+                                        region,
+                                        AppConfig.Instance.ScreenCaptureCursorVisible,
+                                        AppConfig.Instance.RecordMicrophone
+                                    );
+                                }
+                                catch
+                                {
+                                    MessageBox.Show(
+                                        Properties.Resources.FailedToStartRecording,
+                                        AppConstants.AppName,
+                                        MessageBoxButton.OK,
+                                        MessageBoxImage.Error
+                                    );
+                                }
                             }
                         }
                     }
-                }
-                else
-                {
-                    AppManager.Instance.ScreenEncoder.Resume();
-                }
-            }));
-
-        public DelegateCommand PauseScreenRecordCommand => _pauseScreenRecordCommand ??
-            (_pauseScreenRecordCommand = new DelegateCommand(o =>
-            {
-                if (AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start)
-                {
-                    AppManager.Instance.ScreenEncoder.Pause();
-                }
-            }));
-
-        public DelegateCommand StopScreenRecordCommand => _stopScreenRecordCommand ??
-            (_stopScreenRecordCommand = new DelegateCommand(o =>
-            {
-                if (AppManager.Instance.ScreenEncoder.Status != EncoderStatus.Stop)
-                {
-                    AppManager.Instance.ScreenEncoder.Stop();
-                }
-            }));
-
-        public DelegateCommand SelectRecordDirectory => _selectRecordDirectory ??
-            (_selectRecordDirectory = new DelegateCommand(o =>
-            {
-                var folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
-                folderBrowserDialog.Description = Properties.Resources.SetsTheRecordingPath;
-                folderBrowserDialog.SelectedPath = AppConfig.Instance.RecordDirectory;
-                if (folderBrowserDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                {
-                    AppConfig.Instance.RecordDirectory = folderBrowserDialog.SelectedPath;
-                }
-            }));
-
-        public DelegateCommand OpenRecordDirecotryCommand => _openRecordDirecotryCommand ??
-            (_openRecordDirecotryCommand = new DelegateCommand(o =>
-            {
-                try
-                {
-                    if (Directory.Exists(AppConfig.Instance.RecordDirectory))
-                    {
-                        Process.Start("explorer.exe", $"\"{AppConfig.Instance.RecordDirectory}\"");
-                    }
                     else
                     {
-
-                        if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
-                            MessageBox.Show(Properties.Resources.TheRecordingPathIsNotSet, Properties.Resources.OpenEncodingFolderInFileExplorer, MessageBoxButton.OK, MessageBoxImage.Error);
-                        else
-                            MessageBox.Show(Properties.Resources.RecordingPathDoesNotExist, Properties.Resources.OpenEncodingFolderInFileExplorer, MessageBoxButton.OK, MessageBoxImage.Error);
+                        AppManager.Instance.ScreenEncoder.Resume();
                     }
-                }
-                catch { }
-            }));
+                })
+            );
 
-        
+        public DelegateCommand PauseScreenRecordCommand =>
+            _pauseScreenRecordCommand
+            ?? (
+                _pauseScreenRecordCommand = new DelegateCommand(o =>
+                {
+                    if (AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start)
+                    {
+                        AppManager.Instance.ScreenEncoder.Pause();
+                    }
+                })
+            );
 
-        
-        public DelegateCommand OpenFolderInWindowExplorerCommand => _openFolderInWindowExplorerCommand ??
-            (_openFolderInWindowExplorerCommand = new DelegateCommand(o =>
-            {
-                if (o is string folder)
+        public DelegateCommand StopScreenRecordCommand =>
+            _stopScreenRecordCommand
+            ?? (
+                _stopScreenRecordCommand = new DelegateCommand(o =>
+                {
+                    if (AppManager.Instance.ScreenEncoder.Status != EncoderStatus.Stop)
+                    {
+                        AppManager.Instance.ScreenEncoder.Stop();
+                    }
+                })
+            );
+
+        public DelegateCommand SelectRecordDirectory =>
+            _selectRecordDirectory
+            ?? (
+                _selectRecordDirectory = new DelegateCommand(o =>
+                {
+                    var folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
+                    folderBrowserDialog.Description = Properties.Resources.SetsTheRecordingPath;
+                    folderBrowserDialog.SelectedPath = AppConfig.Instance.RecordDirectory;
+                    if (folderBrowserDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                    {
+                        AppConfig.Instance.RecordDirectory = folderBrowserDialog.SelectedPath;
+                    }
+                })
+            );
+
+        public DelegateCommand OpenRecordDirecotryCommand =>
+            _openRecordDirecotryCommand
+            ?? (
+                _openRecordDirecotryCommand = new DelegateCommand(o =>
                 {
                     try
                     {
-                        System.Diagnostics.Process.Start("explorer.exe", $"\"{folder}\"");
+                        if (Directory.Exists(AppConfig.Instance.RecordDirectory))
+                        {
+                            Process.Start(
+                                "explorer.exe",
+                                $"\"{AppConfig.Instance.RecordDirectory}\""
+                            );
+                        }
+                        else
+                        {
+                            if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
+                                MessageBox.Show(
+                                    Properties.Resources.TheRecordingPathIsNotSet,
+                                    Properties.Resources.OpenEncodingFolderInFileExplorer,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error
+                                );
+                            else
+                                MessageBox.Show(
+                                    Properties.Resources.RecordingPathDoesNotExist,
+                                    Properties.Resources.OpenEncodingFolderInFileExplorer,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error
+                                );
+                        }
                     }
                     catch { }
-                }
-            }, o =>
-            {
-                if (o is string folder)
-                {
-                    return System.IO.Directory.Exists(folder);
-                }
-                return false;
-            }));
+                })
+            );
 
-        
+        public DelegateCommand OpenFolderInWindowExplorerCommand =>
+            _openFolderInWindowExplorerCommand
+            ?? (
+                _openFolderInWindowExplorerCommand = new DelegateCommand(
+                    o =>
+                    {
+                        if (o is string folder)
+                        {
+                            try
+                            {
+                                System.Diagnostics.Process.Start("explorer.exe", $"\"{folder}\"");
+                            }
+                            catch { }
+                        }
+                    },
+                    o =>
+                    {
+                        if (o is string folder)
+                        {
+                            return System.IO.Directory.Exists(folder);
+                        }
+                        return false;
+                    }
+                )
+            );
 
-
-        
-        
-        public DelegateCommand WindowExpandCommand => _windowExpandCommand ??
-            (_windowExpandCommand = new DelegateCommand(o =>
-            {
-                if (o is Window window)
-                {
-                    window.Hide();
-                }
-            }, o => o is Window));
-
-        
+        public DelegateCommand WindowCloseCommand =>
+            _windowCloseCommand
+            ?? (
+                _windowCloseCommand = new DelegateCommand(
+                    o =>
+                    {
+                        if (o is Window window)
+                        {
+                            window.Close();
+                        }
+                    },
+                    o => o is Window
+                )
+            );
+        public DelegateCommand WindowExpandCommand =>
+            _windowExpandCommand
+            ?? (
+                _windowCloseCommand = new DelegateCommand(
+                    o =>
+                    {
+                        if (o is Window window)
+                        {
+                            window.Hide();
+                        }
+                    },
+                    o => o is Window
+                )
+            );
     }
 }

@@ -17,7 +17,8 @@ namespace ScreenRecorder.DirectX.Shader.Filter
         }
 
 
-        
+        #region Properties
+
         public bool Enabled => true;
 
         private bool _verticalFlip;
@@ -48,9 +49,10 @@ namespace ScreenRecorder.DirectX.Shader.Filter
             }
         }
 
-        
+        #endregion
 
-        
+        #region Private Members
+
         private readonly string _shaderCode =
             @"
 Texture2D Texture : register(t0);
@@ -113,9 +115,10 @@ float4 PShader(PSInput input) : SV_Target
         private Buffer _argsBuffer;
         private readonly object _syncObject = new object();
 
-        
+        #endregion
 
-        
+        #region Private Methods
+
         private void InitializeShader(Device device)
         {
             using (var bytecode = ShaderBytecode.Compile(_shaderCode, "VShader", "vs_4_0"))
@@ -201,9 +204,10 @@ float4 PShader(PSInput input) : SV_Target
             deviceContext.Draw(6, 0);
         }
 
-        
+        #endregion
 
-        
+        #region Public Methods
+
         public bool Render(DeviceContext deviceContext, ShaderResourceView shaderResourceView, int resourceWidth,
             int resourceHeight)
         {
@@ -253,6 +257,6 @@ float4 PShader(PSInput input) : SV_Target
             }
         }
 
-        
+        #endregion
     }
 }

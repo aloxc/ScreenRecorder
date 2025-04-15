@@ -10,7 +10,8 @@ namespace CustomConverter
     /// </summary>
     public class EnumBooleanConverter : IValueConverter
     {
-        
+        #region IValueConverter Members
+
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             var parameterString = parameter as string;
@@ -40,7 +41,7 @@ namespace CustomConverter
             return Enum.Parse(targetType, parameterString);
         }
 
-        
+        #endregion
     }
 
     public class BitrateFormatter : IValueConverter

@@ -5,25 +5,28 @@ namespace ScreenRecorder.Encoder
 {
     public class CircularBuffer
     {
-        
+        #region Fields
+
         private readonly byte[] _buffer;
         private readonly object _lockObject;
         private int _writePosition;
         private int _readPosition;
         private int _byteCount;
 
-        
+        #endregion
 
-        
+        #region Constructors
+
         public CircularBuffer(int size)
         {
             _buffer = new byte[size];
             _lockObject = new object();
         }
 
-        
+        #endregion
 
-        
+        #region Helpers
+
         public int Write(byte[] data, int offset, int count)
         {
             lock (_lockObject)
@@ -202,6 +205,6 @@ namespace ScreenRecorder.Encoder
             return -1;
         }
 
-        
+        #endregion
     }
 }

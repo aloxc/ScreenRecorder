@@ -1,8 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using MediaEncoder;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using ScreenRecorder.Config;
+using ScreenRecorder.Properties;
 using ScreenRecorder.Regionor;
 
 namespace ScreenRecorder
@@ -31,8 +36,8 @@ namespace ScreenRecorder
                 return _instance;
             }
         }
-
-        private readonly string _configFilePath = System.IO.Path.Combine(AppConstants.AppDataFolderPath, "config");
+        private static string configBaseName = "config.json";
+        private readonly string _configFilePath = System.IO.Path.Combine(AppConstants.AppDataFolderPath, configBaseName);
 
         private readonly object _syncObject = new object();
         private ConfigFileSaveWorker _configFileSaveWorker;
@@ -40,13 +45,21 @@ namespace ScreenRecorder
 
         private AppConfig()
         {
+            JsonConvert.DefaultSettings = () =>
+                new JsonSerializerSettings
+                {
+                    Formatting = Formatting.Indented,
+                    NullValueHandling = NullValueHandling.Ignore,
+                    Converters = new JsonConverter[]
+                    {
+                        new StringEnumConverter { AllowIntegerValues = false },
+                    },
+                };
             try
             {
                 Load(_configFilePath);
             }
             catch { }
-
-            Validation();
 
             _configFileSaveWorker = new ConfigFileSaveWorker(this, _configFilePath);
 
@@ -60,27 +73,9 @@ namespace ScreenRecorder
         {
             lock (_syncObject)
             {
-                var config = new Dictionary<string, string>();
-                config.Add(nameof(ScreenCaptureMonitor), ScreenCaptureMonitor);
-                config.Add(nameof(ScreenCaptureCursorVisible), ScreenCaptureCursorVisible.ToString());
-
-                config.Add(nameof(SelectedRecordFormat), SelectedRecordFormat);
-                config.Add(nameof(SelectedRecordVideoCodec), Enum.GetName(typeof(VideoCodec), SelectedRecordVideoCodec));
-                config.Add(nameof(SelectedRecordAudioCodec), Enum.GetName(typeof(AudioCodec), SelectedRecordAudioCodec));
-
-                config.Add(nameof(SelectedRecordVideoBitrate), SelectedRecordVideoBitrate.ToString());
-                config.Add(nameof(SelectedRecordAudioBitrate), SelectedRecordAudioBitrate.ToString());
-                config.Add(nameof(SelectedRecordFrameRate), SelectedRecordFrameRate.ToString());
-
-                config.Add(nameof(RecordDirectory), RecordDirectory);
-                config.Add(nameof(RegionSelectionMode), Enum.GetName(typeof(RegionSelectionMode), RegionSelectionMode));
-
-                config.Add(nameof(RecordMicrophone), RecordMicrophone.ToString());
-
-                config.Add(nameof(WindowLeft), WindowLeft.ToString());
-                config.Add(nameof(WindowTop), WindowTop.ToString());
-
-                Config.Config.SaveToFile(filePath, config);
+                var sortedProperties = JObject.FromObject(this).Properties().OrderBy(J => J.Name);
+                var jobj = new JObject(sortedProperties.Cast<object>().ToArray());
+                File.WriteAllText(filePath, jobj.ToString());
             }
         }
 
@@ -88,50 +83,14 @@ namespace ScreenRecorder
         {
             lock (_syncObject)
             {
-                var config = Config.Config.LoadFromFile(filePath, true);
-
-                if (config != null)
+                if (!File.Exists(filePath))
                 {
-                    ScreenCaptureMonitor = Config.Config.GetString(config, nameof(ScreenCaptureMonitor), CaptureTarget.PrimaryCaptureTargetDeviceName);
-                    ScreenCaptureCursorVisible = Config.Config.GetBool(config, nameof(ScreenCaptureCursorVisible), true);
-                    SelectedRecordFormat = Config.Config.GetString(config, nameof(SelectedRecordFormat), "mp4");
-                    SelectedRecordVideoCodec = Config.Config.GetEnum<VideoCodec>(config, nameof(SelectedRecordVideoCodec), VideoCodec.H264);
-                    SelectedRecordAudioCodec = Config.Config.GetEnum<AudioCodec>(config, nameof(SelectedRecordAudioCodec), AudioCodec.Aac);
-                    SelectedRecordVideoBitrate = Config.Config.GetInt32(config, nameof(SelectedRecordVideoBitrate), 5000000);
-                    SelectedRecordAudioBitrate = Config.Config.GetInt32(config, nameof(SelectedRecordAudioBitrate), 160000);
-                    SelectedRecordFrameRate = Config.Config.GetInt32(config, nameof(SelectedRecordFrameRate), 60);
-                    RecordDirectory = Config.Config.GetString(config, nameof(RecordDirectory), Environment.GetFolderPath(Environment.SpecialFolder.MyVideos));
-                    RegionSelectionMode = Config.Config.GetEnum<RegionSelectionMode>(config, nameof(RegionSelectionMode), RegionSelectionMode.UserRegion);
-
-                    RecordMicrophone = Config.Config.GetBool(config, nameof(RecordMicrophone), false);
-
-                    WindowLeft = Config.Config.GetDouble(config, nameof(WindowLeft), -1.0d);
-                    WindowTop = Config.Config.GetDouble(config, nameof(WindowTop), -1.0d);
+                    File.Copy("./" + configBaseName, filePath, true);
                 }
-                else
-                {
-                    SetDefault();
-                }
+                var json = File.ReadAllText(filePath);
+                JsonConvert.PopulateObject(json, this);
+
             }
-        }
-
-        public void SetDefault()
-        {
-            WindowLeft = -1.0d;
-            WindowTop = -1.0d;
-
-            ScreenCaptureMonitor = CaptureTarget.PrimaryCaptureTargetDeviceName;
-            ScreenCaptureCursorVisible = true;
-
-            SelectedRecordFormat = "mp4";
-            SelectedRecordVideoCodec = VideoCodec.H264;
-            SelectedRecordAudioCodec = AudioCodec.Aac;
-            SelectedRecordVideoBitrate = 5000000;
-            SelectedRecordAudioBitrate = 160000;
-            SelectedRecordFrameRate = 60;
-            RecordDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
-            RegionSelectionMode = RegionSelectionMode.UserRegion;
-            RecordMicrophone = false;
         }
 
 
@@ -149,7 +108,12 @@ namespace ScreenRecorder
             set => SetProperty(ref _windowTop, value);
         }
 
-
+        [JsonIgnore]
+        public int CurrentRegion
+        {
+            get => Get(1);
+            set => Set(value);
+        }
 
         private string _selectedRecordFormat;
 
@@ -331,35 +295,6 @@ namespace ScreenRecorder
             set => SetProperty(ref _recordMicrophone, value);
         }
 
-
-
-
-
-        private void Validation()
-        {
-            lock (this)
-            {
-                if (string.IsNullOrWhiteSpace(SelectedRecordFormat))
-                {
-                    SelectedRecordFormat = "mp4";
-                }
-
-                if (!AppManager.Instance.EncoderVideoCodecs?.Select(x => x.VideoCodec).Contains(SelectedRecordVideoCodec) ?? false)
-                {
-                    SelectedRecordVideoCodec = VideoCodec.H264;
-                }
-
-                if (!AppManager.Instance.EncoderAudioCodecs?.Select(x => x.AudioCodec).Contains(SelectedRecordAudioCodec) ?? false)
-                {
-                    SelectedRecordAudioCodec = AudioCodec.Aac;
-                }
-
-                if (string.IsNullOrWhiteSpace(ScreenCaptureMonitor))
-                {
-                    ScreenCaptureMonitor = CaptureTarget.PrimaryDisplay.DeviceName;
-                }
-            }
-        }
 
         public void Dispose()
         {

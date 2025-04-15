@@ -53,7 +53,8 @@ namespace ScreenRecorder
             switch (msg)
             {
                 case 0x0046:
-                                        if (_windowHandle != IntPtr.Zero)
+                    #region Magnetic Move
+                    if (_windowHandle != IntPtr.Zero)
                     {
                         Windowpos windowPos = (Windowpos)message.GetLParam(typeof(Windowpos));
 
@@ -85,7 +86,7 @@ namespace ScreenRecorder
                         }
                         Marshal.StructureToPtr(windowPos, lParam, false);
                     }
-                    
+                    #endregion
                     break;
             }
 

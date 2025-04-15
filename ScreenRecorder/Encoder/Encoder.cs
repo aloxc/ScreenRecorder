@@ -29,7 +29,8 @@ namespace ScreenRecorder.Encoder
     {
         private class MediaBuffer : IDisposable
         {
-            
+            #region Fields
+
             private readonly object _videoSyncObject = new object();
             private readonly object _audioSyncObject = new object();
             private readonly IVideoSource _videoSource;
@@ -54,9 +55,10 @@ namespace ScreenRecorder.Encoder
             private readonly int _samplesBytesPerFrame;
             private readonly int _framesPerAdditinalSample;
 
-            
+            #endregion
 
-            
+            #region Constructors
+
             public MediaBuffer(IVideoSource videoSource, IAudioSource audioSource)
             {
                 _enableEvent = new ManualResetEvent(false);
@@ -92,9 +94,10 @@ namespace ScreenRecorder.Encoder
                 _audioWorkerThread?.Start();
             }
 
-            
+            #endregion
 
-            
+            #region Helpers
+
             private void AudioWorkerThreadHandler()
             {
                 int samplesPerAudioFrame = _samplesPerFrame;
@@ -363,7 +366,7 @@ namespace ScreenRecorder.Encoder
                 return null;
             }
 
-            
+            #endregion
         }
 
         private class EncoderArguments
@@ -381,7 +384,8 @@ namespace ScreenRecorder.Encoder
             public VideoSize VideoSize { get; set; }
         }
 
-        
+        #region Bindable Properties
+
         private ulong _videoFramesCount;
 
         public ulong VideoFramesCount
@@ -500,9 +504,10 @@ namespace ScreenRecorder.Encoder
             }
         }
 
-        
+        #endregion
 
-        
+        #region Helpers
+
         private Thread _workerThread = null;
 
         private ManualResetEvent _needToStop = null;
@@ -662,9 +667,10 @@ namespace ScreenRecorder.Encoder
             }
         }
 
-        
+        #endregion
 
-        
+        #region Events
+
         public event EncoderStoppedEventHandler EncoderStopped;
 
         protected virtual void OnEncoderStopped(EncoderStoppedEventArgs args)
@@ -678,6 +684,6 @@ namespace ScreenRecorder.Encoder
             EncoderFirstStarting?.Invoke(this, EventArgs.Empty);
         }
 
-        
+        #endregion
     }
 }

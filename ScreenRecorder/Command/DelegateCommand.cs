@@ -15,13 +15,15 @@ namespace ScreenRecorder.Command
     {
         private GlobalHotKey _globalHotKey;
 
-        
+        #region Property backing fields
+
         private readonly object _syncLock = new object();
         private readonly Func<object, bool> _mCanExecute;
         private readonly Action<object> _executeAction;
         private bool _isExecuting;
 
-        
+        #region Constructors
+
         public DelegateCommand(Action<object> execute, Func<object, bool> canExecute, KeyGesture keyGesture = null)
         {
             var callback = execute ?? throw new ArgumentNullException(nameof(execute));
@@ -49,20 +51,22 @@ namespace ScreenRecorder.Command
         {
         }
 
-        
+        #endregion
 
-        
+        #region Events
+
         public event EventHandler CanExecuteChanged
         {
             add => CommandManager.RequerySuggested += value;
             remove => CommandManager.RequerySuggested -= value;
         }
 
-        
+        #endregion
 
-        
+        #endregion
 
-        
+        #region ICommand Members
+
         public bool IsExecuting
         {
             get
@@ -358,7 +362,7 @@ namespace ScreenRecorder.Command
                 dicConfig.Add("Shift", Modifiers.HasFlag(ModifierKeys.Shift).ToString());
                 dicConfig.Add("Windows", Modifiers.HasFlag(ModifierKeys.Windows).ToString());
             }
-
+            
             return dicConfig;
         }
 
@@ -400,6 +404,6 @@ namespace ScreenRecorder.Command
             }
         }
 
-        
+        #endregion
     }
 }

@@ -1,0 +1,80 @@
+{
+  "ScreenCaptureMonitor": "\\\\PRIMARY_DISPLAY_CAPTURE_TARGET\\\\",
+  "ScreenCaptureCursorVisible": "False",
+  "SelectedRecordFormat": "mp4",
+  "SelectedRecordVideoCodec": "H264",
+  "SelectedRecordAudioCodec": "Aac",
+  "SelectedRecordVideoBitrate": 5000000,
+  "SelectedRecordAudioBitrate": 160000,
+  "SelectedRecordFrameRate": 30,
+  "RecordDirectory": "C:\\Users\\mcncl\\Desktop",
+  "RegionSelectionMode": "UserRegion",
+  "RecordMicrophone": "False",
+  "WindowLeft": 1538,
+  "WindowTop": 934,
+  "Regions": [
+    {
+      "RegionName": "B站",
+      "Left": 193,
+      "Top": 283,
+      "Width": 1078,
+      "Height": 604
+    },
+    {
+      "RegionName": "全屏",
+      "Left": 5,
+      "Top": 5,
+      "Width": 1910,
+      "Height": 1070
+    },
+    {
+      "RegionName": "大地影院",
+      "Left": 463,
+      "Top": 297,
+      "Width": 985,
+      "Height": 514
+    },
+    {
+      "RegionName": "金牌影视电影",
+      "Left": 258,
+      "Top": 258,
+      "Width": 1392,
+      "Height": 777
+    },
+    {
+      "RegionName": "金牌影视电视剧",
+      "Left": 258,
+      "Top": 264,
+      "Width": 1036,
+      "Height": 568
+    },
+    {
+      "RegionName": "杰克影音",
+      "Left": 381,
+      "Top": 445,
+      "Width": 856,
+      "Height": 473
+    },
+    {
+      "RegionName": "por",
+      "Left": 295,
+      "Top": 253,
+      "Width": 1316,
+      "Height": 740
+    },
+    {
+      "RegionName": "配置7a",
+      "Left": 340,
+      "Top": 29,
+      "Width": 640,
+      "Height": 640
+    },
+    {
+      "RegionName": "配置8axx",
+      "Left": 193,
+      "Top": 283,
+      "Width": 1078,
+      "Height": 604
+    }
+  ]
+}

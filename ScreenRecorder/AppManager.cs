@@ -9,7 +9,7 @@ namespace ScreenRecorder
 {
     public sealed class AppManager : NotifyPropertyBase, IDisposable
     {
-        
+
         private static volatile AppManager _instance;
         private static object _syncRoot = new object();
 
@@ -115,9 +115,9 @@ namespace ScreenRecorder
             private set => SetProperty(ref _notSupportedHwHevc, value);
         }
 
-        
 
-        
+
+
         public void Initialize()
         {
             if (IsInitialized)
@@ -186,6 +186,6 @@ namespace ScreenRecorder
             IsInitialized = false;
         }
 
-        
+
     }
 }
