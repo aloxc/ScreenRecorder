@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using System.Windows;
 
 namespace ScreenRecorder.Config
 {
@@ -17,27 +18,27 @@ namespace ScreenRecorder.Config
         public string RegionName
         {
             get => Get("配置名称");
-            private set { Set(value); }
+            set { Set(value); }
         }
         public int Left
         {
             get => Get(200);
-            private set { Set(value); }
+            set { Set(value); }
         }
         public int Top
         {
             get => Get(150);
-            private set { Set(value); }
+            set { Set(value); }
         }
         public int Width
         {
             get => Get(500);
-            private set { Set(value); }
+            set { Set(value); }
         }
         public int Height
         {
             get => Get(400);
-            private set { Set(value); }
+            set { Set(value); }
         }
 
         public override string ToString()
@@ -52,7 +53,5 @@ namespace ScreenRecorder.Config
             );
         }
 
-        public static Rectangle ToRectangle(Region region) =>
-            new Rectangle(region.Left, region.Top, region.Width, region.Height);
     }
 }

@@ -10,10 +10,13 @@ using System.Windows.Media;
 using GalaSoft.MvvmLight.Command;
 using Microsoft.VisualBasic.FileIO;
 using ScreenRecorder.Command;
+using ScreenRecorder.Config;
 using ScreenRecorder.Encoder;
+using ScreenRecorder.Extension;
 using ScreenRecorder.Properties;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
+using SharpDX;
 using mb = System.Windows.Media.Brush;
 using mbs = System.Windows.Media.Brushes;
 
@@ -232,10 +235,59 @@ namespace ScreenRecorder
                                 ? target
                                 : AppConfig.Instance.ScreenCaptureMonitor;
                             var region = new Rect(0, 0, double.MaxValue, double.MaxValue);
+                            AppConfig config = AppConfig.Instance;
+                            if (o == null)
+                            {
+                                //直接点击录制按钮
+                                region = config.Regions[config.CurrentRegion - 1].ToRect();
+                            }
+                            else
+                            {
+                                //新选择区域
+                                var regionSelectorWindow = new RegionSelectorWindow()
+                                {
+                                    RegionSelectionMode = AppConfig.Instance.RegionSelectionMode,
+                                };
+                                if (!regionSelectorWindow.ShowDialog().Value)
+                                {
+                                    return;
+                                }
+                                var result = regionSelectorWindow.RegionSelectionResult;
+                                if (result != null)
+                                {
+                                    region = result.Region;
 
+                                    region.Width = ((int)region.Width) & (~0x01);
+                                    region.Height = ((int)region.Height) & (~0x01);
+
+                                    if (region.Width < 100 || region.Height < 100)
+                                    {
+                                        MessageBox.Show(
+                                            ScreenRecorder.Properties.Resources.RegionSizeError,
+                                            AppConstants.AppName,
+                                            MessageBoxButton.OK,
+                                            MessageBoxImage.Error
+                                        );
+                                        return;
+                                    }
+
+                                    Config.Region pos = config.Regions[config.CurrentRegion - 1];
+                                    pos.Left = (int)region.Left;
+                                    pos.Top = (int)region.Top;
+                                    pos.Width = (int)region.Width;
+                                    pos.Height = (int)region.Height;
+                                }
+                            }
+                            try
+                            {
+                            }
+                            finally
+                            {
+                            }
                             switch (displayDeviceName)
                             {
                                 case CaptureTarget.PrimaryCaptureTargetDeviceName:
+                                    //直接点击录制按钮
                                     displayDeviceName = System
                                         .Windows
                                         .Forms
@@ -245,7 +297,8 @@ namespace ScreenRecorder
 
                                     break;
                                 case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                    var regionSelectorWindow = new Regionor.RegionSelectorWindow()
+                                    //新选择区域
+                                    var regionSelectorWindow = new RegionSelectorWindow()
                                     {
                                         RegionSelectionMode = AppConfig
                                             .Instance
@@ -280,6 +333,29 @@ namespace ScreenRecorder
                                                 );
                                                 return;
                                             }
+
+                                            Config.Region pos = AppConfig.Instance.Regions[
+                                                AppConfig.Instance.CurrentRegion - 1
+                                            ];
+                                            pos.Left = (int)region.Left;
+                                            pos.Top = (int)region.Top;
+                                            pos.Width = (int)region.Width;
+                                            pos.Height = (int)region.Height;
+
+                                            SuperRegionSelectorViewModel srs =
+                                                SuperRegionSelectorViewModel.Instance;
+                                            srs.SetRegion();
+                                            double widthDip = srs.WidthDip;
+                                            double topDip = srs.TopDip;
+                                            double heightDip = srs.HeightDip;
+                                            double leftDip = srs.LeftDip;
+                                            double top = topDip - 75;
+                                            if (top < 10)
+                                            {
+                                                top = topDip + heightDip + 2;
+                                            }
+                                            MainWindow.Instance.Left = leftDip;
+                                            MainWindow.Instance.Top = top;
                                         }
                                     }
                                     finally
