@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using ScreenRecorder.Rename;
 
 namespace ScreenRecorder
 {
@@ -27,6 +28,15 @@ namespace ScreenRecorder
                 Activate();
             }
         }
+        void CloseButton_Click(object Sender, RoutedEventArgs Args)
+        {
+            if (RenameWindow.Instance != null && RenameWindow.HasWindow)
+            {
+                RenameWindow.Instance.Close();
+            }
+            Close();
+        }
+
         void MenuExit_Click(object Sender, RoutedEventArgs Args) => Close();
 
     }

@@ -15,22 +15,22 @@ namespace ScreenRecorder.Rename
             
         }
 
-        public static RenameWindow _instance;
+        public static RenameWindow Instance;
         public static bool HasWindow = false;
 
         public static void ShowInstance()
         {
-            if (_instance == null)
+            if (Instance == null)
             {
-                _instance = new RenameWindow();
-                _instance.Closed += (S, E) =>
+                Instance = new RenameWindow();
+                Instance.Closed += (S, E) =>
                 {
-                    _instance = null;
+                    Instance = null;
                     HasWindow = false;
                 };
             }
             HasWindow = true;
-            _instance.ShowAndFocus();
+            Instance.ShowAndFocus();
         }
 
         void Renameit(object sender, RoutedEventArgs e)

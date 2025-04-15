@@ -187,12 +187,8 @@ namespace ScreenRecorder
         private DelegateCommand _openFolderInWindowExplorerCommand;
         private DelegateCommand _openRecordDirecotryCommand;
         private DelegateCommand _selectRecordDirectory;
-        private DelegateCommand _windowCloseCommand;
         private DelegateCommand _windowExpandCommand;
 
-        
-
-        
         public DelegateCommand StartScreenRecordCommand => _startScreenRecordCommand ??
             (_startScreenRecordCommand = new DelegateCommand(o =>
             {
@@ -378,14 +374,7 @@ namespace ScreenRecorder
 
 
         
-        public DelegateCommand WindowCloseCommand => _windowCloseCommand ??
-            (_windowCloseCommand = new DelegateCommand(o =>
-            {
-                if (o is Window window)
-                {
-                    window.Close();
-                }
-            }, o => o is Window));
+        
         public DelegateCommand WindowExpandCommand => _windowExpandCommand ??
             (_windowCloseCommand = new DelegateCommand(o =>
             {

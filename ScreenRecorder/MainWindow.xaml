@@ -493,7 +493,7 @@
                     Grid.Column="0"
                     Margin="3"
                     behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
-                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=WindowCloseCommand}"
+                    Click="CloseButton_Click"
                     CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
                     Content="{StaticResource Icon_Close}"
                     Style="{StaticResource IconButtonStyle}"

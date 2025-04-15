@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -7,7 +8,34 @@ namespace ScreenRecorder
     public abstract class NotifyPropertyBase : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
+        readonly Dictionary<string, object> _dictionary = new Dictionary<string, object>();
 
+        protected T Get<T>(T Default = default, [CallerMemberName] string PropertyName = "")
+        {
+            lock (_dictionary)
+            {
+                if (_dictionary.TryGetValue(PropertyName, out var obj) && obj is T val)
+                {
+                    return val;
+                }
+            }
+
+            return Default;
+        }
+        protected void Set<T>(T Value, [CallerMemberName] string PropertyName = "")
+        {
+            lock (_dictionary)
+            {
+                if (_dictionary.ContainsKey(PropertyName))
+                {
+                    _dictionary[PropertyName] = Value;
+                }
+                else
+                    _dictionary.Add(PropertyName, Value);
+            }
+
+            OnPropertyChanged(PropertyName);
+        }
         protected bool SetProperty<T>(ref T storage, T value, [CallerMemberName] string propertyName = "")
         {
             if (EqualityComparer<T>.Default.Equals(storage, value))

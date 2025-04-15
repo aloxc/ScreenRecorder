@@ -6,11 +6,23 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Threading;
+using System.Reflection;
+using System.IO;
 
 namespace ScreenRecorder
 {
     public class Utils
     {
+        public static string AppDir
+        {
+            get
+            {
+                var location = Assembly.GetEntryAssembly()?.Location;
+
+                return location == null ? "" : Path.GetDirectoryName(location);
+            }
+        }
+
         [DllImport("gdi32.dll", EntryPoint = "DeleteObject")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool DeleteObject([In] IntPtr hObject);
