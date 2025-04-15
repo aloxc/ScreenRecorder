@@ -2,7 +2,10 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
@@ -14,6 +17,7 @@ namespace ScreenRecorder
     public partial class MainWindow : Window
     {
         public static MainWindow Instance;
+        private readonly ColorAnimation _colorAnimation;
 
         public MainWindow()
         {
@@ -22,6 +26,19 @@ namespace ScreenRecorder
             Loaded += MainWindow_Loaded;
 
             Instance = this;
+
+            // 创建颜色动画
+            _colorAnimation = new ColorAnimation
+            {
+                From = Colors.Fuchsia,
+                To = Colors.SpringGreen,
+                Duration = TimeSpan.FromSeconds(0.5),
+                AutoReverse = true,
+                RepeatBehavior = RepeatBehavior.Forever
+            };
+
+            // 启动动画
+            StartColorAnimation();
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -54,7 +71,36 @@ namespace ScreenRecorder
             //}
             //Console.WriteLine(changes);
         }
+        private void StartColorAnimation()
+        {
+            var iconBrush = new SolidColorBrush(Colors.Red);
+            iconBrush.BeginAnimation(SolidColorBrush.ColorProperty, _colorAnimation);
 
+            // 使用DispatcherTimer定期更新图标
+            var timer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(100)
+            };
+
+            timer.Tick += (s, e) =>
+            {
+                AppTaskbarIcon.IconSource = CreateColoredIcon(iconBrush.Color);
+            };
+
+            timer.Start();
+        }
+
+        private ImageSource CreateColoredIcon(System.Windows.Media.Color color)
+        {
+            var drawing = new GeometryDrawing(
+                new SolidColorBrush(color),
+                null,
+                ((GeometryDrawing)((DrawingImage)Resources["TrayIconBase"]).Drawing).Geometry);
+            var drawingGroup = new DrawingGroup();
+            drawingGroup.Children.Add(drawing);
+
+            return new DrawingImage(drawingGroup);
+        }
         void ShowHideMainWindow(object Sender, RoutedEventArgs Args)
         {
             if (Visibility == Visibility.Visible)

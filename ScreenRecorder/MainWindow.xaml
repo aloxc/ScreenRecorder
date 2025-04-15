@@ -27,7 +27,11 @@
     WindowStyle="None"
     mc:Ignorable="d">
     <Window.Resources>
-
+        <DrawingImage x:Key="TrayIconBase">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Brush="White" Geometry="M960 854.72h-105.28V960h-105.6v-105.28H169.28V274.88H64v-105.6h105.28V64h105.6v105.28h579.84v579.84H960zM274.88 274.88v474.24h474.24V274.88z m416 416H332.8V332.8h358.4z" />
+            </DrawingImage.Drawing>
+        </DrawingImage>
         <Style
             x:Key="RecordButtonBaseStyle"
             BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
@@ -162,15 +166,67 @@
                 <tb:TaskbarIcon.ContextMenu>
                     <ContextMenu>
                         <MenuItem
+                            FontSize="15"
+                            Header="快捷键列表"
+                            ItemsSource="{Binding Source={x:Static sc:HotKeyDesc.Instance}, Path=HotKeys, Mode=OneWay}">
+                            <MenuItem.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <!--  使用垂直StackPanel确保单列  -->
+                                    <StackPanel Orientation="Vertical" />
+                                </ItemsPanelTemplate>
+                            </MenuItem.ItemsPanel>
+
+                            <MenuItem.ItemTemplate>
+
+                                <DataTemplate>
+                                    <MenuItem Header="{Binding DescExt}">
+                                        <MenuItem.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <!--  使用垂直StackPanel确保单列  -->
+                                                <StackPanel Orientation="Vertical" />
+                                            </ItemsPanelTemplate>
+                                        </MenuItem.ItemsPanel>
+                                        <MenuItem.Icon>
+                                            <Path
+                                                Data="{Binding IconData}"
+                                                Fill="Red"
+                                                Stretch="Uniform" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </DataTemplate>
+                            </MenuItem.ItemTemplate>
+                            <!-- MenuItem.Icon>
+                                <Path
+                                    Width="13"
+                                    Margin="5"
+                                    Data="{Binding IconData}"
+                                    Fill="Red" />
+
+                            </MenuItem.Icon>
+                            <MenuItem.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DescExt}" />
+                                </DataTemplate>
+                            </MenuItem.ItemTemplate-->
+                        </MenuItem>
+                        <MenuItem
                             Click="ShowHideMainWindow"
                             FontSize="15"
                             Foreground="Black"
-                            Header="隐藏|显示屏幕录像机(Alt+H)" />
+                            Header="隐藏|显示屏幕录像机(Alt+H)">
+                            <MenuItem.Icon>
+                                <StaticResource ResourceKey="Icon_Expand" />
+                            </MenuItem.Icon>
+                        </MenuItem>
                         <MenuItem
                             Click="MenuExit_Click"
                             FontSize="15"
                             Foreground="Black"
-                            Header="退出(Alt+C)" />
+                            Header="退出(Alt+C)">
+                            <MenuItem.Icon>
+                                <StaticResource ResourceKey="Icon_Close" />
+                            </MenuItem.Icon>
+                        </MenuItem>
                     </ContextMenu>
                 </tb:TaskbarIcon.ContextMenu>
             </tb:TaskbarIcon>
@@ -205,7 +261,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d1}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置1(Alt+1)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -214,7 +270,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d2}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置2(Alt+2)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -223,7 +279,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d3}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置3(Alt+3)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -233,7 +289,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d4}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="框选区域" />
+                                    ToolTip="配置4(Alt+4)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -242,7 +298,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d5}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置5(Alt+5)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -252,7 +308,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d6}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置6(Alt+6)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -261,7 +317,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d7}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置7(Alt+7)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -270,7 +326,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d8}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置8(Alt+8)" />
                                 <Button
                                     Width="20"
                                     Height="20"
@@ -279,7 +335,7 @@
                                     CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                     Content="{StaticResource Icon_d9}"
                                     Style="{StaticResource IconButtonStyle}"
-                                    ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                    ToolTip="配置9(Alt+9)" />
                             </StackPanel>
                         </StackPanel>
                     </Grid>
