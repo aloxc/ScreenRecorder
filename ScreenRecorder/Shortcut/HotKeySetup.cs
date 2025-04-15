@@ -10,7 +10,7 @@ namespace ScreenRecorder.Shortcut
 {
     public class HotKeySetup : IDisposable
     {
-        private static List<HotkeyModel> AllHotKeys = new List<HotkeyModel>();
+        public List<HotkeyModel> AllHotKeys = new List<HotkeyModel>();
 
         private static HotKeySetup _instance;
         private static readonly object SyncRoot = new object();
@@ -32,140 +32,141 @@ namespace ScreenRecorder.Shortcut
                         if (_instance == null)
                         {
                             _instance = new HotKeySetup();
+                            _instance.AllHotKeys.AddRange(
+                                new[]
+                                {
+                                    new HotkeyModel(
+                                        ServiceName.Recording,
+                                        Keys.F3,
+                                        Modifiers.None,
+                                        true,
+                                        cmd.StartScreenRecordCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.Pause,
+                                        Keys.F4,
+                                        Modifiers.None,
+                                        true,
+                                        cmd.PauseScreenRecordCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig1,
+                                        Keys.D1,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig2,
+                                        Keys.D2,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig3,
+                                        Keys.D3,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig4,
+                                        Keys.D4,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig5,
+                                        Keys.D5,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig6,
+                                        Keys.D6,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig7,
+                                        Keys.D7,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig8,
+                                        Keys.D8,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ChangeConfig9,
+                                        Keys.D9,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.ChangeConfigCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.OpenFolder,
+                                        Keys.O,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.OpenFolderInWindowExplorerCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.OpenFile,
+                                        Keys.F,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.OpenFileCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.DeleteVideo,
+                                        Keys.D,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.DeleteVideoCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.Rename,
+                                        Keys.R,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.OpenRenameWindowCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.ShowHideUI,
+                                        Keys.Q,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.WindowExpandCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.CloseApp,
+                                        Keys.C,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.WindowCloseCommand
+                                    ),
+                                    new HotkeyModel(
+                                        ServiceName.SelectRegion,
+                                        Keys.A,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.SelectRegionCommand
+                                    ),
+                                }
+                            );
                         }
                     }
                 }
-                AllHotKeys.AddRange(
-                    new[]
-                    {
-                        new HotkeyModel(
-                            ServiceName.Recording,
-                            Keys.F3,
-                            Modifiers.None,
-                            true,
-                            cmd.StartScreenRecordCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.Pause,
-                            Keys.F4,
-                            Modifiers.None,
-                            true,
-                            cmd.PauseScreenRecordCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig1,
-                            Keys.D1,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig2,
-                            Keys.D2,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig3,
-                            Keys.D3,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig4,
-                            Keys.D4,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig5,
-                            Keys.D5,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig6,
-                            Keys.D6,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig7,
-                            Keys.D7,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig8,
-                            Keys.D8,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ChangeConfig9,
-                            Keys.D9,
-                            Modifiers.Alt,
-                            true,
-                            cmd.ChangeConfigCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.OpenFolder,
-                            Keys.O,
-                            Modifiers.Alt,
-                            true,
-                            cmd.OpenFolderInWindowExplorerCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.OpenFile,
-                            Keys.F,
-                            Modifiers.Alt,
-                            true,
-                            cmd.OpenFileCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.DeleteVideo,
-                            Keys.D,
-                            Modifiers.Alt,
-                            true,
-                            cmd.DeleteVideoCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.Rename,
-                            Keys.R,
-                            Modifiers.Alt,
-                            true,
-                            cmd.OpenRenameWindowCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.ShowHideUI,
-                            Keys.Q,
-                            Modifiers.Alt,
-                            true,
-                            cmd.WindowExpandCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.CloseApp,
-                            Keys.C,
-                            Modifiers.Alt,
-                            true,
-                            cmd.WindowCloseCommand
-                        ),
-                        new HotkeyModel(
-                            ServiceName.SelectRegion,
-                            Keys.A,
-                            Modifiers.Alt,
-                            true,
-                            cmd.SelectRegionCommand
-                        ),
-                    }
-                );
+
                 return _instance;
             }
         }

@@ -8,6 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mediaEncoder="clr-namespace:MediaEncoder;assembly=MediaEncoder"
     xmlns:properties="clr-namespace:ScreenRecorder.Properties"
+    xmlns:sc="clr-namespace:ScreenRecorder.Shortcut"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:tb="http://www.hardcodet.net/taskbar"
     Title="屏幕录像机"
@@ -362,7 +363,7 @@
                                 Content="{StaticResource Icon_CursorClick}"
                                 IsEnabled="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}"
                                 Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}" />
+                                ToolTip="框选区域(Alt+A)" />
                             <Button
                                 Width="20"
                                 Height="20"
@@ -371,7 +372,7 @@
                                 Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=OpenRecordDirecotryCommand}"
                                 Content="{StaticResource Icon_FolderOpen}"
                                 Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.OpenEncodingFolderInFileExplorer}" />
+                                ToolTip="打开输出目录" />
                         </StackPanel>
                     </Grid>
 
@@ -489,302 +490,395 @@
                         IsOpen="{Binding Path=IsChecked, ElementName=RecordSetting, Mode=TwoWay}"
                         Placement="Bottom"
                         StaysOpen="False">
-                        <Border
-                            MinWidth="400"
-                            Background="{StaticResource DarkGrayBrush}"
-                            BorderBrush="{StaticResource BlackBrush}"
-                            BorderThickness="1"
-                            SnapsToDevicePixels="True">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
+                        <TabControl
+                            Grid.Row="0"
+                            Width="400"
+                            Height="400"
+                            Margin="5,10,0,0"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="0">
+                            <TabControl.Resources>
+                                <Style TargetType="TabItem">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="TabItem">
+                                                <Border
+                                                    Name="Border"
+                                                    Margin="0"
+                                                    BorderBrush="Gainsboro"
+                                                    BorderThickness="0,0,0,1"
+                                                    CornerRadius="4,4,0,0">
+                                                    <ContentPresenter
+                                                        x:Name="ContentSite"
+                                                        Margin="10,2"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        ContentSource="Header" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Border" Property="Background" Value="{StaticResource BlackBrush}" />
+                                                        <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,1" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="False">
+                                                        <Setter TargetName="Border" Property="Background" Value="{StaticResource DeepDarkGrayBrush}" />
+                                                        <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,0" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </TabControl.Resources>
+                            <TabItem
+                                Background="{StaticResource DarkGrayBrush}"
+                                Foreground="{StaticResource WhiteBrush}"
+                                Header="设置">
                                 <Border
-                                    Grid.Row="0"
-                                    Grid.Column="0"
-                                    Background="{StaticResource DeepDarkGrayBrush}"
-                                    BorderBrush="{StaticResource BlackBrush}"
-                                    BorderThickness="0,0,0,1">
-                                    <Grid Margin="3">
-                                        <TextBlock
-                                            Margin="3,0"
-                                            VerticalAlignment="Center"
-                                            Foreground="{StaticResource WhiteBrush}"
-                                            Text="{x:Static properties:Resources.EncoderSettings}" />
-
-                                        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                                            <StackPanel.Resources>
-                                                <Style BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" TargetType="{x:Type Button}">
-                                                    <Setter Property="Margin" Value="3,0,0,0" />
-                                                    <Setter Property="Width" Value="25" />
-                                                    <Setter Property="Height" Value="25" />
-                                                </Style>
-                                            </StackPanel.Resources>
-                                        </StackPanel>
-                                    </Grid>
-                                </Border>
-                                <Grid Grid.Row="1" Grid.Column="0">
-                                    <Border
-                                        Margin="5"
-                                        Background="{StaticResource DeepDarkGrayBrush}"
-                                        BorderBrush="{StaticResource BlackBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="2">
-                                        <Grid IsEnabled="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStopped, Mode=OneWay}">
-                                            <Grid.Resources>
-                                                <Style TargetType="{x:Type TextBlock}">
-                                                    <Setter Property="VerticalAlignment" Value="Center" />
-                                                    <Setter Property="TextAlignment" Value="Right" />
-                                                    <Setter Property="Foreground" Value="{StaticResource WhiteBrush}" />
-                                                </Style>
-                                            </Grid.Resources>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition />
-                                                <RowDefinition />
-                                                <!--  Video Codec  -->
-                                                <RowDefinition />
-                                                <!--  Video Bitrate  -->
-                                                <RowDefinition />
-                                                <!--  Audio Codec  -->
-                                                <RowDefinition />
-                                                <!--  Audio Bitrate  -->
-                                                <RowDefinition />
-                                                <!--  Frame Rate  -->
-                                                <RowDefinition />
-                                                <!--  Capture Display  -->
-                                                <RowDefinition />
-                                                <!--  Recording Path  -->
-                                                <RowDefinition />
-                                                <!--  ETC Options  -->
-                                                <RowDefinition />
-                                                <!--  Warning  -->
-                                            </Grid.RowDefinitions>
-                                            <TextBlock
-                                                Grid.Row="0"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderFileFormat}" />
-                                            <TextBlock
-                                                Grid.Row="1"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderVideoCodec}" />
-                                            <TextBlock
-                                                Grid.Row="2"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderVideoBitrate}" />
-                                            <TextBlock
-                                                Grid.Row="3"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderAudioCodec}" />
-                                            <TextBlock
-                                                Grid.Row="4"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderAudioBitrate}" />
-                                            <TextBlock
-                                                Grid.Row="5"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderFrameRate}" />
-                                            <TextBlock
-                                                Grid.Row="6"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderCaptureDisplay}" />
-                                            <TextBlock
-                                                Grid.Row="7"
-                                                Grid.Column="0"
-                                                Margin="3"
-                                                Text="{x:Static properties:Resources.EncoderBaseDirectory}" />
-
-                                            <ComboBox
-                                                Grid.Row="0"
-                                                Grid.Column="1"
-                                                Margin="3"
-                                                DisplayMemberPath="Name"
-                                                ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=EncoderFormats, Mode=OneWay}"
-                                                SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordFormat, Mode=TwoWay}"
-                                                SelectedValuePath="Format" />
-                                            <ComboBox
-                                                Grid.Row="1"
-                                                Grid.Column="1"
-                                                Margin="3"
-                                                DisplayMemberPath="Name"
-                                                ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=EncoderVideoCodecs, Mode=OneWay}"
-                                                SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoCodec, Mode=TwoWay}"
-                                                SelectedValuePath="VideoCodec" />
-                                            <ComboBox
-                                                Grid.Row="2"
-                                                Grid.Column="1"
-                                                Margin="3"
-                                                ItemTemplate="{StaticResource BitrateDataTemplate}"
-                                                ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=VideoBitrates}"
-                                                SelectedItem="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoBitrate, Mode=TwoWay}" />
-                                            <ComboBox
-                                                Grid.Row="3"
-                                                Grid.Column="1"
-                                                Margin="3"
-                                                DisplayMemberPath="Name"
-                                                ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=EncoderAudioCodecs, Mode=OneWay}"
-                                                SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordAudioCodec, Mode=TwoWay}"
-                                                SelectedValuePath="AudioCodec" />
-                                            <ComboBox
-                                                Grid.Row="4"
-                                                Grid.Column="1"
-                                                Margin="3"
-                                                ItemTemplate="{StaticResource BitrateDataTemplate}"
-                                                ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=AudioBitrates}"
-                                                SelectedItem="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordAudioBitrate, Mode=TwoWay}" />
-                                            <ComboBox
-                                                Grid.Row="5"
-                                                Grid.Column="1"
-                                                Margin="3"
-                                                ItemTemplate="{StaticResource FramerateDataTemplate}"
-                                                ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordFramerates}"
-                                                SelectedItem="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordFrameRate, Mode=TwoWay}" />
-                                            <Grid
-                                                Grid.Row="6"
-                                                Grid.Column="1"
-                                                Margin="3">
-                                                <ComboBox
-                                                    Name="ComboBoxCaptureDisplay"
-                                                    DisplayMemberPath="Description"
-                                                    ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=CaptureTargets, Mode=OneWay}"
-                                                    SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=ScreenCaptureMonitor, Mode=TwoWay}"
-                                                    SelectedValuePath="DeviceName" />
+                                    Width="400"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    SnapsToDevicePixels="True">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            Background="{StaticResource DeepDarkGrayBrush}"
+                                            BorderBrush="{StaticResource BlackBrush}"
+                                            BorderThickness="0,0,0,1">
+                                            <Grid Margin="3">
                                                 <TextBlock
-                                                    Margin="6,0,30,0"
+                                                    Margin="3,0"
                                                     VerticalAlignment="Center"
-                                                    Foreground="{StaticResource CrimsonBrush}"
-                                                    IsHitTestVisible="False"
-                                                    Text="{x:Static properties:Resources.DisplayNotFound}">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="{x:Type TextBlock}">
-                                                            <Setter Property="Visibility" Value="Hidden" />
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding Path=SelectedIndex, ElementName=ComboBoxCaptureDisplay, Mode=OneWay}" Value="-1">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
+                                                    Foreground="{StaticResource WhiteBrush}"
+                                                    Text="{x:Static properties:Resources.EncoderSettings}" />
+
+                                                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                                    <StackPanel.Resources>
+                                                        <Style BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" TargetType="{x:Type Button}">
+                                                            <Setter Property="Margin" Value="3,0,0,0" />
+                                                            <Setter Property="Width" Value="25" />
+                                                            <Setter Property="Height" Value="25" />
                                                         </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
+                                                    </StackPanel.Resources>
+                                                </StackPanel>
                                             </Grid>
-                                            <Grid Grid.Row="7" Grid.Column="1">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="80" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBox
-                                                    Grid.Row="0"
-                                                    Grid.Column="0"
-                                                    Margin="3"
-                                                    VerticalAlignment="Center"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordDirectory, Mode=OneWay}">
-                                                    <TextBox.ContextMenu>
-                                                        <ContextMenu>
-                                                            <MenuItem
-                                                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=OpenFolderInWindowExplorerCommand, Mode=OneWay}"
-                                                                CommandParameter="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordDirectory, Mode=OneWay}"
-                                                                Header="{x:Static properties:Resources.OpenFolderInFileExplorer}" />
-                                                        </ContextMenu>
-                                                    </TextBox.ContextMenu>
-                                                </TextBox>
-                                                <Button
-                                                    Grid.Row="0"
-                                                    Grid.Column="1"
-                                                    Margin="0,3,3,3"
-                                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=SelectRecordDirectory, Mode=OneWay}"
-                                                    Content="{x:Static properties:Resources.Browse}" />
-                                            </Grid>
-                                            <WrapPanel
-                                                Grid.Row="8"
-                                                Grid.Column="0"
-                                                Grid.ColumnSpan="2"
-                                                HorizontalAlignment="Right"
-                                                Orientation="Horizontal">
-                                                <CheckBox
-                                                    Margin="5,2,0,5"
-                                                    HorizontalAlignment="Right"
-                                                    VerticalAlignment="Center"
-                                                    Content="{x:Static properties:Resources.RecordMicrophone}"
-                                                    Foreground="{StaticResource WhiteBrush}"
-                                                    IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordMicrophone, Mode=TwoWay}" />
-                                                <CheckBox
-                                                    Margin="5,2,0,5"
-                                                    HorizontalAlignment="Right"
-                                                    VerticalAlignment="Center"
-                                                    Content="{x:Static properties:Resources.CaptureCursor}"
-                                                    Foreground="{StaticResource WhiteBrush}"
-                                                    IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=ScreenCaptureCursorVisible, Mode=TwoWay}" />
-                                            </WrapPanel>
+                                        </Border>
+                                        <Grid Grid.Row="1" Grid.Column="0">
                                             <Border
-                                                Grid.Row="9"
-                                                Grid.Column="0"
-                                                Grid.ColumnSpan="2"
-                                                Margin="3,3,3,6"
-                                                HorizontalAlignment="Center"
-                                                Background="#313131"
-                                                BorderBrush="Transparent"
-                                                BorderThickness="0"
-                                                CornerRadius="3">
-                                                <Border.Style>
-                                                    <Style TargetType="{x:Type Border}">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                        <Style.Triggers>
-                                                            <MultiDataTrigger>
-                                                                <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=NotSupportedHwH264, Mode=OneWay}" Value="True" />
-                                                                </MultiDataTrigger.Conditions>
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </MultiDataTrigger>
-                                                            <MultiDataTrigger>
-                                                                <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=NotSupportedHwH264, Mode=OneWay}" Value="True" />
-                                                                    <Condition Binding="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoCodec, Mode=OneWay}" Value="{x:Static mediaEncoder:VideoCodec.H264}" />
-                                                                </MultiDataTrigger.Conditions>
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </MultiDataTrigger>
-                                                            <MultiDataTrigger>
-                                                                <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=NotSupportedHwHevc, Mode=OneWay}" Value="True" />
-                                                                    <Condition Binding="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoCodec, Mode=OneWay}" Value="{x:Static mediaEncoder:VideoCodec.H265}" />
-                                                                </MultiDataTrigger.Conditions>
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </MultiDataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Border.Style>
-                                                <Grid Margin="3">
+                                                Margin="5"
+                                                Background="{StaticResource DeepDarkGrayBrush}"
+                                                BorderBrush="{StaticResource BlackBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="2">
+                                                <Grid IsEnabled="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStopped, Mode=OneWay}">
+                                                    <Grid.Resources>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="TextAlignment" Value="Right" />
+                                                            <Setter Property="Foreground" Value="{StaticResource WhiteBrush}" />
+                                                        </Style>
+                                                    </Grid.Resources>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
                                                     </Grid.ColumnDefinitions>
-                                                    <ContentPresenter Margin="5" Content="{StaticResource Icon_Warning}" />
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Video Codec  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Video Bitrate  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Audio Codec  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Audio Bitrate  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Frame Rate  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Capture Display  -->
+                                                        <RowDefinition Height="30" />
+                                                        <!--  Recording Path  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  ETC Options  -->
+                                                        <RowDefinition Height="Auto" />
+                                                        <!--  Warning  -->
+                                                    </Grid.RowDefinitions>
                                                     <TextBlock
+                                                        Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderFileFormat}" />
+                                                    <TextBlock
+                                                        Grid.Row="1"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderVideoCodec}" />
+                                                    <TextBlock
+                                                        Grid.Row="2"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderVideoBitrate}" />
+                                                    <TextBlock
+                                                        Grid.Row="3"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderAudioCodec}" />
+                                                    <TextBlock
+                                                        Grid.Row="4"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderAudioBitrate}" />
+                                                    <TextBlock
+                                                        Grid.Row="5"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderFrameRate}" />
+                                                    <TextBlock
+                                                        Grid.Row="6"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderCaptureDisplay}" />
+                                                    <TextBlock
+                                                        Grid.Row="7"
+                                                        Grid.Column="0"
+                                                        Margin="3"
+                                                        Text="{x:Static properties:Resources.EncoderBaseDirectory}" />
+
+                                                    <ComboBox
+                                                        Grid.Row="0"
                                                         Grid.Column="1"
-                                                        MaxWidth="320"
-                                                        Margin="0,0,5,0"
-                                                        Text="{x:Static properties:Resources.HardwareEncoderNotFoundWarning}"
-                                                        TextAlignment="Center"
-                                                        TextTrimming="None"
-                                                        TextWrapping="WrapWithOverflow" />
+                                                        Margin="3"
+                                                        DisplayMemberPath="Name"
+                                                        ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=EncoderFormats, Mode=OneWay}"
+                                                        SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordFormat, Mode=TwoWay}"
+                                                        SelectedValuePath="Format" />
+                                                    <ComboBox
+                                                        Grid.Row="1"
+                                                        Grid.Column="1"
+                                                        Margin="3"
+                                                        DisplayMemberPath="Name"
+                                                        ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=EncoderVideoCodecs, Mode=OneWay}"
+                                                        SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoCodec, Mode=TwoWay}"
+                                                        SelectedValuePath="VideoCodec" />
+                                                    <ComboBox
+                                                        Grid.Row="2"
+                                                        Grid.Column="1"
+                                                        Margin="3"
+                                                        ItemTemplate="{StaticResource BitrateDataTemplate}"
+                                                        ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=VideoBitrates}"
+                                                        SelectedItem="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoBitrate, Mode=TwoWay}" />
+                                                    <ComboBox
+                                                        Grid.Row="3"
+                                                        Grid.Column="1"
+                                                        Margin="3"
+                                                        DisplayMemberPath="Name"
+                                                        ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=EncoderAudioCodecs, Mode=OneWay}"
+                                                        SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordAudioCodec, Mode=TwoWay}"
+                                                        SelectedValuePath="AudioCodec" />
+                                                    <ComboBox
+                                                        Grid.Row="4"
+                                                        Grid.Column="1"
+                                                        Margin="3"
+                                                        ItemTemplate="{StaticResource BitrateDataTemplate}"
+                                                        ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=AudioBitrates}"
+                                                        SelectedItem="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordAudioBitrate, Mode=TwoWay}" />
+                                                    <ComboBox
+                                                        Grid.Row="5"
+                                                        Grid.Column="1"
+                                                        Margin="3"
+                                                        ItemTemplate="{StaticResource FramerateDataTemplate}"
+                                                        ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordFramerates}"
+                                                        SelectedItem="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordFrameRate, Mode=TwoWay}" />
+                                                    <Grid
+                                                        Grid.Row="6"
+                                                        Grid.Column="1"
+                                                        Margin="3">
+                                                        <ComboBox
+                                                            Name="ComboBoxCaptureDisplay"
+                                                            DisplayMemberPath="Description"
+                                                            ItemsSource="{Binding Source={x:Static local:AppManager.Instance}, Path=CaptureTargets, Mode=OneWay}"
+                                                            SelectedValue="{Binding Source={x:Static local:AppConfig.Instance}, Path=ScreenCaptureMonitor, Mode=TwoWay}"
+                                                            SelectedValuePath="DeviceName" />
+                                                        <TextBlock
+                                                            Margin="6,0,30,0"
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{StaticResource CrimsonBrush}"
+                                                            IsHitTestVisible="False"
+                                                            Text="{x:Static properties:Resources.DisplayNotFound}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="{x:Type TextBlock}">
+                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Path=SelectedIndex, ElementName=ComboBoxCaptureDisplay, Mode=OneWay}" Value="-1">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                    <Grid Grid.Row="7" Grid.Column="1">
+                                                        <Border
+                                                            Margin="3"
+                                                            Background="Transparent"
+                                                            Cursor="Hand"
+                                                            MouseUp="SelectTargetFolder"
+                                                            ToolTip="点击设置新的输出目录">
+                                                            <TextBox
+                                                                Height="20"
+                                                                VerticalAlignment="Center"
+                                                                FontSize="14"
+                                                                IsEnabled="False"
+                                                                IsReadOnly="True"
+                                                                Text="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordDirectory, Mode=OneWay}" />
+                                                        </Border>
+
+                                                    </Grid>
+                                                    <WrapPanel
+                                                        Grid.Row="8"
+                                                        Grid.Column="0"
+                                                        Grid.ColumnSpan="2"
+                                                        HorizontalAlignment="Right"
+                                                        Orientation="Horizontal">
+                                                        <CheckBox
+                                                            Margin="5,2,0,5"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static properties:Resources.RecordMicrophone}"
+                                                            Foreground="{StaticResource WhiteBrush}"
+                                                            IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordMicrophone, Mode=TwoWay}" />
+                                                        <CheckBox
+                                                            Margin="5,2,0,5"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static properties:Resources.CaptureCursor}"
+                                                            Foreground="{StaticResource WhiteBrush}"
+                                                            IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=ScreenCaptureCursorVisible, Mode=TwoWay}" />
+                                                    </WrapPanel>
+                                                    <Border
+                                                        Grid.Row="9"
+                                                        Grid.Column="0"
+                                                        Grid.ColumnSpan="2"
+                                                        Margin="3,3,3,6"
+                                                        HorizontalAlignment="Center"
+                                                        Background="#313131"
+                                                        BorderBrush="Transparent"
+                                                        BorderThickness="0"
+                                                        CornerRadius="3">
+                                                        <Border.Style>
+                                                            <Style TargetType="{x:Type Border}">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=NotSupportedHwH264, Mode=OneWay}" Value="True" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </MultiDataTrigger>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=NotSupportedHwH264, Mode=OneWay}" Value="True" />
+                                                                            <Condition Binding="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoCodec, Mode=OneWay}" Value="{x:Static mediaEncoder:VideoCodec.H264}" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </MultiDataTrigger>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=NotSupportedHwHevc, Mode=OneWay}" Value="True" />
+                                                                            <Condition Binding="{Binding Source={x:Static local:AppConfig.Instance}, Path=SelectedRecordVideoCodec, Mode=OneWay}" Value="{x:Static mediaEncoder:VideoCodec.H265}" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </MultiDataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <Grid Margin="3">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ContentPresenter Margin="5" Content="{StaticResource Icon_Warning}" />
+                                                            <TextBlock
+                                                                Grid.Column="1"
+                                                                MaxWidth="320"
+                                                                Margin="0,0,5,0"
+                                                                Text="{x:Static properties:Resources.HardwareEncoderNotFoundWarning}"
+                                                                TextAlignment="Center"
+                                                                TextTrimming="None"
+                                                                TextWrapping="WrapWithOverflow" />
+                                                        </Grid>
+                                                    </Border>
                                                 </Grid>
                                             </Border>
                                         </Grid>
+                                    </Grid>
+                                </Border>
+                            </TabItem>
+                            <TabItem
+                                FontSize="14"
+                                Foreground="{StaticResource WhiteBrush}"
+                                Header="快捷键">
+                                <Grid Margin="10">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--  标题行  -->
+                                    <Border Grid.Row="0" Padding="5">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="50" />
+                                                <ColumnDefinition Width="120" />
+                                                <ColumnDefinition Width="160" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock
+                                                Grid.Column="0"
+                                                FontWeight="Bold"
+                                                Text="编号" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                FontWeight="Bold"
+                                                Text="快捷键" />
+                                            <TextBlock
+                                                Grid.Column="2"
+                                                FontWeight="Bold"
+                                                Text="描述" />
+                                        </Grid>
                                     </Border>
+
+                                    <!--  数据行  -->
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding Source={x:Static sc:HotKeyDesc.Instance}, Path=HotKeys, Mode=OneWay}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Padding="5" BorderThickness="0">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="50" />
+                                                                <ColumnDefinition Width="120" />
+                                                                <ColumnDefinition Width="160" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Grid.Column="0" Text="{Binding Index}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding Key}" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding Desc}" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
                                 </Grid>
-                            </Grid>
-                        </Border>
+                            </TabItem>
+                        </TabControl>
                     </Popup>
                 </Grid>
                 <Button

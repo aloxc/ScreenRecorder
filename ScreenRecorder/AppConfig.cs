@@ -67,6 +67,7 @@ namespace ScreenRecorder
             {
                 _configFileSaveWorker?.SetModifiedConfigData();
             };
+
         }
 
         public void Save(string filePath)

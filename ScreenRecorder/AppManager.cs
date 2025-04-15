@@ -1,9 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using System.Windows.Media;
 using ScreenRecorder.DirectX;
 using ScreenRecorder.Encoder;
+using ScreenRecorder.Extension;
+using ScreenRecorder.Shortcut;
 
 namespace ScreenRecorder
 {
@@ -25,6 +29,7 @@ namespace ScreenRecorder
                         {
                             _instance = new AppManager();
                         }
+                        
                     }
                 }
 
@@ -32,7 +37,10 @@ namespace ScreenRecorder
             }
         }
 
-        private AppManager() { }
+        private AppManager() 
+        {
+            
+        }
 
         private string _fileName = null;
 

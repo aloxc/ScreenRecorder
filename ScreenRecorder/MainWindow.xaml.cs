@@ -1,19 +1,25 @@
-﻿using System.Windows;
+﻿using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Shapes;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
 using ScreenRecorder.Shortcut;
+using SharpDX;
 
 namespace ScreenRecorder
 {
     public partial class MainWindow : Window
     {
         public static MainWindow Instance;
+
         public MainWindow()
         {
             InitializeComponent();
-            
-            Loaded += MainWindow_Loaded ;
+
+            Loaded += MainWindow_Loaded;
 
             Instance = this;
         }
@@ -29,6 +35,24 @@ namespace ScreenRecorder
             {
                 System.Windows.Forms.MessageBox.Show(message);
             }
+            InitRegions();
+        }
+
+        private void InitRegions()
+        {
+            //var changes = HotKeySetup.Instance.AllHotKeys
+            //    .Where(x => x.Command == AppCommands.Instance.ChangeConfigCommand);
+            ////RegionButtonContainer.Children.Clear();
+            //for(int i = 1; i<=9;i++)
+            //{
+            //    var path = (Path)FindResource("Icon_d" + i);
+
+            //}
+            //foreach (var ch in changes)
+            //{
+
+            //}
+            //Console.WriteLine(changes);
         }
 
         void ShowHideMainWindow(object Sender, RoutedEventArgs Args)
@@ -60,6 +84,7 @@ namespace ScreenRecorder
                 Activate();
             }
         }
+
         void CloseButton_Click(object Sender, RoutedEventArgs Args)
         {
             if (RenameWindow.Instance != null && RenameWindow.HasWindow)
@@ -71,10 +96,13 @@ namespace ScreenRecorder
             {
                 SuperRegionSelectorWindow.Instance.Close();
             }
-            
+        }
+
+        void SelectTargetFolder(object Sender, MouseButtonEventArgs E)
+        {
+            AppCommands.Instance.OpenFolderInWindowExplorerCommand.ExecuteIfCan();
         }
 
         void MenuExit_Click(object Sender, RoutedEventArgs Args) => Close();
-
     }
 }

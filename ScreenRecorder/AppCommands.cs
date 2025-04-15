@@ -3,11 +3,14 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
 using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Views;
 using Microsoft.VisualBasic.FileIO;
 using ScreenRecorder.Command;
 using ScreenRecorder.Config;
@@ -116,7 +119,7 @@ namespace ScreenRecorder
                     FileInfo file = new FileInfo(AppManager.Instance.FileName);
                     if (!file.Exists)
                     {
-                        MessageBox.Show("文件已被删除", "无法播放");
+                        System.Windows.MessageBox.Show("文件已被删除", "无法播放");
                         return;
                     }
                     Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName);
@@ -130,11 +133,11 @@ namespace ScreenRecorder
                 {
                     int _region = 1;
                     var children = MainWindow.Instance.RegionButtonContainer.Children;
-                    if (param is Button btn)
+                    if (param is System.Windows.Controls.Button btn)
                     {
                         for (int i = 0; i < children.Count; i++)
                         {
-                            if (children[i] is Button btn2)
+                            if (children[i] is System.Windows.Controls.Button btn2)
                             {
                                 if (btn2 == btn)
                                 {
@@ -157,10 +160,10 @@ namespace ScreenRecorder
                     }
                     foreach (var child in children)
                     {
-                        ((child as Button).Content as System.Windows.Shapes.Path).Fill =
+                        ((child as System.Windows.Controls.Button).Content as System.Windows.Shapes.Path).Fill =
                             DarkGrayBrush;
                     }
-                    ((children[_region - 1] as Button).Content as System.Windows.Shapes.Path).Fill =
+                    ((children[_region - 1] as System.Windows.Controls.Button).Content as System.Windows.Shapes.Path).Fill =
                         RedBrush;
                     AppConfig.Instance.CurrentRegion = _region;
                     Config.Region pos = AppConfig.Instance.Regions[
@@ -181,13 +184,14 @@ namespace ScreenRecorder
                     MainWindow.Instance.Top = top;
                 })
             );
-        private (RegionSelectionResult SelectReginResult,string deviceName) SelectRegion()
+
+        private RegionSelectionResult SelectRegion()
         {
             //新选择区域
             var regionSelectorWindow = new RegionSelectorWindow();
             if (!regionSelectorWindow.ShowDialog().Value)
             {
-                return(null,null);
+                return null;
             }
             var result = regionSelectorWindow.RegionSelectionResult;
             if (result != null)
@@ -201,13 +205,13 @@ namespace ScreenRecorder
 
                 if (region.Width < 100 || region.Height < 100)
                 {
-                    MessageBox.Show(
+                    System.Windows.MessageBox.Show(
                         ScreenRecorder.Properties.Resources.RegionSizeError,
                         AppConstants.AppName,
                         MessageBoxButton.OK,
                         MessageBoxImage.Error
                     );
-                    return(null,null);
+                    return null;
                 }
                 AppConfig config = AppConfig.Instance;
                 Config.Region pos = config.Regions[config.CurrentRegion - 1];
@@ -228,10 +232,11 @@ namespace ScreenRecorder
                 }
                 MainWindow.Instance.Left = leftDip;
                 MainWindow.Instance.Top = top;
-                return (result,displayDeviceName);
+                return result;
             }
-            return (null, null);
+            return null;
         }
+
         public ICommand SelectRegionCommand =>
             _selectRegionCommand
             ?? (
@@ -300,20 +305,25 @@ namespace ScreenRecorder
                             {
                                 //直接点击录制按钮
                                 region = config.Regions[config.CurrentRegion - 1].ToRect();
-                                displayDeviceName = System.Windows.Forms.Screen.PrimaryScreen.DeviceName;
+                                displayDeviceName = System
+                                    .Windows
+                                    .Forms
+                                    .Screen
+                                    .PrimaryScreen
+                                    .DeviceName;
                             }
                             else
                             {
                                 //新选择区域
-                                var value = SelectRegion();
-                                if(value.SelectReginResult == null)
+                                RegionSelectionResult result = SelectRegion();
+                                if (result == null)
                                 {
                                     return;
                                 }
-                                displayDeviceName = value.SelectReginResult.DeviceName; ;
-                                region = value.SelectReginResult.Region;
+                                displayDeviceName = result.DeviceName;
+                                ;
+                                region = result.Region;
                             }
-                            // Start Record
                             try
                             {
                                 AppManager.Instance.ScreenEncoder.Start(
@@ -329,9 +339,9 @@ namespace ScreenRecorder
                                     AppConfig.Instance.RecordMicrophone
                                 );
                             }
-                            catch(Exception ex)
+                            catch (Exception ex)
                             {
-                                MessageBox.Show(
+                                System.Windows.MessageBox.Show(
                                     Properties.Resources.FailedToStartRecording,
                                     AppConstants.AppName,
                                     MessageBoxButton.OK,
@@ -340,11 +350,15 @@ namespace ScreenRecorder
                             }
                         }
                     }
-                    else if(AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause)
+                    else if (
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
+                    )
                     {
                         AppManager.Instance.ScreenEncoder.Resume();
                     }
-                    else if (AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start)
+                    else if (
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                    )
                     {
                         AppManager.Instance.ScreenEncoder.Stop();
                     }
@@ -407,14 +421,14 @@ namespace ScreenRecorder
                         else
                         {
                             if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
-                                MessageBox.Show(
+                                System.Windows.MessageBox.Show(
                                     Properties.Resources.TheRecordingPathIsNotSet,
                                     Properties.Resources.OpenEncodingFolderInFileExplorer,
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Error
                                 );
                             else
-                                MessageBox.Show(
+                                System.Windows.MessageBox.Show(
                                     Properties.Resources.RecordingPathDoesNotExist,
                                     Properties.Resources.OpenEncodingFolderInFileExplorer,
                                     MessageBoxButton.OK,
@@ -429,27 +443,33 @@ namespace ScreenRecorder
         public ICommand OpenFolderInWindowExplorerCommand =>
             _openFolderInWindowExplorerCommand
             ?? (
-                _openFolderInWindowExplorerCommand = new RelayCommand<object>(
-                    o =>
+                _openFolderInWindowExplorerCommand = new RelayCommand<object>(param =>
+                {
+                    string currentFolder = null;
+
+                    try
                     {
-                        if (o is string folder)
-                        {
-                            try
-                            {
-                                System.Diagnostics.Process.Start("explorer.exe", $"\"{folder}\"");
-                            }
-                            catch { }
-                        }
-                    },
-                    o =>
-                    {
-                        if (o is string folder)
-                        {
-                            return System.IO.Directory.Exists(folder);
-                        }
-                        return false;
+                        currentFolder = AppConfig.Instance.RecordDirectory;
                     }
-                )
+                    catch
+                    {
+                        // Error can happen if current folder is inaccessible
+                    }
+                    using (
+                        var dlg = new FolderBrowserDialog
+                        {
+                            SelectedPath = currentFolder,
+                            Description = "选择输出目录",
+                        }
+                    )
+                    {
+                        if (dlg.ShowDialog() == DialogResult.OK)
+                        {
+                            AppConfig.Instance.RecordDirectory = dlg.SelectedPath;
+
+                        }
+                    }
+                })
             );
 
         public ICommand WindowCloseCommand =>
