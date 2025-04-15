@@ -12,6 +12,7 @@ using Microsoft.VisualBasic.FileIO;
 using ScreenRecorder.Command;
 using ScreenRecorder.Encoder;
 using ScreenRecorder.Properties;
+using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
 
 namespace ScreenRecorder
@@ -139,20 +140,21 @@ namespace ScreenRecorder
                     ((child as Button).Content as System.Windows.Shapes.Path).Fill = DarkGrayBrush;
                 }
                 ((children[_region - 1] as Button).Content as System.Windows.Shapes.Path).Fill = RedBrush;
-                //Settings.Instance.CurrentRegion = _region;
-                //Setting.Region pos = Settings.Instance.Regions[Settings.Instance.CurrentRegion - 1];
-                //RegionSelectorViewModel.Instance.SetRegion();
-                //double widthDip = _regionSelectorViewModel.WidthDip;
-                //double topDip = _regionSelectorViewModel.TopDip;
-                //double heightDip = _regionSelectorViewModel.HeightDip;
-                //double leftDip = _regionSelectorViewModel.LeftDip;
-                //double top = topDip - 27;
-                //if (top < 10)
-                //{
-                //    top = topDip + heightDip + 2;
-                //}
-                //MainWindow.Instance.Left = leftDip;
-                //MainWindow.Instance.Top = top;
+                AppConfig.Instance.CurrentRegion = _region;
+                Config.Region pos = AppConfig.Instance.Regions[AppConfig.Instance.CurrentRegion - 1];
+                SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
+                srs.SetRegion();
+                double widthDip = srs.WidthDip;
+                double topDip = srs.TopDip;
+                double heightDip = srs.HeightDip;
+                double leftDip = srs.LeftDip;
+                double top = topDip - 75;
+                if (top < 10)
+                {
+                    top = topDip + heightDip + 2;
+                }
+                MainWindow.Instance.Left = leftDip;
+                MainWindow.Instance.Top = top;
 
             }));
         public ICommand OpenRenameWindowCommand =>
@@ -430,22 +432,48 @@ namespace ScreenRecorder
            _windowCloseCommand
            ?? (
                _windowCloseCommand = new RelayCommand<object>(param => {
+                   if (RenameWindow.Instance != null && RenameWindow.HasWindow)
+                   {
+                       RenameWindow.Instance.Close();
+                   }
+                   if (SuperRegionSelectorWindow.Instance != null)
+                   {
+                       SuperRegionSelectorWindow.Instance.Close();
+                   }
                    MainWindow.Instance.Close();
                })
            );
         public ICommand WindowExpandCommand =>
-            _windowExpandCommand
-            ?? (
-                _windowExpandCommand = new RelayCommand<object>(
-                    o =>
-                    {
-                        if (o is Window window)
-                        {
-                            window.Hide();
-                        }
-                    },
-                    o => o is Window
-                )
-            );
+           _windowExpandCommand
+           ?? (
+               _windowExpandCommand = new RelayCommand<object>(param => {
+                   if (RenameWindow.Instance != null && RenameWindow.HasWindow)
+                   {
+                       RenameWindow.Instance.Close();
+                   }
+                   if (MainWindow.Instance.Visibility == Visibility.Visible)
+                   {
+                       MainWindow.Instance.Hide();
+                       if (SuperRegionSelectorWindow.Instance != null)
+                       {
+                           SuperRegionSelectorWindow.Instance.Hide();
+                       }
+                   }
+                   else
+                   {
+                       if (MainWindow.Instance.IsVisible)
+                       {
+                           MainWindow.Instance.WindowState = WindowState.Normal;
+                       }
+                       MainWindow.Instance.Show();
+                       if (SuperRegionSelectorWindow.Instance != null)
+                       {
+                           SuperRegionSelectorWindow.Instance.Show();
+                           SuperRegionSelectorWindow.Instance.Activate();
+                       }
+                       MainWindow.Instance.Activate();
+                   }
+               })
+           );
     }
 }

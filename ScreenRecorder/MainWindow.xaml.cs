@@ -1,4 +1,6 @@
 ﻿using System.Windows;
+using ScreenRecorder.Extension;
+using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
 using ScreenRecorder.Shortcut;
 
@@ -18,6 +20,10 @@ namespace ScreenRecorder
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            SuperRegionSelectorWindow.Instance.ShowAndFocus();
+            SuperRegionSelectorWindow.Instance.Visibility = Visibility.Visible;
+            SuperRegionSelectorWindow.Instance.Activate();
+            SuperRegionSelectorWindow.Instance.Owner = this;
             string message = HotKeySetup.Instance.RegisteHotKey();
             if (message != null)
             {
@@ -30,6 +36,14 @@ namespace ScreenRecorder
             if (Visibility == Visibility.Visible)
             {
                 Hide();
+                if (RenameWindow.Instance != null && RenameWindow.HasWindow)
+                {
+                    RenameWindow.Instance.Close();
+                }
+                if (SuperRegionSelectorWindow.Instance != null)
+                {
+                    SuperRegionSelectorWindow.Instance.Hide();
+                }
             }
             else
             {
@@ -38,6 +52,11 @@ namespace ScreenRecorder
                     WindowState = WindowState.Normal;
                 }
                 Show();
+                if (SuperRegionSelectorWindow.Instance != null)
+                {
+                    SuperRegionSelectorWindow.Instance.Show();
+                    SuperRegionSelectorWindow.Instance.Activate();
+                }
                 Activate();
             }
         }
@@ -48,6 +67,11 @@ namespace ScreenRecorder
                 RenameWindow.Instance.Close();
             }
             Close();
+            if (SuperRegionSelectorWindow.Instance != null)
+            {
+                SuperRegionSelectorWindow.Instance.Close();
+            }
+            
         }
 
         void MenuExit_Click(object Sender, RoutedEventArgs Args) => Close();

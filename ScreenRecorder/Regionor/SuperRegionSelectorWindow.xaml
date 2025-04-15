@@ -1,0 +1,102 @@
+﻿<Window
+    x:Class="ScreenRecorder.Regionor.SuperRegionSelectorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cov="clr-namespace:ScreenRecorder.CustomConverter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ScreenRecorder"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:reg="clr-namespace:ScreenRecorder.Regionor"
+    Title="区域选择"
+    AllowsTransparency="True"
+    Background="Transparent"
+    Left="{Binding Source={x:Static reg:SuperRegionSelectorViewModel.Instance}, Path=LeftDip, Mode=TwoWay}"
+    ResizeMode="CanResize"
+    ShowInTaskbar="False"
+    SizeToContent="WidthAndHeight"
+    Top="{Binding Source={x:Static reg:SuperRegionSelectorViewModel.Instance}, Path=TopDip, Mode=TwoWay}"
+    Topmost="True"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <cov:NotRecordingConverter x:Key="NotRecordingConverter" />
+
+    </Window.Resources>
+    <Grid>
+        <Grid.Resources>
+            <Style TargetType="Thumb">
+                <Setter Property="Opacity" Value="0.01" />
+                <EventSetter Event="DragDelta" Handler="Thumb_OnDragDelta" />
+            </Style>
+            <Style
+                x:Key="CornerThumb"
+                BasedOn="{StaticResource {x:Type Thumb}}"
+                TargetType="Thumb">
+                <Setter Property="Height" Value="5" />
+                <Setter Property="Foreground" Value="Red" />
+                <Setter Property="Width" Value="5" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid
+            Name="Region"
+            Width="{Binding Source={x:Static reg:SuperRegionSelectorViewModel.Instance}, Path=WidthDip, Mode=TwoWay}"
+            Height="{Binding Source={x:Static reg:SuperRegionSelectorViewModel.Instance}, Path=HeightDip, Mode=TwoWay}">
+            <reg:StripedBorder />
+        </Grid>
+
+        <Thumb
+            Height="2"
+            VerticalAlignment="Top"
+            Cursor="SizeAll"
+            PreviewMouseLeftButtonDown="UIElement_OnPreviewMouseLeftButtonDown" />
+
+        <Grid IsEnabled="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.Status, Converter={StaticResource NotRecordingConverter}}">
+            <Thumb
+                Height="2"
+                VerticalAlignment="Bottom"
+                Cursor="SizeNS"
+                Tag="Bottom" />
+
+            <Thumb
+                Width="2"
+                HorizontalAlignment="Left"
+                Cursor="SizeWE"
+                Tag="Left" />
+
+            <Thumb
+                Width="2"
+                HorizontalAlignment="Right"
+                Cursor="SizeWE"
+                Tag="Right" />
+
+            <Thumb
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Cursor="SizeNWSE"
+                Style="{StaticResource CornerThumb}"
+                Tag="TopLeft" />
+
+            <Thumb
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Cursor="SizeNESW"
+                Style="{StaticResource CornerThumb}"
+                Tag="TopRight" />
+
+            <Thumb
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Cursor="SizeNESW"
+                Style="{StaticResource CornerThumb}"
+                Tag="BottomLeft" />
+
+            <Thumb
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Cursor="SizeNWSE"
+                Style="{StaticResource CornerThumb}"
+                Tag="BottomRight" />
+        </Grid>
+    </Grid>
+</Window>

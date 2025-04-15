@@ -22,6 +22,17 @@ namespace ScreenRecorder
 
             return Default;
         }
+        protected bool Set<T>(ref T Field, T Value, [CallerMemberName] string PropertyName = null)
+        {
+            if (EqualityComparer<T>.Default.Equals(Field, Value))
+                return false;
+
+            Field = Value;
+
+            OnPropertyChanged(PropertyName);
+
+            return true;
+        }
         protected void Set<T>(T Value, [CallerMemberName] string PropertyName = "")
         {
             lock (_dictionary)
@@ -46,7 +57,7 @@ namespace ScreenRecorder
             return true;
         }
 
-        private void OnPropertyChanged(string propertyName) =>
+        public void OnPropertyChanged(string propertyName) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName ?? string.Empty));
 
         public void NotifyPropertyChanged(params string[] propertyNames)

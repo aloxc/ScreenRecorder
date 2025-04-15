@@ -793,7 +793,6 @@
                     Margin="3"
                     behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
                     Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=WindowExpandCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
                     Content="{StaticResource Icon_Expand}"
                     Style="{StaticResource IconButtonStyle}"
                     ToolTip="{x:Static properties:Resources.Hide}" />
