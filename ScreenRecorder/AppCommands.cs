@@ -13,8 +13,7 @@ namespace ScreenRecorder
 {
     public sealed class AppCommands : IConfig, IConfigFile, IDisposable
     {
-        #region Constructor
-
+        
         private static volatile AppCommands _instance;
         private static readonly object SyncRoot = new object();
 
@@ -86,10 +85,9 @@ namespace ScreenRecorder
             }
         }
 
-        #endregion
+        
 
-        #region IConfig
-
+        
         public Dictionary<string, string> SaveConfig()
         {
             Dictionary<string, string> config = new Dictionary<string, string>();
@@ -153,10 +151,9 @@ namespace ScreenRecorder
             }
         }
 
-        #endregion
+        
 
-        #region IConfigFile
-
+        
         public void Save(string filePath)
         {
             Config.Config.SaveToFile(filePath, this.SaveConfig());
@@ -167,10 +164,9 @@ namespace ScreenRecorder
             this.LoadConfig(Config.Config.LoadFromFile(filePath, true));
         }
 
-        #endregion
+        
 
-        #region IDisposable
-
+        
         public void Dispose()
         {
             if (_isDisposed)
@@ -182,10 +178,9 @@ namespace ScreenRecorder
             _isDisposed = true;
         }
 
-        #endregion
+        
 
-        #region Private Command Fields
-
+        
         private DelegateCommand _startScreenRecordCommand;
         private DelegateCommand _pauseScreenRecordCommand;
         private DelegateCommand _stopScreenRecordCommand;
@@ -195,10 +190,9 @@ namespace ScreenRecorder
         private DelegateCommand _windowCloseCommand;
         private DelegateCommand _windowExpandCommand;
 
-        #endregion
+        
 
-        #region Record Commands
-
+        
         public DelegateCommand StartScreenRecordCommand => _startScreenRecordCommand ??
             (_startScreenRecordCommand = new DelegateCommand(o =>
             {
@@ -241,13 +235,11 @@ namespace ScreenRecorder
                             switch (displayDeviceName)
                             {
                                 case CaptureTarget.PrimaryCaptureTargetDeviceName:
-                                    #region Select PrimayDisplay
-                                    displayDeviceName = System.Windows.Forms.Screen.PrimaryScreen.DeviceName;
-                                    #endregion
+                                                                        displayDeviceName = System.Windows.Forms.Screen.PrimaryScreen.DeviceName;
+                                    
                                     break;
                                 case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                    #region Select Region
-                                    var regionSelectorWindow = new Region.RegionSelectorWindow()
+                                                                        var regionSelectorWindow = new Region.RegionSelectorWindow()
                                     {
                                         RegionSelectionMode = AppConfig.Instance.RegionSelectionMode
                                     };
@@ -280,7 +272,7 @@ namespace ScreenRecorder
                                         AppConfig.Instance.RegionSelectionMode = regionSelectorWindow.RegionSelectionMode;
                                     }
                                     break;
-                                    #endregion
+                                    
                             }
 
                             // Start Record
@@ -359,10 +351,9 @@ namespace ScreenRecorder
                 catch { }
             }));
 
-        #endregion
+        
 
-        #region Common Commands
-
+        
         public DelegateCommand OpenFolderInWindowExplorerCommand => _openFolderInWindowExplorerCommand ??
             (_openFolderInWindowExplorerCommand = new DelegateCommand(o =>
             {
@@ -383,11 +374,10 @@ namespace ScreenRecorder
                 return false;
             }));
 
-        #endregion
+        
 
 
-        #region Window Commands
-
+        
         public DelegateCommand WindowCloseCommand => _windowCloseCommand ??
             (_windowCloseCommand = new DelegateCommand(o =>
             {
@@ -405,6 +395,6 @@ namespace ScreenRecorder
                 }
             }, o => o is Window));
 
-        #endregion
+        
     }
 }

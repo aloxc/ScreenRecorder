@@ -6,8 +6,7 @@ namespace ScreenRecorder.DirectX
 {
     public class MonitorInfo : ICaptureTarget
     {
-        #region Static Methods
-        static public MonitorInfo GetPrimaryMonitorInfo()
+                static public MonitorInfo GetPrimaryMonitorInfo()
         {
             return GetActiveMonitorInfos().FirstOrDefault(x => x.IsPrimary);
         }
@@ -56,7 +55,7 @@ namespace ScreenRecorder.DirectX
 
             return monitorInfos.Count > 0 ? monitorInfos.ToArray() : null;
         }
-        #endregion
+        
 
         public string AdapterDescription { get; set; }
         public string DeviceName { get; set; }

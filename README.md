@@ -5,7 +5,7 @@
 # Screen Recorder
 
 <p>
-  
+
   <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2Fakon47%2FScreenRecorder&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false" />
   <img alt="GitHub" src="https://img.shields.io/github/license/akon47/ScreenRecorder">
   <img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/akon47/ScreenRecorder">
@@ -63,7 +63,7 @@ It is a simple recording program with the ability to record the screen.
 The MediaEncoder project uses a shared ffmpeg library that [BtbN](https://github.com/BtbN/FFmpeg-Builds) builds and deploys.
 
 1. Create the **ffmpeg_shared_lib** folder inside the project folder.
-2. Paste the shared ffmpeg library "**bin, include, lib**" folder into the **fmpeg_shared_lib** folder and build it.
+2. Paste the shared ffmpeg library（ffmpeg-n5.1-latest-win64-gpl-shared-5.1） "**bin, include, lib**" folder into the **fmpeg_shared_lib** folder and build it.
 
 ## 📦 Third party libraries
 - FFmpeg: https://www.ffmpeg.org/

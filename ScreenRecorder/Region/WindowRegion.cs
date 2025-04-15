@@ -6,8 +6,7 @@ namespace ScreenRecorder.Region
 {
     public sealed class WindowRegion
     {
-        #region Native Methods
-        public static Rect GetWindowRectangle(IntPtr hWnd)
+                public static Rect GetWindowRectangle(IntPtr hWnd)
         {
             Rect rect;
 
@@ -66,7 +65,7 @@ namespace ScreenRecorder.Region
         [DllImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool EnumChildWindows(IntPtr hwnd, WindowEnumProc callback, IntPtr lParam);
-        #endregion
+        
 
         public System.Windows.Rect Region { get; private set; }
         public IntPtr Hwnd { get; private set; }

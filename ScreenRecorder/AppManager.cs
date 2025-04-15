@@ -9,8 +9,7 @@ namespace ScreenRecorder
 {
     public sealed class AppManager : NotifyPropertyBase, IDisposable
     {
-        #region Constructors
-
+        
         private static volatile AppManager _instance;
         private static object _syncRoot = new object();
 
@@ -35,10 +34,9 @@ namespace ScreenRecorder
 
         private AppManager() { }
 
-        #endregion
+        
 
-        #region Bindable Properties
-
+        
         private bool _isInitialized = false;
 
         public bool IsInitialized
@@ -111,10 +109,9 @@ namespace ScreenRecorder
             private set => SetProperty(ref _notSupportedHwHevc, value);
         }
 
-        #endregion
+        
 
-        #region Helpers
-
+        
         public void Initialize()
         {
             if (IsInitialized)
@@ -183,6 +180,6 @@ namespace ScreenRecorder
             IsInitialized = false;
         }
 
-        #endregion
+        
     }
 }

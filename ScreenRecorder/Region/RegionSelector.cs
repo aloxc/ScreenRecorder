@@ -32,14 +32,13 @@ namespace ScreenRecorder.Region
 
         public event RegionSelectedHandler RegionSelected;
 
-        #region Private Fields
-        private Point _downPoint, _movePoint;
+                private Point _downPoint, _movePoint;
         private Rect _selectedTargetBounds;
         private string _selectedTargetDevice;
         private bool _selectionStarted = false;
         private WindowRegion[] _windowRegions;
         private System.Windows.Forms.Screen[] _screens;
-        #endregion
+        
 
         public RegionSelector()
         {
@@ -50,8 +49,7 @@ namespace ScreenRecorder.Region
             _windowRegions = WindowRegion.GetWindowRegions();
         }
 
-        #region Mouse Event Handlers
-
+        
         protected override void OnMouseDown(MouseButtonEventArgs e)
         {
             if (!_selectionStarted)
@@ -155,10 +153,9 @@ namespace ScreenRecorder.Region
                 }
             }
         }
-        #endregion
+        
 
-        #region OnRender
-
+        
         private readonly Pen _selectorPen = new Pen(Brushes.White, 2);
         private readonly Brush _dimBrush = new SolidColorBrush(Color.FromArgb(150, 0, 0, 0));
 
@@ -193,10 +190,9 @@ namespace ScreenRecorder.Region
             dc.DrawGeometry(_dimBrush, null, pathGeometry);
         }
 
-        #endregion
+        
 
-        #region Private Methods
-
+        
         private Rect GetScreenBounds(string deviceName)
         {
             var screen = _screens.FirstOrDefault(s => s.DeviceName == deviceName);
@@ -226,10 +222,9 @@ namespace ScreenRecorder.Region
 
             return Rect.Empty;
         }
-        #endregion
+        
 
-        #region Public Methods
-        public void StartSelection()
+                public void StartSelection()
         {
             _selectionStarted = true;
             _downPoint = _movePoint = new Point(0, 0);
@@ -246,6 +241,6 @@ namespace ScreenRecorder.Region
                 InvalidateVisual();
             }
         }
-        #endregion
+        
     }
 }
