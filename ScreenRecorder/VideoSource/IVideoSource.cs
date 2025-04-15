@@ -12,8 +12,7 @@ namespace ScreenRecorder.VideoSource
 
     public class NewVideoFrameEventArgs : EventArgs
     {
-        #region Constructors
-
+        
         public NewVideoFrameEventArgs(int width, int height, int stride, IntPtr dataPointer, PixelFormat pixelFormat)
         {
             Width = width;
@@ -23,11 +22,10 @@ namespace ScreenRecorder.VideoSource
             PixelFormat = pixelFormat;
         }
 
-        #endregion
+        
 
 
-        #region Properties
-
+        
         public int Width { get; }
 
         public int Height { get; }
@@ -38,6 +36,6 @@ namespace ScreenRecorder.VideoSource
 
         public PixelFormat PixelFormat { get; }
 
-        #endregion
+        
     }
 }

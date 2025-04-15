@@ -123,18 +123,16 @@ namespace ScreenRecorder
                                 switch (displayDeviceName)
                                 {
                                     case CaptureTarget.PrimaryCaptureTargetDeviceName:
-                                        #region Select PrimayDisplay
-                                        displayDeviceName = System
+                                                                                displayDeviceName = System
                                             .Windows
                                             .Forms
                                             .Screen
                                             .PrimaryScreen
                                             .DeviceName;
-                                        #endregion
+                                        
                                         break;
                                     case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                        #region Select Region
-                                        var regionSelectorWindow =
+                                                                                var regionSelectorWindow =
                                             new Regionor.RegionSelectorWindow()
                                             {
                                                 RegionSelectionMode = AppConfig
@@ -178,7 +176,7 @@ namespace ScreenRecorder
                                                 regionSelectorWindow.RegionSelectionMode;
                                         }
                                         break;
-                                        #endregion
+                                        
                                 }
 
                                 // Start Record

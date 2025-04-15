@@ -7,28 +7,25 @@ namespace ScreenRecorder.VideoSource
     /// </summary>
     public class VideoSize
     {
-        #region Constructors
-
+        
         public VideoSize(int width, int height)
         {
             Width = width;
             Height = height;
         }
 
-        #endregion
+        
 
 
-        #region Properties
-
+        
         public int Width { get; }
 
         public int Height { get; }
 
-        #endregion
+        
 
 
-        #region Helpers
-
+        
         public override bool Equals(object obj)
         {
             if (obj is VideoSize videoSize)
@@ -62,6 +59,6 @@ namespace ScreenRecorder.VideoSource
             return defaultVideoSize;
         }
 
-        #endregion
+        
     }
 }

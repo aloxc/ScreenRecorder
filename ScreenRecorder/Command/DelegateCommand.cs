@@ -11,19 +11,17 @@ using ScreenRecorder.Shortcut;
 
 namespace ScreenRecorder.Command
 {
-    public class DelegateCommand : NotifyPropertyBase, ICommand, IShortcut, IConfig
+    public class DelegateCommand : NotifyPropertyBase, ICommand, IShortcut
     {
         private GlobalHotKey _globalHotKey;
 
-        #region Property backing fields
-
+        
         private readonly object _syncLock = new object();
         private readonly Func<object, bool> _mCanExecute;
         private readonly Action<object> _executeAction;
         private bool _isExecuting;
 
-        #region Constructors
-
+        
         public DelegateCommand(Action<object> execute, Func<object, bool> canExecute, KeyGesture keyGesture = null)
         {
             var callback = execute ?? throw new ArgumentNullException(nameof(execute));
@@ -51,22 +49,20 @@ namespace ScreenRecorder.Command
         {
         }
 
-        #endregion
+        
 
-        #region Events
-
+        
         public event EventHandler CanExecuteChanged
         {
             add => CommandManager.RequerySuggested += value;
             remove => CommandManager.RequerySuggested -= value;
         }
 
-        #endregion
+        
 
-        #endregion
+        
 
-        #region ICommand Members
-
+        
         public bool IsExecuting
         {
             get
@@ -351,59 +347,7 @@ namespace ScreenRecorder.Command
             return ExecuteAsync(null);
         }
 
-        public virtual Dictionary<string, string> SaveConfig()
-        {
-            var dicConfig = new Dictionary<string, string>();
-            if (KeyGesture != null)
-            {
-                dicConfig.Add("Key", Enum.GetName(typeof(Key), Key));
-                dicConfig.Add("Control", Modifiers.HasFlag(ModifierKeys.Control).ToString());
-                dicConfig.Add("Alt", Modifiers.HasFlag(ModifierKeys.Alt).ToString());
-                dicConfig.Add("Shift", Modifiers.HasFlag(ModifierKeys.Shift).ToString());
-                dicConfig.Add("Windows", Modifiers.HasFlag(ModifierKeys.Windows).ToString());
-            }
-            
-            return dicConfig;
-        }
 
-        public virtual void LoadConfig(Dictionary<string, string> config)
-        {
-            if (config != null)
-            {
-                if (config.ContainsKey("Key"))
-                {
-                    var key = (Key)Enum.Parse(typeof(Key),
-                        Config.Config.LoadConfigItem(config, "Key", Enum.GetName(typeof(Key), Key.None)));
-                    if (key != Key.None)
-                    {
-                        var control = bool.Parse(Config.Config.LoadConfigItem(config, "Control", "false"));
-                        var alt = bool.Parse(Config.Config.LoadConfigItem(config, "Alt", "false"));
-                        var shift = bool.Parse(Config.Config.LoadConfigItem(config, "Shift", "false"));
-                        var windows = bool.Parse(Config.Config.LoadConfigItem(config, "Windows", "false"));
-
-                        var modifiers =
-                            (control ? ModifierKeys.Control : ModifierKeys.None) |
-                            (alt ? ModifierKeys.Alt : ModifierKeys.None) |
-                            (shift ? ModifierKeys.Shift : ModifierKeys.None) |
-                            (windows ? ModifierKeys.Windows : ModifierKeys.None);
-                        KeyGesture = new KeyGesture(key, modifiers);
-                    }
-                    else
-                    {
-                        KeyGesture = null;
-                    }
-                }
-                else
-                {
-                    KeyGesture = DefaultKeyGesture;
-                }
-            }
-            else
-            {
-                KeyGesture = DefaultKeyGesture;
-            }
-        }
-
-        #endregion
+        
     }
 }
