@@ -263,14 +263,6 @@ namespace ScreenRecorder
         }
         public List<Region> Regions { get; set; }
 
-        private RegionSelectionMode _regionSelectionMode;
-
-        public RegionSelectionMode RegionSelectionMode
-        {
-            get => _regionSelectionMode;
-            set => SetProperty(ref _regionSelectionMode, value);
-        }
-
         private string _screenCaptureMonitor;
 
         public string ScreenCaptureMonitor

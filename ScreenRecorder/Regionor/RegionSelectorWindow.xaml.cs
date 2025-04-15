@@ -11,14 +11,6 @@ namespace ScreenRecorder.Regionor
     /// </summary>
     public partial class RegionSelectorWindow : Window
     {
-        public RegionSelectionMode RegionSelectionMode
-        {
-            get { return (RegionSelectionMode)GetValue(RegionSelectionModeProperty); }
-            set { SetValue(RegionSelectionModeProperty, value); }
-        }
-        public static readonly DependencyProperty RegionSelectionModeProperty =
-            DependencyProperty.Register("RegionSelectionMode", typeof(RegionSelectionMode), typeof(RegionSelectorWindow),
-            new PropertyMetadata(RegionSelectionMode.UserRegion));
 
         public RegionSelectionResult RegionSelectionResult { get; private set; }
 
