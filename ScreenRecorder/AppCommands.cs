@@ -158,13 +158,19 @@ namespace ScreenRecorder
                     {
                         return;
                     }
+                    System.Windows.Controls.Button ch;
                     foreach (var child in children)
                     {
-                        ((child as System.Windows.Controls.Button).Content as System.Windows.Shapes.Path).Fill =
-                            DarkGrayBrush;
+                        ch = child as System.Windows.Controls.Button;
+                        ch.Width = 20;
+                        ch.Height = 20;
+                        (ch.Content as System.Windows.Shapes.Path).Fill = DarkGrayBrush;
                     }
-                    ((children[_region - 1] as System.Windows.Controls.Button).Content as System.Windows.Shapes.Path).Fill =
-                        RedBrush;
+                    ch = children[_region - 1] as System.Windows.Controls.Button;
+                    (ch.Content as System.Windows.Shapes.Path).Fill = RedBrush;
+                    ch.Width = 25;
+                    ch.Height = 25;
+
                     AppConfig.Instance.CurrentRegion = _region;
                     Config.Region pos = AppConfig.Instance.Regions[
                         AppConfig.Instance.CurrentRegion - 1
@@ -466,7 +472,6 @@ namespace ScreenRecorder
                         if (dlg.ShowDialog() == DialogResult.OK)
                         {
                             AppConfig.Instance.RecordDirectory = dlg.SelectedPath;
-
                         }
                     }
                 })
