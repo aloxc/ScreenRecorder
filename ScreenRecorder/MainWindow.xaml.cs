@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using ScreenRecorder.Rename;
+using ScreenRecorder.Shortcut;
 
 namespace ScreenRecorder
 {
@@ -11,7 +12,18 @@ namespace ScreenRecorder
         public MainWindow()
         {
             InitializeComponent();
+            Loaded += MainWindow_Loaded ;
         }
+
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            string message = HotKeySetup.Instance.RegisteHotKey();
+            if (message != null)
+            {
+                System.Windows.Forms.MessageBox.Show(message);
+            }
+        }
+
         void ShowHideMainWindow(object Sender, RoutedEventArgs Args)
         {
             if (Visibility == Visibility.Visible)

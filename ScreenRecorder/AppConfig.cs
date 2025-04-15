@@ -89,7 +89,11 @@ namespace ScreenRecorder
                 }
                 var json = File.ReadAllText(filePath);
                 JsonConvert.PopulateObject(json, this);
-
+                if(!Directory.Exists(RecordDirectory))
+                {
+                    RecordDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+                    Save(filePath);
+                }
             }
         }
 
@@ -143,7 +147,7 @@ namespace ScreenRecorder
 
 
         private IEnumerable<int> _videoBitrates;
-
+        [JsonIgnore]
         public IEnumerable<int> VideoBitrates
         {
             get
@@ -183,7 +187,7 @@ namespace ScreenRecorder
 
 
         private IEnumerable<int> _audioBitrates;
-
+        [JsonIgnore]
         public IEnumerable<int> AudioBitrates
         {
             get
@@ -215,7 +219,7 @@ namespace ScreenRecorder
 
 
         private IEnumerable<int> _recordFramerates;
-
+        [JsonIgnore]
         public IEnumerable<int> RecordFramerates
         {
             get
@@ -257,7 +261,7 @@ namespace ScreenRecorder
             get => _recordDirectory;
             set => SetProperty(ref _recordDirectory, value);
         }
-
+        public List<Region> Regions { get; set; }
 
         private RegionSelectionMode _regionSelectionMode;
 

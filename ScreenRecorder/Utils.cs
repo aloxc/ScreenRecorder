@@ -8,11 +8,15 @@ using System.Windows.Media;
 using System.Threading;
 using System.Reflection;
 using System.IO;
+using System.ComponentModel;
+using System.Linq;
 
 namespace ScreenRecorder
 {
-    public class Utils
+    public static class Utils
     {
+
+
         public static string AppDir
         {
             get

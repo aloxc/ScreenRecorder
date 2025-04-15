@@ -1,14 +1,34 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 
 namespace ScreenRecorder.Extension
 {
     public static class Extensions
     {
+        public static void ExecuteIfCan(this ICommand Command)
+        {
+            if (Command.CanExecute(null))
+                Command.Execute(null);
+        }
+
+        public static string Description(this Enum val)
+        {
+            var type = val.GetType();
+            var memberInfo = type.GetMember(val.ToString());
+            var attributes = memberInfo[0].GetCustomAttributes(typeof(DescriptionAttribute), false);
+            if (attributes == null || attributes.Length != 1)
+            {
+                //如果没有定义描述，就把当前枚举值的对应名称返回
+                return val.ToString();
+            }
+            return (attributes.Single() as DescriptionAttribute).Description;
+        }
         public static void ShowAndFocus(this Window W)
         {
             if (W.IsVisible)

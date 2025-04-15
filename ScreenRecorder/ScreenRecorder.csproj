@@ -42,7 +42,34 @@
   <PropertyGroup>
     <ApplicationIcon>icon.ico</ApplicationIcon>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="GlobalHotKey, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\GlobalHotKey.1.1.0\lib\GlobalHotKey.dll</HintPath>
+    </Reference>
     <Reference Include="Hardcodet.NotifyIcon.Wpf, Version=2.0.0.0, Culture=neutral, PublicKeyToken=682384a853a08aad, processorArchitecture=MSIL">
       <HintPath>..\packages\Hardcodet.NotifyIcon.Wpf.2.0.1\lib\net472\Hardcodet.NotifyIcon.Wpf.dll</HintPath>
     </Reference>
@@ -130,9 +157,7 @@
     <Compile Include="CaptureTarget.cs" />
     <Compile Include="Command\DelegateCommand.cs" />
     <Compile Include="Config\ConfigFileSaveWorker.cs" />
-    <Compile Include="Config\IConfig.cs" />
     <Compile Include="Config\Region.cs" />
-    <Compile Include="Config\XmlConfig.cs" />
     <Compile Include="CustomConverter\CustomConverter.cs" />
     <Compile Include="DirectX\DuplicatorCapture.cs" />
     <Compile Include="DirectX\MonitorInfo.cs" />
@@ -166,8 +191,10 @@
     </Compile>
     <Compile Include="Rename\RenameWindowModel.cs" />
     <Compile Include="Setting\Region.cs" />
-    <Compile Include="Shortcut\GlobalHotKey.cs" />
-    <Compile Include="Shortcut\IShortcut.cs" />
+    <Compile Include="Shortcut\HotKeyDesc.cs" />
+    <Compile Include="Shortcut\HotkeyModel.cs" />
+    <Compile Include="Shortcut\HotKeySetup.cs" />
+    <Compile Include="Shortcut\ServiceName.cs" />
     <Compile Include="VideoSource\IVideoSource.cs" />
     <Compile Include="Reactive\NotifyPropertyBase.cs" />
     <Compile Include="Reactive\ReactiveExtensions.cs" />

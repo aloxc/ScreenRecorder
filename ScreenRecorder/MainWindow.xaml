@@ -27,22 +27,6 @@
     mc:Ignorable="d">
     <Window.Resources>
 
-        <Style x:Key="EncoderStatusTextBlockStyle" TargetType="{x:Type TextBlock}">
-            <Setter Property="Text" Value="{x:Static properties:Resources.EncoderStatusStopMessage}" />
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="{StaticResource WhiteBrush}" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay}" Value="True">
-                    <Setter Property="Text" Value="{x:Static properties:Resources.EncoderStatusStartMessage}" />
-                    <Setter Property="Foreground" Value="{StaticResource CrimsonBrush}" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsPaused, Mode=OneWay}" Value="True">
-                    <Setter Property="Text" Value="{x:Static properties:Resources.EncoderStatusPauseMessage}" />
-                    <Setter Property="Foreground" Value="{StaticResource CrimsonBrush}" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
         <Style
             x:Key="RecordButtonBaseStyle"
             BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
@@ -319,7 +303,7 @@
                                 CommandParameter="{x:Static local:CaptureTarget.ByUserChoiceTargetDeviceName}"
                                 Content="{StaticResource Icon_d4}"
                                 Style="{StaticResource IconButtonStyle}"
-                                ToolTip="{x:Static properties:Resources.CaptureRegionByUserSelection}"
+                                ToolTip="框选区域"
                                 Visibility="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay, Converter={StaticResource TrueToParameter}, ConverterParameter={x:Static Visibility.Collapsed}, FallbackValue={x:Static Visibility.Visible}}" />
                             <Button
                                 Width="20"

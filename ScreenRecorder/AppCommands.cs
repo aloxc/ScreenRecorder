@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using ScreenRecorder.Command;
-using ScreenRecorder.Config;
 using ScreenRecorder.Encoder;
 
 namespace ScreenRecorder
@@ -55,7 +53,19 @@ namespace ScreenRecorder
         private DelegateCommand _selectRecordDirectory;
         private DelegateCommand _windowCloseCommand;
         private DelegateCommand _windowExpandCommand;
+        private DelegateCommand _openRenameWindowCommand;
+        private DelegateCommand _changeConfigCommand;
+        private DelegateCommand _openFileCommand;
+        private DelegateCommand _deleteVideoCommand;
+        public DelegateCommand DeleteVideoCommand =>
+            _deleteVideoCommand ?? (_deleteVideoCommand = new DelegateCommand(o => { }));
+        public DelegateCommand OpenFileCommand =>
+            _openFileCommand ?? (_openFileCommand = new DelegateCommand(o => { }));
 
+        public DelegateCommand ChangeConfigCommand =>
+            _changeConfigCommand ?? (_changeConfigCommand = new DelegateCommand(o => { }));
+        public DelegateCommand OpenRenameWindowCommand =>
+            _openRenameWindowCommand ?? (_openRenameWindowCommand = new DelegateCommand(o => { }));
         public DelegateCommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (
@@ -107,10 +117,10 @@ namespace ScreenRecorder
 
                             DateTime now = DateTime.Now;
 
-                            string filePath =
+                            AppManager.Instance.FileName =
                                 $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
 
-                            if (!System.IO.File.Exists(filePath))
+                            if (!System.IO.File.Exists(AppManager.Instance.FileName))
                             {
                                 /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
                                 var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
@@ -123,16 +133,16 @@ namespace ScreenRecorder
                                 switch (displayDeviceName)
                                 {
                                     case CaptureTarget.PrimaryCaptureTargetDeviceName:
-                                                                                displayDeviceName = System
+                                        displayDeviceName = System
                                             .Windows
                                             .Forms
                                             .Screen
                                             .PrimaryScreen
                                             .DeviceName;
-                                        
+
                                         break;
                                     case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                                                                var regionSelectorWindow =
+                                        var regionSelectorWindow =
                                             new Regionor.RegionSelectorWindow()
                                             {
                                                 RegionSelectionMode = AppConfig
@@ -176,7 +186,6 @@ namespace ScreenRecorder
                                                 regionSelectorWindow.RegionSelectionMode;
                                         }
                                         break;
-                                        
                                 }
 
                                 // Start Record
@@ -184,7 +193,7 @@ namespace ScreenRecorder
                                 {
                                     AppManager.Instance.ScreenEncoder.Start(
                                         encodeFormat.Format,
-                                        filePath,
+                                        AppManager.Instance.FileName,
                                         videoCodec,
                                         AppConfig.Instance.SelectedRecordVideoBitrate,
                                         audioCodec,

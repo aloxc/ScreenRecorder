@@ -1,5 +1,5 @@
 {
-  "ScreenCaptureMonitor": "\\\\PRIMARY_DISPLAY_CAPTURE_TARGET\\\\",
+  "ScreenCaptureMonitor": "primary_display",
   "ScreenCaptureCursorVisible": "False",
   "SelectedRecordFormat": "mp4",
   "SelectedRecordVideoCodec": "H264",

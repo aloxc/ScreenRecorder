@@ -11,10 +11,8 @@ using ScreenRecorder.Shortcut;
 
 namespace ScreenRecorder.Command
 {
-    public class DelegateCommand : NotifyPropertyBase, ICommand, IShortcut
+    public class DelegateCommand : NotifyPropertyBase, ICommand
     {
-        private GlobalHotKey _globalHotKey;
-
         
         private readonly object _syncLock = new object();
         private readonly Func<object, bool> _mCanExecute;
@@ -22,7 +20,7 @@ namespace ScreenRecorder.Command
         private bool _isExecuting;
 
         
-        public DelegateCommand(Action<object> execute, Func<object, bool> canExecute, KeyGesture keyGesture = null)
+        public DelegateCommand(Action<object> execute, Func<object, bool> canExecute)
         {
             var callback = execute ?? throw new ArgumentNullException(nameof(execute));
             _mCanExecute = canExecute;
@@ -40,8 +38,6 @@ namespace ScreenRecorder.Command
                 }
                 catch { }
             };
-
-            _keyGesture = keyGesture;
         }
 
         public DelegateCommand(Action<object> execute)
@@ -81,189 +77,10 @@ namespace ScreenRecorder.Command
             }
         }
 
-        private KeyGesture _keyGesture;
 
-        public KeyGesture KeyGesture
-        {
-            get => _keyGesture;
-            set
-            {
-                if (SetProperty(ref _keyGesture, value))
-                {
-                    NotifyPropertyChanged(nameof(KeyGestureString), nameof(Key), nameof(Modifiers));
-
-                    if (_keyGesture != null)
-                    {
-                        _globalHotKey?.Dispose();
-                        _globalHotKey = new GlobalHotKey(this);
-                    }
-                    else
-                    {
-                        _globalHotKey?.Dispose();
-                        _globalHotKey = null;
-                    }
-                }
-            }
-        }
-
-        public string KeyGestureString
-        {
-            get
-            {
-                if (_keyGesture != null)
-                {
-                    return string.Format("{0}{1}{2}{3}",
-                        _keyGesture.Modifiers.HasFlag(ModifierKeys.Control) ? "Ctrl+" : string.Empty,
-                        _keyGesture.Modifiers.HasFlag(ModifierKeys.Shift) ? "Shift+" : string.Empty,
-                        _keyGesture.Modifiers.HasFlag(ModifierKeys.Alt) ? "Alt+" : string.Empty,
-                        KeyToString(_keyGesture.Key));
-                }
-
-                return null;
-            }
-        }
-
-        public Key Key
-        {
-            get
-            {
-                if (_keyGesture != null)
-                {
-                    return _keyGesture.Key;
-                }
-
-                return Key.None;
-            }
-        }
-
-        public ModifierKeys Modifiers
-        {
-            get
-            {
-                if (_keyGesture != null)
-                {
-                    return _keyGesture.Modifiers;
-                }
-
-                return ModifierKeys.None;
-            }
-        }
 
         public KeyGesture DefaultKeyGesture { get; } = null;
 
-        private string KeyToString(Key key)
-        {
-            var ret = key.ToString();
-
-            switch (key)
-            {
-                case Key.NumPad0:
-                case Key.D0:
-                    ret = "0";
-                    break;
-                case Key.NumPad1:
-                case Key.D1:
-                    ret = "1";
-                    break;
-                case Key.NumPad2:
-                case Key.D2:
-                    ret = "2";
-                    break;
-                case Key.NumPad3:
-                case Key.D3:
-                    ret = "3";
-                    break;
-                case Key.NumPad4:
-                case Key.D4:
-                    ret = "4";
-                    break;
-                case Key.NumPad5:
-                case Key.D5:
-                    ret = "5";
-                    break;
-                case Key.NumPad6:
-                case Key.D6:
-                    ret = "6";
-                    break;
-                case Key.NumPad7:
-                case Key.D7:
-                    ret = "7";
-                    break;
-                case Key.NumPad8:
-                case Key.D8:
-                    ret = "8";
-                    break;
-                case Key.NumPad9:
-                case Key.D9:
-                    ret = "9";
-                    break;
-                case Key.Return:
-                    ret = "Enter";
-                    break;
-                case Key.Escape:
-                    ret = "Esc";
-                    break;
-                case Key.PageUp:
-                    ret = "PageUp";
-                    break;
-                case Key.PageDown:
-                    ret = "PageDown";
-                    break;
-                case Key.OemOpenBrackets:
-                    ret = "[";
-                    break;
-                case Key.OemCloseBrackets:
-                    ret = "]";
-                    break;
-                case Key.Oem1:
-                    ret = ";";
-                    break;
-                case Key.OemQuestion:
-                    ret = "/";
-                    break;
-                case Key.OemQuotes:
-                    ret = "'";
-                    break;
-                case Key.Down:
-                    ret = "↓";
-                    break;
-                case Key.Up:
-                    ret = "↑";
-                    break;
-                case Key.Right:
-                    ret = "→";
-                    break;
-                case Key.Left:
-                    ret = "←";
-                    break;
-                case Key.Subtract:
-                    ret = "Minus";
-                    break;
-                case Key.Add:
-                    ret = "Plus";
-                    break;
-                case Key.Multiply:
-                    ret = "*";
-                    break;
-                case Key.Divide:
-                    ret = "/";
-                    break;
-                case Key.Decimal:
-                    ret = ",";
-                    break;
-                case Key.OemComma:
-                    ret = ",";
-                    break;
-                case Key.OemPeriod:
-                    ret = ".";
-                    break;
-                case Key.OemPipe:
-                    ret = "|";
-                    break;
-            }
-
-            return ret;
-        }
 
         [DebuggerStepThrough]
         public bool CanExecute(object parameter)
