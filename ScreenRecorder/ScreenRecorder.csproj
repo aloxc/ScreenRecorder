@@ -148,7 +148,7 @@
     <Compile Include="Encoder\EncoderAudioCodec.cs" />
     <Compile Include="Encoder\EncoderVideoCodec.cs" />
     <Compile Include="Encoder\ScreenEncoder.cs" />
-    <Compile Include="Extensions\PopupExtensions.cs" />
+    <Compile Include="Extensions\Extensions.cs" />
     <Compile Include="Regionor\RegionSelectionMode.cs" />
     <Compile Include="Regionor\RegionSelectionResult.cs" />
     <Compile Include="Regionor\RegionSelector.cs" />
@@ -157,6 +157,10 @@
       <DependentUpon>RegionSelectorWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Regionor\WindowRegion.cs" />
+    <Compile Include="Rename\RenameWindow.xaml.cs">
+      <DependentUpon>RenameWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Rename\RenameWindowModel.cs" />
     <Compile Include="Shortcut\GlobalHotKey.cs" />
     <Compile Include="Shortcut\IShortcut.cs" />
     <Compile Include="VideoSource\IVideoSource.cs" />
@@ -186,6 +190,10 @@
     <Page Include="Regionor\RegionSelectorWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Rename\RenameWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Themes\Generic.xaml">
       <SubType>Designer</SubType>

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls.Primitives;
-using ScreenRecorder.Extensions;
+using ScreenRecorder.Extension;
 
 namespace ScreenRecorder.Behaviors
 {

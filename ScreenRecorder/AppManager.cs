@@ -34,9 +34,15 @@ namespace ScreenRecorder
 
         private AppManager() { }
 
-        
+        private string _fileName = null;
 
-        
+        public string FileName
+        {
+            get => _fileName;
+            set => SetProperty(ref _fileName, value);
+        }
+
+
         private bool _isInitialized = false;
 
         public bool IsInitialized

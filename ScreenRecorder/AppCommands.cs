@@ -222,9 +222,9 @@ namespace ScreenRecorder
 
                         DateTime now = DateTime.Now;
 
-                        string filePath = $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
+                        AppManager.Instance.FileName = $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
 
-                        if (!System.IO.File.Exists(filePath))
+                        if (!System.IO.File.Exists(AppManager.Instance.FileName))
                         {
                             /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
                             var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
@@ -278,7 +278,7 @@ namespace ScreenRecorder
                             // Start Record
                             try
                             {
-                                AppManager.Instance.ScreenEncoder.Start(encodeFormat.Format, filePath,
+                                AppManager.Instance.ScreenEncoder.Start(encodeFormat.Format, AppManager.Instance.FileName,
                                     videoCodec, AppConfig.Instance.SelectedRecordVideoBitrate,
                                     audioCodec, AppConfig.Instance.SelectedRecordAudioBitrate,
                                     displayDeviceName, region,

@@ -3,11 +3,23 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
-namespace ScreenRecorder.Extensions
+namespace ScreenRecorder.Extension
 {
-    public static class PopupExtensions
+    public static class Extensions
     {
+        public static void ShowAndFocus(this Window W)
+        {
+            if (W.IsVisible)
+            {
+                W.WindowState = WindowState.Normal;
+            }
+
+            W.Show();
+
+            W.Activate();
+        }
 
         /// <summary>
         /// Obtain the handle of the window used by the pop-up control
