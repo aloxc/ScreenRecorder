@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using GalaSoft.MvvmLight.Command;
+using Microsoft.VisualBasic.FileIO;
 using ScreenRecorder.Command;
 using ScreenRecorder.Encoder;
 using ScreenRecorder.Properties;
@@ -80,7 +81,7 @@ namespace ScreenRecorder
                 {
                     return;
                 }
-                File.Delete(AppManager.Instance.FileName);
+                FileSystem.DeleteFile(AppManager.Instance.FileName, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
                 AppManager.Instance.FileName = string.Empty;
 
             }));
