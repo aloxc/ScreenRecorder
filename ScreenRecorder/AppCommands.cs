@@ -14,6 +14,8 @@ using ScreenRecorder.Encoder;
 using ScreenRecorder.Properties;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
+using mb = System.Windows.Media.Brush;
+using mbs = System.Windows.Media.Brushes;
 
 namespace ScreenRecorder
 {
@@ -21,8 +23,8 @@ namespace ScreenRecorder
     {
         private static volatile AppCommands _instance;
         private static readonly object SyncRoot = new object();
-        private static System.Windows.Media.Brush RedBrush = System.Windows.Media.Brushes.Red;
-        private static System.Windows.Media.Brush DarkGrayBrush = System.Windows.Media.Brushes.DarkGray;
+        private static mb RedBrush = mbs.Red;
+        private static mb DarkGrayBrush = mbs.DarkGray;
         public static AppCommands Instance
         {
             get
@@ -67,109 +69,131 @@ namespace ScreenRecorder
         private ICommand _openFileCommand;
         private ICommand _deleteVideoCommand;
         public ICommand DeleteVideoCommand =>
-            _deleteVideoCommand ?? (_deleteVideoCommand = new RelayCommand<object>(o => {
-                if (
+            _deleteVideoCommand
+            ?? (
+                _deleteVideoCommand = new RelayCommand<object>(o =>
+                {
+                    if (
                         AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
                         || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
                         || AppManager.Instance.FileName == null
                         || AppManager.Instance.FileName.Length == 0
                     )
-                {
-                    return;
-                }
-                FileInfo file = new FileInfo(AppManager.Instance.FileName);
-                if (!file.Exists)
-                {
-                    return;
-                }
-                FileSystem.DeleteFile(AppManager.Instance.FileName, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-                AppManager.Instance.FileName = string.Empty;
-
-            }));
+                    {
+                        return;
+                    }
+                    FileInfo file = new FileInfo(AppManager.Instance.FileName);
+                    if (!file.Exists)
+                    {
+                        return;
+                    }
+                    FileSystem.DeleteFile(
+                        AppManager.Instance.FileName,
+                        UIOption.OnlyErrorDialogs,
+                        RecycleOption.SendToRecycleBin
+                    );
+                    AppManager.Instance.FileName = string.Empty;
+                })
+            );
         public ICommand OpenFileCommand =>
-            _openFileCommand ?? (_openFileCommand = new RelayCommand<object>(o => {
-                if (
-                            AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
-                            || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
-                            || AppManager.Instance.FileName == null
-                            || AppManager.Instance.FileName.Length == 0
-                        )
+            _openFileCommand
+            ?? (
+                _openFileCommand = new RelayCommand<object>(o =>
                 {
-                    return;
-                }
-                FileInfo file = new FileInfo(AppManager.Instance.FileName);
-                if (!file.Exists)
-                {
-                    MessageBox.Show("文件已被删除", "无法播放");
-                    return;
-                }
-                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName);
-            }));
+                    if (
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                        || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
+                        || AppManager.Instance.FileName == null
+                        || AppManager.Instance.FileName.Length == 0
+                    )
+                    {
+                        return;
+                    }
+                    FileInfo file = new FileInfo(AppManager.Instance.FileName);
+                    if (!file.Exists)
+                    {
+                        MessageBox.Show("文件已被删除", "无法播放");
+                        return;
+                    }
+                    Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName);
+                })
+            );
 
         public ICommand ChangeConfigCommand =>
-            _changeConfigCommand ?? (_changeConfigCommand = new RelayCommand<object>(param => {
-                int _region = 1;
-                var children = MainWindow.Instance.RegionButtonContainer.Children;
-                if (param is Button btn)
+            _changeConfigCommand
+            ?? (
+                _changeConfigCommand = new RelayCommand<object>(param =>
                 {
-                    for (int i = 0; i < children.Count; i++)
+                    int _region = 1;
+                    var children = MainWindow.Instance.RegionButtonContainer.Children;
+                    if (param is Button btn)
                     {
-                        if (children[i] is Button btn2)
+                        for (int i = 0; i < children.Count; i++)
                         {
-                            if (btn2 == btn)
+                            if (children[i] is Button btn2)
                             {
-                                _region = i + 1;
-                                break;
+                                if (btn2 == btn)
+                                {
+                                    _region = i + 1;
+                                    break;
+                                }
                             }
                         }
                     }
-                }
-                else if (param is int region)
-                {
-                    _region = region;
-                }
-                if (
-                    AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start
-                    || AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Pause
-                )
-                {
-                    return;
-                }
-                foreach (var child in children)
-                {
-                    ((child as Button).Content as System.Windows.Shapes.Path).Fill = DarkGrayBrush;
-                }
-                ((children[_region - 1] as Button).Content as System.Windows.Shapes.Path).Fill = RedBrush;
-                AppConfig.Instance.CurrentRegion = _region;
-                Config.Region pos = AppConfig.Instance.Regions[AppConfig.Instance.CurrentRegion - 1];
-                SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
-                srs.SetRegion();
-                double widthDip = srs.WidthDip;
-                double topDip = srs.TopDip;
-                double heightDip = srs.HeightDip;
-                double leftDip = srs.LeftDip;
-                double top = topDip - 75;
-                if (top < 10)
-                {
-                    top = topDip + heightDip + 2;
-                }
-                MainWindow.Instance.Left = leftDip;
-                MainWindow.Instance.Top = top;
-
-            }));
+                    else if (param is int region)
+                    {
+                        _region = region;
+                    }
+                    if (
+                        AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start
+                        || AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Pause
+                    )
+                    {
+                        return;
+                    }
+                    foreach (var child in children)
+                    {
+                        ((child as Button).Content as System.Windows.Shapes.Path).Fill =
+                            DarkGrayBrush;
+                    }
+                    ((children[_region - 1] as Button).Content as System.Windows.Shapes.Path).Fill =
+                        RedBrush;
+                    AppConfig.Instance.CurrentRegion = _region;
+                    Config.Region pos = AppConfig.Instance.Regions[
+                        AppConfig.Instance.CurrentRegion - 1
+                    ];
+                    SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
+                    srs.SetRegion();
+                    double widthDip = srs.WidthDip;
+                    double topDip = srs.TopDip;
+                    double heightDip = srs.HeightDip;
+                    double leftDip = srs.LeftDip;
+                    double top = topDip - 75;
+                    if (top < 10)
+                    {
+                        top = topDip + heightDip + 2;
+                    }
+                    MainWindow.Instance.Left = leftDip;
+                    MainWindow.Instance.Top = top;
+                })
+            );
         public ICommand OpenRenameWindowCommand =>
-            _openRenameWindowCommand ?? (_openRenameWindowCommand = new RelayCommand<object>(o => {
-                if (
-                                AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
-                                || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
-                                || AppManager.Instance.FileName == null
-                                || AppManager.Instance.FileName.Length == 0
-                            )
+            _openRenameWindowCommand
+            ?? (
+                _openRenameWindowCommand = new RelayCommand<object>(o =>
                 {
-                    return;
-                }
-                RenameWindow.ShowInstance();
-            }));
+                    if (
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                        || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
+                        || AppManager.Instance.FileName == null
+                        || AppManager.Instance.FileName.Length == 0
+                    )
+                    {
+                        return;
+                    }
+                    RenameWindow.ShowInstance();
+                })
+            );
         public ICommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (
@@ -189,134 +213,107 @@ namespace ScreenRecorder
                         if (encodeFormat == null)
                             return;
 
-                        if (!Directory.Exists(AppConfig.Instance.RecordDirectory))
+                        string ext = ".";
+                        string[] exts = encodeFormat.Extensions?.Split(',');
+                        if (exts != null && exts.Length > 0)
+                            ext += exts[0];
+
+                        DateTime now = DateTime.Now;
+
+                        AppManager.Instance.FileName =
+                            $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
+
+                        if (!System.IO.File.Exists(AppManager.Instance.FileName))
                         {
-                            if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
-                                MessageBox.Show(
-                                    ScreenRecorder.Properties.Resources.TheRecordingPathIsNotSet,
-                                    ScreenRecorder
-                                        .Properties
-                                        .Resources
-                                        .OpenEncodingFolderInFileExplorer,
-                                    MessageBoxButton.OK,
-                                    MessageBoxImage.Error
-                                );
-                            else
-                                MessageBox.Show(
-                                    ScreenRecorder.Properties.Resources.RecordingPathDoesNotExist,
-                                    ScreenRecorder
-                                        .Properties
-                                        .Resources
-                                        .OpenEncodingFolderInFileExplorer,
-                                    MessageBoxButton.OK,
-                                    MessageBoxImage.Error
-                                );
-                        }
-                        else
-                        {
-                            string ext = ".";
-                            string[] exts = encodeFormat.Extensions?.Split(',');
-                            if (exts != null && exts.Length > 0)
-                                ext += exts[0];
+                            /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
+                            var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
+                            var audioCodec = AppConfig.Instance.SelectedRecordAudioCodec;
+                            var displayDeviceName = o is string target
+                                ? target
+                                : AppConfig.Instance.ScreenCaptureMonitor;
+                            var region = new Rect(0, 0, double.MaxValue, double.MaxValue);
 
-                            DateTime now = DateTime.Now;
-
-                            AppManager.Instance.FileName =
-                                $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
-
-                            if (!System.IO.File.Exists(AppManager.Instance.FileName))
+                            switch (displayDeviceName)
                             {
-                                /// Only when the Advanced Settings menu is enabled, the settings in the Advanced Settings apply.
-                                var videoCodec = AppConfig.Instance.SelectedRecordVideoCodec;
-                                var audioCodec = AppConfig.Instance.SelectedRecordAudioCodec;
-                                var displayDeviceName = o is string target
-                                    ? target
-                                    : AppConfig.Instance.ScreenCaptureMonitor;
-                                var region = new Rect(0, 0, double.MaxValue, double.MaxValue);
+                                case CaptureTarget.PrimaryCaptureTargetDeviceName:
+                                    displayDeviceName = System
+                                        .Windows
+                                        .Forms
+                                        .Screen
+                                        .PrimaryScreen
+                                        .DeviceName;
 
-                                switch (displayDeviceName)
-                                {
-                                    case CaptureTarget.PrimaryCaptureTargetDeviceName:
-                                        displayDeviceName = System
-                                            .Windows
-                                            .Forms
-                                            .Screen
-                                            .PrimaryScreen
-                                            .DeviceName;
-
-                                        break;
-                                    case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                        var regionSelectorWindow =
-                                            new Regionor.RegionSelectorWindow()
-                                            {
-                                                RegionSelectionMode = AppConfig
-                                                    .Instance
-                                                    .RegionSelectionMode,
-                                            };
-                                        try
+                                    break;
+                                case CaptureTarget.ByUserChoiceTargetDeviceName:
+                                    var regionSelectorWindow = new Regionor.RegionSelectorWindow()
+                                    {
+                                        RegionSelectionMode = AppConfig
+                                            .Instance
+                                            .RegionSelectionMode,
+                                    };
+                                    try
+                                    {
+                                        if (!regionSelectorWindow.ShowDialog().Value)
                                         {
-                                            if (!regionSelectorWindow.ShowDialog().Value)
+                                            return;
+                                        }
+
+                                        var result = regionSelectorWindow.RegionSelectionResult;
+                                        if (result != null)
+                                        {
+                                            displayDeviceName = result.DeviceName;
+                                            region = result.Region;
+
+                                            region.Width = ((int)region.Width) & (~0x01);
+                                            region.Height = ((int)region.Height) & (~0x01);
+
+                                            if (region.Width < 100 || region.Height < 100)
                                             {
+                                                MessageBox.Show(
+                                                    ScreenRecorder
+                                                        .Properties
+                                                        .Resources
+                                                        .RegionSizeError,
+                                                    AppConstants.AppName,
+                                                    MessageBoxButton.OK,
+                                                    MessageBoxImage.Error
+                                                );
                                                 return;
                                             }
-
-                                            var result = regionSelectorWindow.RegionSelectionResult;
-                                            if (result != null)
-                                            {
-                                                displayDeviceName = result.DeviceName;
-                                                region = result.Region;
-
-                                                region.Width = ((int)region.Width) & (~0x01);
-                                                region.Height = ((int)region.Height) & (~0x01);
-
-                                                if (region.Width < 100 || region.Height < 100)
-                                                {
-                                                    MessageBox.Show(
-                                                        ScreenRecorder
-                                                            .Properties
-                                                            .Resources
-                                                            .RegionSizeError,
-                                                        AppConstants.AppName,
-                                                        MessageBoxButton.OK,
-                                                        MessageBoxImage.Error
-                                                    );
-                                                    return;
-                                                }
-                                            }
                                         }
-                                        finally
-                                        {
-                                            AppConfig.Instance.RegionSelectionMode =
-                                                regionSelectorWindow.RegionSelectionMode;
-                                        }
-                                        break;
-                                }
+                                    }
+                                    finally
+                                    {
+                                        AppConfig.Instance.RegionSelectionMode =
+                                            regionSelectorWindow.RegionSelectionMode;
+                                    }
+                                    break;
+                            }
 
-                                // Start Record
-                                try
-                                {
-                                    AppManager.Instance.ScreenEncoder.Start(
-                                        encodeFormat.Format,
-                                        AppManager.Instance.FileName,
-                                        videoCodec,
-                                        AppConfig.Instance.SelectedRecordVideoBitrate,
-                                        audioCodec,
-                                        AppConfig.Instance.SelectedRecordAudioBitrate,
-                                        displayDeviceName,
-                                        region,
-                                        AppConfig.Instance.ScreenCaptureCursorVisible,
-                                        AppConfig.Instance.RecordMicrophone
-                                    );
-                                }
-                                catch
-                                {
-                                    MessageBox.Show(
-                                        Properties.Resources.FailedToStartRecording,
-                                        AppConstants.AppName,
-                                        MessageBoxButton.OK,
-                                        MessageBoxImage.Error
-                                    );
-                                }
+                            // Start Record
+                            try
+                            {
+                                AppManager.Instance.ScreenEncoder.Start(
+                                    encodeFormat.Format,
+                                    AppManager.Instance.FileName,
+                                    videoCodec,
+                                    AppConfig.Instance.SelectedRecordVideoBitrate,
+                                    audioCodec,
+                                    AppConfig.Instance.SelectedRecordAudioBitrate,
+                                    displayDeviceName,
+                                    region,
+                                    AppConfig.Instance.ScreenCaptureCursorVisible,
+                                    AppConfig.Instance.RecordMicrophone
+                                );
+                            }
+                            catch
+                            {
+                                MessageBox.Show(
+                                    Properties.Resources.FailedToStartRecording,
+                                    AppConstants.AppName,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error
+                                );
                             }
                         }
                     }
@@ -429,51 +426,53 @@ namespace ScreenRecorder
             );
 
         public ICommand WindowCloseCommand =>
-           _windowCloseCommand
-           ?? (
-               _windowCloseCommand = new RelayCommand<object>(param => {
-                   if (RenameWindow.Instance != null && RenameWindow.HasWindow)
-                   {
-                       RenameWindow.Instance.Close();
-                   }
-                   if (SuperRegionSelectorWindow.Instance != null)
-                   {
-                       SuperRegionSelectorWindow.Instance.Close();
-                   }
-                   MainWindow.Instance.Close();
-               })
-           );
+            _windowCloseCommand
+            ?? (
+                _windowCloseCommand = new RelayCommand<object>(param =>
+                {
+                    if (RenameWindow.Instance != null && RenameWindow.HasWindow)
+                    {
+                        RenameWindow.Instance.Close();
+                    }
+                    if (SuperRegionSelectorWindow.Instance != null)
+                    {
+                        SuperRegionSelectorWindow.Instance.Close();
+                    }
+                    MainWindow.Instance.Close();
+                })
+            );
         public ICommand WindowExpandCommand =>
-           _windowExpandCommand
-           ?? (
-               _windowExpandCommand = new RelayCommand<object>(param => {
-                   if (RenameWindow.Instance != null && RenameWindow.HasWindow)
-                   {
-                       RenameWindow.Instance.Close();
-                   }
-                   if (MainWindow.Instance.Visibility == Visibility.Visible)
-                   {
-                       MainWindow.Instance.Hide();
-                       if (SuperRegionSelectorWindow.Instance != null)
-                       {
-                           SuperRegionSelectorWindow.Instance.Hide();
-                       }
-                   }
-                   else
-                   {
-                       if (MainWindow.Instance.IsVisible)
-                       {
-                           MainWindow.Instance.WindowState = WindowState.Normal;
-                       }
-                       MainWindow.Instance.Show();
-                       if (SuperRegionSelectorWindow.Instance != null)
-                       {
-                           SuperRegionSelectorWindow.Instance.Show();
-                           SuperRegionSelectorWindow.Instance.Activate();
-                       }
-                       MainWindow.Instance.Activate();
-                   }
-               })
-           );
+            _windowExpandCommand
+            ?? (
+                _windowExpandCommand = new RelayCommand<object>(param =>
+                {
+                    if (RenameWindow.Instance != null && RenameWindow.HasWindow)
+                    {
+                        RenameWindow.Instance.Close();
+                    }
+                    if (MainWindow.Instance.Visibility == Visibility.Visible)
+                    {
+                        MainWindow.Instance.Hide();
+                        if (SuperRegionSelectorWindow.Instance != null)
+                        {
+                            SuperRegionSelectorWindow.Instance.Hide();
+                        }
+                    }
+                    else
+                    {
+                        if (MainWindow.Instance.IsVisible)
+                        {
+                            MainWindow.Instance.WindowState = WindowState.Normal;
+                        }
+                        MainWindow.Instance.Show();
+                        if (SuperRegionSelectorWindow.Instance != null)
+                        {
+                            SuperRegionSelectorWindow.Instance.Show();
+                            SuperRegionSelectorWindow.Instance.Activate();
+                        }
+                        MainWindow.Instance.Activate();
+                    }
+                })
+            );
     }
 }
