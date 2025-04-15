@@ -65,12 +65,13 @@ namespace ScreenRecorder
         private ICommand _openFolderInWindowExplorerCommand;
         private ICommand _openRecordDirecotryCommand;
         private ICommand _selectRecordDirectory;
-        public ICommand _windowCloseCommand { get; private set; }
+        private ICommand _windowCloseCommand;
         private ICommand _windowExpandCommand;
         private ICommand _openRenameWindowCommand;
         private ICommand _changeConfigCommand;
         private ICommand _openFileCommand;
         private ICommand _deleteVideoCommand;
+        private ICommand _selectRegionCommand;
         public ICommand DeleteVideoCommand =>
             _deleteVideoCommand
             ?? (
@@ -180,6 +181,65 @@ namespace ScreenRecorder
                     MainWindow.Instance.Top = top;
                 })
             );
+        private (RegionSelectionResult SelectReginResult,string deviceName) SelectRegion()
+        {
+            //新选择区域
+            var regionSelectorWindow = new RegionSelectorWindow();
+            if (!regionSelectorWindow.ShowDialog().Value)
+            {
+                return(null,null);
+            }
+            var result = regionSelectorWindow.RegionSelectionResult;
+            if (result != null)
+            {
+                var displayDeviceName = result.DeviceName;
+
+                var region = result.Region;
+
+                region.Width = ((int)region.Width) & (~0x01);
+                region.Height = ((int)region.Height) & (~0x01);
+
+                if (region.Width < 100 || region.Height < 100)
+                {
+                    MessageBox.Show(
+                        ScreenRecorder.Properties.Resources.RegionSizeError,
+                        AppConstants.AppName,
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error
+                    );
+                    return(null,null);
+                }
+                AppConfig config = AppConfig.Instance;
+                Config.Region pos = config.Regions[config.CurrentRegion - 1];
+                pos.Left = (int)region.Left;
+                pos.Top = (int)region.Top;
+                pos.Width = (int)region.Width;
+                pos.Height = (int)region.Height;
+                SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
+                srs.SetRegion();
+                double widthDip = srs.WidthDip;
+                double topDip = srs.TopDip;
+                double heightDip = srs.HeightDip;
+                double leftDip = srs.LeftDip;
+                double top = topDip - 75;
+                if (top < 10)
+                {
+                    top = topDip + heightDip + 2;
+                }
+                MainWindow.Instance.Left = leftDip;
+                MainWindow.Instance.Top = top;
+                return (result,displayDeviceName);
+            }
+            return (null, null);
+        }
+        public ICommand SelectRegionCommand =>
+            _selectRegionCommand
+            ?? (
+                _selectRegionCommand = new RelayCommand<object>(param =>
+                {
+                    SelectRegion();
+                })
+            );
         public ICommand OpenRenameWindowCommand =>
             _openRenameWindowCommand
             ?? (
@@ -245,53 +305,13 @@ namespace ScreenRecorder
                             else
                             {
                                 //新选择区域
-                                var regionSelectorWindow = new RegionSelectorWindow()
-                                {
-                                };
-                                if (!regionSelectorWindow.ShowDialog().Value)
+                                var value = SelectRegion();
+                                if(value.SelectReginResult == null)
                                 {
                                     return;
                                 }
-                                var result = regionSelectorWindow.RegionSelectionResult;
-                                if (result != null)
-                                {
-                                    displayDeviceName = result.DeviceName;
-
-                                    region = result.Region;
-
-                                    region.Width = ((int)region.Width) & (~0x01);
-                                    region.Height = ((int)region.Height) & (~0x01);
-
-                                    if (region.Width < 100 || region.Height < 100)
-                                    {
-                                        MessageBox.Show(
-                                            ScreenRecorder.Properties.Resources.RegionSizeError,
-                                            AppConstants.AppName,
-                                            MessageBoxButton.OK,
-                                            MessageBoxImage.Error
-                                        );
-                                        return;
-                                    }
-
-                                    Config.Region pos = config.Regions[config.CurrentRegion - 1];
-                                    pos.Left = (int)region.Left;
-                                    pos.Top = (int)region.Top;
-                                    pos.Width = (int)region.Width;
-                                    pos.Height = (int)region.Height;
-                                    SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
-                                    srs.SetRegion();
-                                    double widthDip = srs.WidthDip;
-                                    double topDip = srs.TopDip;
-                                    double heightDip = srs.HeightDip;
-                                    double leftDip = srs.LeftDip;
-                                    double top = topDip - 75;
-                                    if (top < 10)
-                                    {
-                                        top = topDip + heightDip + 2;
-                                    }
-                                    MainWindow.Instance.Left = leftDip;
-                                    MainWindow.Instance.Top = top;
-                                }
+                                displayDeviceName = value.SelectReginResult.DeviceName; ;
+                                region = value.SelectReginResult.Region;
                             }
                             // Start Record
                             try
@@ -320,9 +340,13 @@ namespace ScreenRecorder
                             }
                         }
                     }
-                    else
+                    else if(AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause)
                     {
                         AppManager.Instance.ScreenEncoder.Resume();
+                    }
+                    else if (AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start)
+                    {
+                        AppManager.Instance.ScreenEncoder.Stop();
                     }
                 })
             );

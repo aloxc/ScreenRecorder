@@ -157,6 +157,13 @@ namespace ScreenRecorder.Shortcut
                             true,
                             cmd.WindowCloseCommand
                         ),
+                        new HotkeyModel(
+                            ServiceName.SelectRegion,
+                            Keys.A,
+                            Modifiers.Alt,
+                            true,
+                            cmd.SelectRegionCommand
+                        ),
                     }
                 );
                 return _instance;

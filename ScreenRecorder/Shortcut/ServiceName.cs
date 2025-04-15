@@ -39,6 +39,8 @@ namespace ScreenRecorder.Shortcut
         [Description("删除视频")]
         DeleteVideo,
         [Description("关闭屏幕录像机")]
-        CloseApp
+        CloseApp,
+        [Description("选择区域")]
+        SelectRegion
     }
 }
