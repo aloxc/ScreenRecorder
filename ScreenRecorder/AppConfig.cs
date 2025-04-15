@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MediaEncoder;
 using ScreenRecorder.Config;
-using ScreenRecorder.Region;
+using ScreenRecorder.Regionor;
 
 namespace ScreenRecorder
 {

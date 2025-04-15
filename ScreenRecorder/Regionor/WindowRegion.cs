@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace ScreenRecorder.Region
+namespace ScreenRecorder.Regionor
 {
     public sealed class WindowRegion
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows;
 
-namespace ScreenRecorder.Region
+namespace ScreenRecorder.Regionor
 {
     public class RegionSelectedEventArgs : EventArgs
     {

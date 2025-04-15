@@ -239,7 +239,7 @@ namespace ScreenRecorder
                                     
                                     break;
                                 case CaptureTarget.ByUserChoiceTargetDeviceName:
-                                                                        var regionSelectorWindow = new Region.RegionSelectorWindow()
+                                                                        var regionSelectorWindow = new Regionor.RegionSelectorWindow()
                                     {
                                         RegionSelectionMode = AppConfig.Instance.RegionSelectionMode
                                     };

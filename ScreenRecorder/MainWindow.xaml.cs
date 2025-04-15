@@ -1,10 +1,4 @@
-﻿using System;
-using System.Runtime.InteropServices;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interop;
-using System.Windows.Controls;
-using ScreenRecorder.Region;
+﻿using System.Windows;
 
 namespace ScreenRecorder
 {

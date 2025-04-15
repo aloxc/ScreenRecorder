@@ -149,14 +149,14 @@
     <Compile Include="Encoder\EncoderVideoCodec.cs" />
     <Compile Include="Encoder\ScreenEncoder.cs" />
     <Compile Include="Extensions\PopupExtensions.cs" />
-    <Compile Include="Region\RegionSelectionMode.cs" />
-    <Compile Include="Region\RegionSelectionResult.cs" />
-    <Compile Include="Region\RegionSelector.cs" />
-    <Compile Include="Region\RegionSelectedEvent.cs" />
-    <Compile Include="Region\RegionSelectorWindow.xaml.cs">
+    <Compile Include="Regionor\RegionSelectionMode.cs" />
+    <Compile Include="Regionor\RegionSelectionResult.cs" />
+    <Compile Include="Regionor\RegionSelector.cs" />
+    <Compile Include="Regionor\RegionSelectedEvent.cs" />
+    <Compile Include="Regionor\RegionSelectorWindow.xaml.cs">
       <DependentUpon>RegionSelectorWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Region\WindowRegion.cs" />
+    <Compile Include="Regionor\WindowRegion.cs" />
     <Compile Include="Shortcut\GlobalHotKey.cs" />
     <Compile Include="Shortcut\IShortcut.cs" />
     <Compile Include="VideoSource\IVideoSource.cs" />
@@ -183,7 +183,7 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Region\RegionSelectorWindow.xaml">
+    <Page Include="Regionor\RegionSelectorWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

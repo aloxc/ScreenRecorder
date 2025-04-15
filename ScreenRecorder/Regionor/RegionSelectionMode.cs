@@ -1,4 +1,4 @@
-﻿namespace ScreenRecorder.Region
+﻿namespace ScreenRecorder.Regionor
 {
     public enum RegionSelectionMode
     {

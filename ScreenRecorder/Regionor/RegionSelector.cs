@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace ScreenRecorder.Region
+namespace ScreenRecorder.Regionor
 {
     public class RegionSelector : FrameworkElement
     {
