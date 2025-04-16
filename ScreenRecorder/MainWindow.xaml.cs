@@ -127,7 +127,8 @@ namespace ScreenRecorder
             }
         }
 
-        void CloseButton_Click(object Sender, RoutedEventArgs Args)
+        void CloseButton_Click(object Sender, RoutedEventArgs Args) =>CloseApp();
+        void CloseApp()
         {
             if (RenameWindow.Instance != null && RenameWindow.HasWindow)
             {
@@ -145,7 +146,7 @@ namespace ScreenRecorder
             AppCommands.Instance.OpenFolderInWindowExplorerCommand.ExecuteIfCan();
         }
 
-        void MenuExit_Click(object Sender, RoutedEventArgs Args) => Close();
+        void MenuExit_Click(object Sender, RoutedEventArgs Args) => CloseApp();
 
     }
 }

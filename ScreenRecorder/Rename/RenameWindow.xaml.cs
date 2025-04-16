@@ -1,5 +1,8 @@
-﻿using System.IO;
+﻿using System;
+using System.Diagnostics;
+using System.IO;
 using System.Windows;
+using Notifications.Wpf;
 using ScreenRecorder.Extension;
 
 namespace ScreenRecorder.Rename
@@ -49,6 +52,14 @@ namespace ScreenRecorder.Rename
             }
             File.Move(AppManager.Instance.FileName, newName);
             AppManager.Instance.FileName = newName;
+            var content = new NotificationContent
+            {
+                Title = "重命名",
+                Message = "视频最新路径为\n" + newName ,
+                Type = NotificationType.Success,
+               
+            };
+            AppManager.Instance._notificationManager.Show(content,onClick:() => Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
             Close();
         }
         void CloseRename(object Sender, RoutedEventArgs E)

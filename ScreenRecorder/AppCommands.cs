@@ -12,6 +12,7 @@ using System.Windows.Media;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Views;
 using Microsoft.VisualBasic.FileIO;
+using Notifications.Wpf;
 using ScreenRecorder.Command;
 using ScreenRecorder.Config;
 using ScreenRecorder.Encoder;
@@ -305,7 +306,6 @@ namespace ScreenRecorder
                                     return;
                                 }
                                 displayDeviceName = result.DeviceName;
-                                ;
                                 region = result.Region;
                             }
                             try
@@ -345,6 +345,15 @@ namespace ScreenRecorder
                     )
                     {
                         AppManager.Instance.ScreenEncoder.Stop();
+                        var content = new NotificationContent
+                        {
+                            Title = "已保存",
+                            Message = "视频路径为\n" + AppManager.Instance.FileName,
+                            Type = NotificationType.Success,
+
+                        };
+                        AppManager.Instance._notificationManager.Show(content, onClick: () => Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
+
                     }
                 })
             );
@@ -369,6 +378,14 @@ namespace ScreenRecorder
                     if (AppManager.Instance.ScreenEncoder.Status != EncoderStatus.Stop)
                     {
                         AppManager.Instance.ScreenEncoder.Stop();
+                        var content = new NotificationContent
+                        {
+                            Title = "已保存",
+                            Message = "视频路径为\n" + AppManager.Instance.FileName,
+                            Type = NotificationType.Success,
+
+                        };
+                        AppManager.Instance._notificationManager.Show(content, onClick: () => Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
                     }
                 })
             );

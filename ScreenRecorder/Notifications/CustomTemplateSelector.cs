@@ -9,8 +9,10 @@ namespace ScreenRecorder.Notifications
         {
             if (item is string)
             {
-                return (container as FrameworkElement)?.FindResource("PinkStringTemplate") as DataTemplate;               
+                return (container as FrameworkElement)?.FindResource("RedStringTemplate") as DataTemplate;
             }
+
+            
 
             return base.SelectTemplate(item, container);
         }
