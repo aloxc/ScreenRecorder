@@ -177,17 +177,6 @@ namespace ScreenRecorder
                     ];
                     SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
                     srs.SetRegion();
-                    double widthDip = srs.WidthDip;
-                    double topDip = srs.TopDip;
-                    double heightDip = srs.HeightDip;
-                    double leftDip = srs.LeftDip;
-                    double top = topDip - 75;
-                    if (top < 10)
-                    {
-                        top = topDip + heightDip + 2;
-                    }
-                    MainWindow.Instance.Left = leftDip;
-                    MainWindow.Instance.Top = top;
                 })
             );
 
@@ -227,17 +216,6 @@ namespace ScreenRecorder
                 pos.Height = (int)region.Height;
                 SuperRegionSelectorViewModel srs = SuperRegionSelectorViewModel.Instance;
                 srs.SetRegion();
-                double widthDip = srs.WidthDip;
-                double topDip = srs.TopDip;
-                double heightDip = srs.HeightDip;
-                double leftDip = srs.LeftDip;
-                double top = topDip - 75;
-                if (top < 10)
-                {
-                    top = topDip + heightDip + 2;
-                }
-                MainWindow.Instance.Left = leftDip;
-                MainWindow.Instance.Top = top;
                 return result;
             }
             return null;

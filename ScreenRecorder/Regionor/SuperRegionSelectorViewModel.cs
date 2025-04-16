@@ -33,7 +33,6 @@ namespace ScreenRecorder.Regionor
                     }
                 }
                 _instance.SetRegion();
-                _instance.setMainWindowPosition();
                 return _instance;
             }
         }
@@ -46,22 +45,8 @@ namespace ScreenRecorder.Regionor
 
             Width = Region.Width;
             Height = Region.Height;
-            RegionName = Region.RegionName;
         }
 
-        public void setMainWindowPosition()
-        {
-            double topDip = TopDip;
-            double heightDip = HeightDip;
-            double leftDip = LeftDip;
-            double top = topDip - 75;
-            if (top < 10)
-            {
-                top = topDip + heightDip + 2;
-            }
-            MainWindow.Instance.Left = leftDip;
-            MainWindow.Instance.Top = top;
-        }
 
         public SuperRegionSelectorViewModel()
         {
@@ -140,14 +125,13 @@ namespace ScreenRecorder.Regionor
 
         public Region SelectedRegion
         {
-            get => new Region(RegionName, Left, Top, Width, Height);
+            get => new Region(Left, Top, Width, Height);
             set
             {
                 Left = value.Left;
                 Top = value.Top;
                 Width = value.Width;
                 Height = value.Height;
-                RegionName = value.RegionName;
             }
         }
 

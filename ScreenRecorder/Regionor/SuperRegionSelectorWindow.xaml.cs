@@ -42,16 +42,7 @@ namespace ScreenRecorder.Regionor
         private void RegionSelector_Loaded(object sender, RoutedEventArgs e)
         {
             Region pos = AppConfig.Instance.Regions[AppConfig.Instance.CurrentRegion - 1];
-            double topDip = _viewModel.TopDip;
-            double heightDip = _viewModel.HeightDip;
-            double leftDip = _viewModel.LeftDip;
-            double top = topDip - 75;
-            if (top < 10)
-            {
-                top = topDip + heightDip + 2;
-            }
-            MainWindow.Instance.Left = leftDip;
-            MainWindow.Instance.Top = top;
+
         }
 
         // Prevent Maximizing
@@ -74,7 +65,6 @@ namespace ScreenRecorder.Regionor
         void UIElement_OnPreviewMouseLeftButtonDown(object Sender, MouseButtonEventArgs E)
         {
             DragMove();
-            _viewModel.setMainWindowPosition();
         }
 
         
@@ -84,13 +74,11 @@ namespace ScreenRecorder.Regionor
             void DoTop()
             {
                 _viewModel.ResizeFromTop(E.VerticalChange);
-                _viewModel.setMainWindowPosition();
             }
 
             void DoLeft()
             {
                 _viewModel.ResizeFromLeft(E.HorizontalChange);
-                _viewModel.setMainWindowPosition();
             }
 
             void DoBottom()
@@ -100,7 +88,6 @@ namespace ScreenRecorder.Regionor
                 if (height > 0)
                     Region.Height = height;
 
-                _viewModel.setMainWindowPosition();
             }
 
             void DoRight()
@@ -110,7 +97,6 @@ namespace ScreenRecorder.Regionor
                 if (width > 0)
                     Region.Width = width;
 
-                _viewModel.setMainWindowPosition();
             }
 
             if (Sender is FrameworkElement element)

@@ -146,5 +146,6 @@ namespace ScreenRecorder
         }
 
         void MenuExit_Click(object Sender, RoutedEventArgs Args) => Close();
+
     }
 }

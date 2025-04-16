@@ -291,8 +291,7 @@ namespace ScreenRecorder
             get => _recordMicrophone;
             set => SetProperty(ref _recordMicrophone, value);
         }
-
-
+        
         public void Dispose()
         {
             try

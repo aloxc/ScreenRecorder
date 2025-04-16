@@ -6,20 +6,15 @@ namespace ScreenRecorder.Config
     public class Region : NotifyPropertyBase
     {
 
-        public Region(string regionName, int left, int top, int width, int height)
+        public Region(int left, int top, int width, int height)
         {
             Left = left;
             Top = top;
             Width = width;
             Height = height;
-            RegionName = regionName;
         }
 
-        public string RegionName
-        {
-            get => Get("配置名称");
-            set { Set(value); }
-        }
+
         public int Left
         {
             get => Get(200);
@@ -44,8 +39,7 @@ namespace ScreenRecorder.Config
         public override string ToString()
         {
             return string.Format(
-                "[n:{0},l:{1},t:{2},w:{3},h:{4}]",
-                RegionName,
+                "[l:{0},t:{1},w:{2},h:{3}]",
                 Left,
                 Top,
                 Width,
