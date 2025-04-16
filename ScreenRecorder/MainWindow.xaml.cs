@@ -47,11 +47,7 @@ namespace ScreenRecorder
             SuperRegionSelectorWindow.Instance.Visibility = Visibility.Visible;
             SuperRegionSelectorWindow.Instance.Activate();
             SuperRegionSelectorWindow.Instance.Owner = this;
-            string message = HotKeySetup.Instance.RegisteHotKey();
-            if (message != null)
-            {
-                System.Windows.Forms.MessageBox.Show(message);
-            }
+            HotKeySetup.Instance.RegisteHotKey();
             InitRegions();
         }
 

@@ -187,11 +187,13 @@ namespace ScreenRecorder.Shortcut
                 catch (Win32Exception exp) when (exp.NativeErrorCode == 1409)
                 {
                     failure = true;
-                    message += item.ServiceName.Description();
+                    HotKeyDesc desc = new HotKeyDesc(item);
+                    message +=  desc.Key + "\t" + desc.Desc + "\n";
                 }
             }
             if (!failure)
                 return null;
+            AppManager.Instance._notificationManager.Show(message);
             return message;
         }
 

@@ -4,9 +4,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media;
+using Notifications.Wpf;
 using ScreenRecorder.DirectX;
 using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
+using ScreenRecorder.Notifications;
 using ScreenRecorder.Shortcut;
 
 namespace ScreenRecorder
@@ -16,6 +18,7 @@ namespace ScreenRecorder
 
         private static volatile AppManager _instance;
         private static object _syncRoot = new object();
+        public readonly NotificationManager _notificationManager = new NotificationManager();
 
         public static AppManager Instance
         {
