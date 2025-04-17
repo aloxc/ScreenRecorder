@@ -29,13 +29,14 @@ namespace ScreenRecorder.Regionor
                         if (_instance == null)
                         {
                             _instance = new SuperRegionSelectorViewModel();
+                            _instance.SetRegion();
                         }
                     }
                 }
-                _instance.SetRegion();
                 return _instance;
             }
         }
+
         public void SetRegion()
         {
             int currentRegion = AppConfig.Instance.CurrentRegion;
@@ -46,11 +47,11 @@ namespace ScreenRecorder.Regionor
             Width = Region.Width;
             Height = Region.Height;
         }
-
-
-        public SuperRegionSelectorViewModel()
+        public override string ToString()
         {
+            return "Left:" + Left + ",Top:" + Top + ",Width:" + Width + ",Height:" + Height;
         }
+        private SuperRegionSelectorViewModel() { }
 
         public int Left
         {
@@ -64,15 +65,15 @@ namespace ScreenRecorder.Regionor
         public string RegionName
         {
             get => _regionName;
-            set
-            {
-                Set(ref _regionName, value);
-            }
+            set { Set(ref _regionName, value); }
         }
         public double LeftDip
         {
             get => Left / Dpi.X - BorderSize;
-            set => Left = (int)Math.Round((value + BorderSize) * Dpi.X);
+            set { Left = (int)Math.Round((value + BorderSize) * Dpi.X);
+
+               
+            }
         }
 
         public int Top
@@ -190,6 +191,5 @@ namespace ScreenRecorder.Regionor
                 Left = oldRight - MinWidth;
             }
         }
-
     }
 }

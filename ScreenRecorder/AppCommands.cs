@@ -161,6 +161,14 @@ namespace ScreenRecorder
             ?? (
                 _changeConfigCommand = new RelayCommand<object>(param =>
                 {
+                    Config.Region oldPos = AppConfig.Instance.Regions[
+                        AppConfig.Instance.CurrentRegion - 1
+                    ];
+                    oldPos.Left = SuperRegionSelectorViewModel.Instance.Left;
+                    oldPos.Top = SuperRegionSelectorViewModel.Instance.Top;
+                    oldPos.Width = SuperRegionSelectorViewModel.Instance.Width;
+                    oldPos.Height = SuperRegionSelectorViewModel.Instance.Height;
+
                     int _region = 1;
                     var children = MainWindow.Instance.RegionButtonContainer.Children;
                     if (param is System.Windows.Controls.Button btn)
@@ -200,7 +208,6 @@ namespace ScreenRecorder
                     (ch.Content as System.Windows.Shapes.Path).Fill = RedBrush;
                     ch.Width = 25;
                     ch.Height = 25;
-
                     AppConfig.Instance.CurrentRegion = _region;
                     Config.Region pos = AppConfig.Instance.Regions[
                         AppConfig.Instance.CurrentRegion - 1

@@ -124,7 +124,7 @@ namespace ScreenRecorder
             get => Get(1);
             set => Set(value);
         }
-        public List<Region> Regions { get; set; }
+        public ObservableCollection<Region> Regions { get; set; }
 
         public ObservableCollection<string> Recents { get; set; }
         private string _selectedRecordFormat;
