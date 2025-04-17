@@ -18,6 +18,7 @@ namespace ScreenRecorder
     {
         public static MainWindow Instance;
         private readonly ColorAnimation _colorAnimation;
+        private DispatcherTimer timer;
 
         public MainWindow()
         {
@@ -73,7 +74,7 @@ namespace ScreenRecorder
             iconBrush.BeginAnimation(SolidColorBrush.ColorProperty, _colorAnimation);
 
             // 使用DispatcherTimer定期更新图标
-            var timer = new DispatcherTimer
+            timer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMilliseconds(100)
             };
@@ -128,17 +129,25 @@ namespace ScreenRecorder
         }
 
         void CloseButton_Click(object Sender, RoutedEventArgs Args) =>CloseApp();
-        void CloseApp()
+        public void CloseApp()
         {
             if (RenameWindow.Instance != null && RenameWindow.HasWindow)
             {
                 RenameWindow.Instance.Close();
             }
-            Close();
+            
             if (SuperRegionSelectorWindow.Instance != null)
             {
                 SuperRegionSelectorWindow.Instance.Close();
             }
+            if(timer != null && timer.IsEnabled)
+            {
+                timer.Stop();
+            }
+            AppTaskbarIcon.Dispose();
+            Application.Current.Shutdown();
+
+            Close();
         }
 
         void SelectTargetFolder(object Sender, MouseButtonEventArgs E)

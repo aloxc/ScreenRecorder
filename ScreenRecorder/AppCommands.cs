@@ -477,15 +477,7 @@ namespace ScreenRecorder
             ?? (
                 _windowCloseCommand = new RelayCommand<object>(param =>
                 {
-                    if (RenameWindow.Instance != null && RenameWindow.HasWindow)
-                    {
-                        RenameWindow.Instance.Close();
-                    }
-                    if (SuperRegionSelectorWindow.Instance != null)
-                    {
-                        SuperRegionSelectorWindow.Instance.Close();
-                    }
-                    MainWindow.Instance.Close();
+                    MainWindow.Instance.CloseApp();
                 })
             );
         public ICommand WindowExpandCommand =>
