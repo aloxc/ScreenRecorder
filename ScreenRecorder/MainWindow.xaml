@@ -1056,6 +1056,17 @@
 
                                 </DockPanel>
                             </TabItem>
+                            <TabItem
+                                Background="{StaticResource DarkGrayBrush}"
+                                Foreground="{StaticResource WhiteBrush}"
+                                Header="关于">
+                                <Label
+                                    Grid.Row="1"
+                                    Margin="10,10,10,0"
+                                    Content="项目来源 https://github.com/akon47/ScreenRecorder"
+                                    FontWeight="Bold"
+                                    Foreground="AliceBlue" />
+                            </TabItem>
                         </TabControl>
                     </Popup>
                 </Grid>
