@@ -213,7 +213,6 @@
     <Compile Include="Config\ConfigFileSaveWorker.cs" />
     <Compile Include="Config\Region.cs" />
     <Compile Include="CustomConverter\CustomConverter.cs" />
-    <Compile Include="CustomConverter\NotRecordingConverter.cs" />
     <Compile Include="DirectX\DuplicatorCapture.cs" />
     <Compile Include="DirectX\MonitorInfo.cs" />
     <Compile Include="DirectX\NV12Converter.cs" />
@@ -239,9 +238,6 @@
     <Compile Include="Regionor\RegionSelectionResult.cs" />
     <Compile Include="Regionor\RegionSelector.cs" />
     <Compile Include="Regionor\RegionSelectedEvent.cs" />
-    <Compile Include="Regionor\StripedBorder.xaml.cs">
-      <DependentUpon>StripedBorder.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Regionor\SuperRegionSelectorViewModel.cs" />
     <Compile Include="Regionor\RegionSelectorWindow.xaml.cs">
       <DependentUpon>RegionSelectorWindow.xaml</DependentUpon>
@@ -285,10 +281,6 @@
     <Page Include="Regionor\RegionSelectorWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Regionor\StripedBorder.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="Regionor\SuperRegionSelectorWindow.xaml">
       <Generator>MSBuild:Compile</Generator>

@@ -18,6 +18,10 @@ namespace ScreenRecorder.Regionor
         public const int BorderSize = 3;
         public static SuperRegionSelectorViewModel _instance;
         private static readonly object SyncRoot = new object();
+        public bool AllowReSize
+        {
+            get => true;
+        }
         public static SuperRegionSelectorViewModel Instance
         {
             get

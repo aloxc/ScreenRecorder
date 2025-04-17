@@ -64,76 +64,80 @@ namespace ScreenRecorder.Regionor
 
         void UIElement_OnPreviewMouseLeftButtonDown(object Sender, MouseButtonEventArgs E)
         {
-            DragMove();
+            if (_viewModel.AllowReSize)
+            {
+                DragMove();
+            }
         }
-
-        
 
         void Thumb_OnDragDelta(object Sender, DragDeltaEventArgs E)
         {
-            void DoTop()
+            if (_viewModel.AllowReSize)
             {
-                _viewModel.ResizeFromTop(E.VerticalChange);
-            }
-
-            void DoLeft()
-            {
-                _viewModel.ResizeFromLeft(E.HorizontalChange);
-            }
-
-            void DoBottom()
-            {
-                var height = Region.Height + E.VerticalChange;
-
-                if (height > 0)
-                    Region.Height = height;
-
-            }
-
-            void DoRight()
-            {
-                var width = Region.Width + E.HorizontalChange;
-
-                if (width > 0)
-                    Region.Width = width;
-
-            }
-
-            if (Sender is FrameworkElement element)
-            {
-                switch (element.Tag)
+                void DoTop()
                 {
-                    case "Bottom":
-                        DoBottom();
-                        break;
+                    _viewModel.ResizeFromTop(E.VerticalChange);
+                }
 
-                    case "Left":
-                        DoLeft();
-                        break;
+                void DoLeft()
+                {
+                    _viewModel.ResizeFromLeft(E.HorizontalChange);
+                }
 
-                    case "Right":
-                        DoRight();
-                        break;
+                void DoBottom()
+                {
+                    var height = Region.Height + E.VerticalChange;
 
-                    case "TopLeft":
-                        DoTop();
-                        DoLeft();
-                        break;
+                    if (height > 0)
+                        Region.Height = height;
 
-                    case "TopRight":
-                        DoTop();
-                        DoRight();
-                        break;
+                }
 
-                    case "BottomLeft":
-                        DoBottom();
-                        DoLeft();
-                        break;
+                void DoRight()
+                {
+                    var width = Region.Width + E.HorizontalChange;
 
-                    case "BottomRight":
-                        DoBottom();
-                        DoRight();
-                        break;
+                    if (width > 0)
+                        Region.Width = width;
+
+                }
+
+                if (Sender is FrameworkElement element)
+                {
+                    switch (element.Tag)
+                    {
+                        case "Bottom":
+                            DoBottom();
+                            break;
+
+                        case "Left":
+                            DoLeft();
+                            break;
+
+                        case "Right":
+                            DoRight();
+                            break;
+
+                        case "TopLeft":
+                            DoTop();
+                            DoLeft();
+                            break;
+
+                        case "TopRight":
+                            DoTop();
+                            DoRight();
+                            break;
+
+                        case "BottomLeft":
+                            DoBottom();
+                            DoLeft();
+                            break;
+
+                        case "BottomRight":
+                            DoBottom();
+                            DoRight();
+                            break;
+                    }
                 }
             }
         }
