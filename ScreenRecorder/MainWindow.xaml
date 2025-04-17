@@ -474,7 +474,7 @@
                                     </Style>
                                 </Viewbox.Style>
                                 <Button
-                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StopScreenRecordCommand}"
+                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
                                     Style="{StaticResource StopRecordButtonStyle}"
                                     ToolTip="{x:Static properties:Resources.StopRecording}" />
                             </Viewbox>
@@ -507,8 +507,20 @@
                             Grid.Row="0"
                             Grid.Column="4"
                             Margin="0,3,3,3"
-                            Background="#101010"
                             CornerRadius="5">
+                            <Border.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStarted, Mode=OneWay}" Value="True">
+                                            <Setter Property="Background" Value="Red" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsPaused, Mode=OneWay}" Value="True">
+                                            <Setter Property="Background" Value="Orange" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Resources>
                             <Grid>
                                 <TextBlock
                                     Margin="5,2,5,2"
@@ -560,7 +572,7 @@
                             Grid.Row="0"
                             Width="400"
                             Height="400"
-                            Margin="5,10,0,0"
+                            Margin="5,10,10,0"
                             Background="Transparent"
                             BorderBrush="Transparent"
                             BorderThickness="0">
@@ -572,7 +584,7 @@
                                                 <Border
                                                     Name="Border"
                                                     Margin="0"
-                                                    BorderBrush="Gainsboro"
+                                                    BorderBrush="Red"
                                                     BorderThickness="0,0,0,1"
                                                     CornerRadius="4,4,0,0">
                                                     <ContentPresenter
@@ -890,7 +902,7 @@
                                 FontSize="14"
                                 Foreground="{StaticResource WhiteBrush}"
                                 Header="快捷键">
-                                <Grid Margin="10">
+                                <Grid Margin="10,0,0,5">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
@@ -898,7 +910,7 @@
                                     </Grid.RowDefinitions>
 
                                     <!--  标题行  -->
-                                    <Border Grid.Row="0" Padding="5">
+                                    <Border Grid.Row="0" Padding="0">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="50" />
@@ -926,7 +938,7 @@
                                         <ItemsControl ItemsSource="{Binding Source={x:Static sc:HotKeyDesc.Instance}, Path=HotKeys, Mode=OneWay}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border Padding="5" BorderThickness="0">
+                                                    <Border Padding="0" BorderThickness="0">
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="50" />
@@ -949,6 +961,100 @@
                                         </ItemsControl>
                                     </ScrollViewer>
                                 </Grid>
+                            </TabItem>
+                            <TabItem
+                                Background="{StaticResource DarkGrayBrush}"
+                                Foreground="{StaticResource WhiteBrush}"
+                                Header="历史">
+                                <DockPanel Margin="5,0,0,0">
+                                    <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
+                                        <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
+                                            <Button
+                                                Width="190"
+                                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=DeleteAllRecentsCommand}"
+                                                CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                Content="清除所有的记录"
+                                                DockPanel.Dock="Right"
+                                                ToolTip="清除最近录制列表" />
+                                            <Button
+                                                Width="190"
+                                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=DeleteNotExistsRecentsCommand}"
+                                                CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                Content="清除失效的记录"
+                                                DockPanel.Dock="Right"
+                                                ToolTip="清除不存在的录制列表" />
+                                        </DockPanel>
+                                        <Label
+                                            Height="25"
+                                            Margin="0,3,0,0"
+                                            Content="按住Alt键点击可以重命名该视频"
+                                            Foreground="Red" />
+                                    </DockPanel>
+                                    <ScrollViewer Margin="0,0,0,0" VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl Margin="0,0,0,0" ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=Recents, Mode=OneWay}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Padding="0" BorderThickness="0">
+                                                        <Grid>
+                                                            <Grid.Resources>
+                                                                <Style TargetType="DockPanel">
+                                                                    <Setter Property="Background" Value="{StaticResource BlackBrush}" />
+                                                                    <Style.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter Property="Background" Value="{StaticResource BorderBrush1}" />
+                                                                        </Trigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Grid.Resources>
+
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <DockPanel>
+                                                                <TextBlock
+                                                                    Foreground="AliceBlue"
+                                                                    MouseDown="OpenThisVideoOrRename"
+                                                                    Text="{Binding Converter={StaticResource RecentNameConverter}}"
+                                                                    ToolTip="{Binding}">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock">
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Converter={StaticResource RecentStyleConverter}}" Value="True">
+                                                                                    <Setter Property="TextDecorations">
+                                                                                        <Setter.Value>
+                                                                                            <TextDecorationCollection>
+                                                                                                <TextDecoration Location="Strikethrough">
+                                                                                                    <TextDecoration.Pen>
+                                                                                                        <Pen Brush="Red" Thickness="1" />
+                                                                                                    </TextDecoration.Pen>
+                                                                                                </TextDecoration>
+                                                                                            </TextDecorationCollection>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                </TextBlock>
+                                                                <Button
+                                                                    Margin="0,0,5,0"
+                                                                    HorizontalAlignment="Right"
+                                                                    VerticalAlignment="Center"
+                                                                    Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=DeleteRecentCommand}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Content="{StaticResource Icon_Close}"
+                                                                    Foreground="Red"
+                                                                    Style="{StaticResource IconButtonStyle}"
+                                                                    ToolTip="删除本行数据" />
+                                                            </DockPanel>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+
+                                </DockPanel>
                             </TabItem>
                         </TabControl>
                     </Popup>

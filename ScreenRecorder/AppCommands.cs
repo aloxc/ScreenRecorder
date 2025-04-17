@@ -1,26 +1,18 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Runtime;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Forms;
 using System.Windows.Input;
-using System.Windows.Media;
 using GalaSoft.MvvmLight.Command;
-using GalaSoft.MvvmLight.Views;
 using Microsoft.VisualBasic.FileIO;
 using Notifications.Wpf;
-using ScreenRecorder.Command;
-using ScreenRecorder.Config;
 using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
-using ScreenRecorder.Properties;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
-using SharpDX;
 using mb = System.Windows.Media.Brush;
 using mbs = System.Windows.Media.Brushes;
 
@@ -65,7 +57,6 @@ namespace ScreenRecorder
 
         private ICommand _startScreenRecordCommand;
         private ICommand _pauseScreenRecordCommand;
-        private ICommand _stopScreenRecordCommand;
         private ICommand _openFolderInWindowExplorerCommand;
         private ICommand _openRecordDirecotryCommand;
         private ICommand _selectRecordDirectory;
@@ -76,6 +67,45 @@ namespace ScreenRecorder
         private ICommand _openFileCommand;
         private ICommand _deleteVideoCommand;
         private ICommand _selectRegionCommand;
+        private ICommand _deleteAllRecentsCommand;
+        private ICommand _deleteNotExistsRecentsCommand;
+        private ICommand _deleteRecentCommand;
+        public ICommand DeleteRecentCommand =>
+            _deleteRecentCommand
+            ?? (
+                _deleteRecentCommand = new RelayCommand<object>(o =>
+                {
+                    AppConfig.Instance.Recents.Remove(o as string);
+                    AppConfig.Instance.Save();
+                })
+            );
+        public ICommand DeleteAllRecentsCommand =>
+            _deleteAllRecentsCommand
+            ?? (
+                _deleteAllRecentsCommand = new RelayCommand<object>(o =>
+                {
+                    for (int i = AppConfig.Instance.Recents.Count - 1; i >= 0; i--)
+                    {
+                        AppConfig.Instance.Recents.RemoveAt(i);
+                    }
+                    AppConfig.Instance.Save();
+                })
+            );
+        public ICommand DeleteNotExistsRecentsCommand =>
+            _deleteNotExistsRecentsCommand
+            ?? (
+                _deleteNotExistsRecentsCommand = new RelayCommand<object>(o =>
+                {
+                    for (int i = AppConfig.Instance.Recents.Count - 1; i >= 0; i--)
+                    {
+                        if (!File.Exists(AppConfig.Instance.Recents[i]))
+                        {
+                            AppConfig.Instance.Recents.RemoveAt(i);
+                        }
+                    }
+                    AppConfig.Instance.Save();
+                })
+            );
         public ICommand DeleteVideoCommand =>
             _deleteVideoCommand
             ?? (
@@ -117,8 +147,7 @@ namespace ScreenRecorder
                     {
                         return;
                     }
-                    FileInfo file = new FileInfo(AppManager.Instance.FileName);
-                    if (!file.Exists)
+                    if (!File.Exists(AppManager.Instance.FileName))
                     {
                         System.Windows.MessageBox.Show("文件已被删除", "无法播放");
                         return;
@@ -274,7 +303,7 @@ namespace ScreenRecorder
                         DateTime now = DateTime.Now;
 
                         AppManager.Instance.FileName =
-                            $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss.fff")}{ext}";
+                            $"{AppConfig.Instance.RecordDirectory}\\{AppConstants.AppName}-{DateTime.Now.ToString("yyyyMMdd-HHmmss")}{ext}";
 
                         if (!System.IO.File.Exists(AppManager.Instance.FileName))
                         {
@@ -350,10 +379,14 @@ namespace ScreenRecorder
                             Title = "已保存",
                             Message = "视频路径为\n" + AppManager.Instance.FileName,
                             Type = NotificationType.Success,
-
                         };
-                        AppManager.Instance._notificationManager.Show(content, onClick: () => Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
-
+                        AppConfig.Instance.Recents.Add(AppManager.Instance.FileName);
+                        AppConfig.Instance.Save();
+                        AppManager.Instance._notificationManager.Show(
+                            content,
+                            onClick: () =>
+                                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName)
+                        );
                     }
                 })
             );
@@ -366,26 +399,6 @@ namespace ScreenRecorder
                     if (AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start)
                     {
                         AppManager.Instance.ScreenEncoder.Pause();
-                    }
-                })
-            );
-
-        public ICommand StopScreenRecordCommand =>
-            _stopScreenRecordCommand
-            ?? (
-                _stopScreenRecordCommand = new RelayCommand<object>(o =>
-                {
-                    if (AppManager.Instance.ScreenEncoder.Status != EncoderStatus.Stop)
-                    {
-                        AppManager.Instance.ScreenEncoder.Stop();
-                        var content = new NotificationContent
-                        {
-                            Title = "已保存",
-                            Message = "视频路径为\n" + AppManager.Instance.FileName,
-                            Type = NotificationType.Success,
-
-                        };
-                        AppManager.Instance._notificationManager.Show(content, onClick: () => Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
                     }
                 })
             );

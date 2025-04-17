@@ -8,15 +8,21 @@ namespace ScreenRecorder.Behaviors
     /// </summary>
     public static class DragMoveBehavior
     {
-        public static readonly DependencyProperty IsActivatedProperty = DependencyProperty.RegisterAttached
-        (
-            name: "IsActivated",
-            propertyType: typeof(bool),
-            ownerType: typeof(DragMoveBehavior),
-            defaultMetadata: new FrameworkPropertyMetadata(false, IsActivatedPropertyPropertyChanged)
-        );
+        public static readonly DependencyProperty IsActivatedProperty =
+            DependencyProperty.RegisterAttached(
+                name: "IsActivated",
+                propertyType: typeof(bool),
+                ownerType: typeof(DragMoveBehavior),
+                defaultMetadata: new FrameworkPropertyMetadata(
+                    false,
+                    IsActivatedPropertyPropertyChanged
+                )
+            );
 
-        private static void IsActivatedPropertyPropertyChanged(DependencyObject source, DependencyPropertyChangedEventArgs e)
+        private static void IsActivatedPropertyPropertyChanged(
+            DependencyObject source,
+            DependencyPropertyChangedEventArgs e
+        )
         {
             Apply(source as FrameworkElement, (bool)e.NewValue);
         }
@@ -44,7 +50,10 @@ namespace ScreenRecorder.Behaviors
             }
         }
 
-        private static void ElementOnMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private static void ElementOnMouseDown(
+            object sender,
+            System.Windows.Input.MouseButtonEventArgs e
+        )
         {
             var element = sender as FrameworkElement;
             if (element == null)
@@ -53,8 +62,11 @@ namespace ScreenRecorder.Behaviors
             var window = Utils.FindParentWindow(element);
             if (window == null)
                 return;
-
-            window.DragMove();
+            try
+            {
+                window.DragMove();
+            }
+            catch { }
         }
     }
 }

@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using System.Xml.XPath;
 using Notifications.Wpf;
 using ScreenRecorder.Extension;
 
@@ -9,6 +10,7 @@ namespace ScreenRecorder.Rename
 {
     public partial class RenameWindow
     {
+        private string fpath = null;
         RenameWindow()
         {
             InitializeComponent();
@@ -20,7 +22,7 @@ namespace ScreenRecorder.Rename
         public static RenameWindow Instance;
         public static bool HasWindow = false;
 
-        public static void ShowInstance()
+        public static void ShowInstance(string path = null)
         {
             if (Instance == null)
             {
@@ -33,7 +35,8 @@ namespace ScreenRecorder.Rename
             }
             HasWindow = true;
             Instance.ShowAndFocus();
-            FileInfo file = new FileInfo(AppManager.Instance.FileName);
+            Instance.fpath = path == null ? AppManager.Instance.FileName : path;
+            FileInfo file = new FileInfo(Instance.fpath);
             Instance.tbxFileName.Text = file.Name;
             Instance.tbxFileName.Focus();
             Instance.tbxFileName.SelectAll();
@@ -43,23 +46,30 @@ namespace ScreenRecorder.Rename
         void Renameit(object sender, RoutedEventArgs e)
         {
 
-            FileInfo file = new FileInfo(AppManager.Instance.FileName);
+            FileInfo file = new FileInfo(fpath);
             string directoryName = file.DirectoryName;
             string newName = directoryName + "\\" + tbxFileName.Text;
             if (!tbxFileName.Text.EndsWith("." + AppConfig.Instance.SelectedRecordFormat))
             {
                 newName += "." + AppConfig.Instance.SelectedRecordFormat;
             }
-            File.Move(AppManager.Instance.FileName, newName);
-            AppManager.Instance.FileName = newName;
+            File.Move(fpath, newName);
+            var index = AppConfig.Instance.Recents.IndexOf(fpath);
+            if(fpath.Equals(AppManager.Instance.FileName))
+            {
+                AppManager.Instance.FileName = newName;
+            }
+            fpath = newName;
             var content = new NotificationContent
             {
                 Title = "重命名",
-                Message = "视频最新路径为\n" + newName ,
+                Message = "视频最新路径为\n" + newName + "\n点击播放",
                 Type = NotificationType.Success,
                
             };
-            AppManager.Instance._notificationManager.Show(content,onClick:() => Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
+            AppConfig.Instance.Recents[index] = newName;
+            AppConfig.Instance.Save();
+            AppManager.Instance._notificationManager.Show(content,onClick:() => Process.Start("PotPlayerMini64.exe", fpath));
             Close();
         }
         void CloseRename(object Sender, RoutedEventArgs E)

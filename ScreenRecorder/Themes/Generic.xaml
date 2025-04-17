@@ -46,6 +46,8 @@
 
     <conv:EnumBooleanConverter x:Key="EnumBooleanConverter" />
     <conv:BitrateFormatter x:Key="BitrateFormatter" />
+    <conv:RecentNameConverter x:Key="RecentNameConverter" />
+    <conv:RecentStyleConverter x:Key="RecentStyleConverter" />
     <conv:TrueToParameter x:Key="TrueToParameter" />
 
     <!--  endregion  -->

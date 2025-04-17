@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using MediaEncoder;
@@ -79,6 +80,10 @@ namespace ScreenRecorder
                 File.WriteAllText(filePath, jobj.ToString());
             }
         }
+        public void Save()
+        {
+            Save(_configFilePath);
+        }
 
         public void Load(string filePath)
         {
@@ -119,7 +124,9 @@ namespace ScreenRecorder
             get => Get(1);
             set => Set(value);
         }
+        public List<Region> Regions { get; set; }
 
+        public ObservableCollection<string> Recents { get; set; }
         private string _selectedRecordFormat;
 
         public string SelectedRecordFormat
@@ -262,7 +269,6 @@ namespace ScreenRecorder
             get => _recordDirectory;
             set => SetProperty(ref _recordDirectory, value);
         }
-        public List<Region> Regions { get; set; }
 
         private string _screenCaptureMonitor;
 
