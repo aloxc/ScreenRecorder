@@ -104,6 +104,17 @@ namespace ScreenRecorder
                     string output = process.StandardOutput.ReadToEnd();
                     process.WaitForExit();
                     Console.WriteLine($"Output from Python script: {output}");
+                    string ax = "程序执行耗时：";
+                    if (output.Contains(ax)) {
+                        var content = new NotificationContent
+                        {
+                            Title = "背景音乐已删除",
+                            Message = "视频路径为\n" + AppManager.Instance.FileName,
+                            Type = NotificationType.Success,
+                        };
+                        AppManager.Instance._notificationManager.Show(content, onClick: () =>
+                                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
+                    }
                 }
                 string tempVideoPath = "temp_no_audio.mp4";
                 RemoveAudioFromVideo(AppManager.Instance.FileName, tempVideoPath);
@@ -371,12 +382,18 @@ namespace ScreenRecorder
         {
             if (!File.Exists(videoPath))
             {
-                throw new FileNotFoundException("视频文件不存在", videoPath);
+                AppManager.Instance._notificationManager.Show(
+                    "视频文件不存在,无法进一步处理\n" + videoPath
+                );
+                return;
             }
 
             if (!File.Exists(audioPath))
             {
-                throw new FileNotFoundException("音频文件不存在", audioPath);
+                AppManager.Instance._notificationManager.Show(
+                    "音频文件不存在,无法进一步处理\n" + audioPath
+                );
+                return;
             }
 
             string delayOption =
@@ -527,7 +544,7 @@ namespace ScreenRecorder
                         if (AppConfig.Instance.AutoRemoveBackgroundSound)
                         {
                             RemoveBackgroundSound();
-                            content = new SaveNotificationContent
+                            content = new NotificationContent
                             {
                                 Title = "已保存",
                                 Message = "视频路径为\n" + AppManager.Instance.FileName,
@@ -544,13 +561,10 @@ namespace ScreenRecorder
                             };
                         }
                         AppManager.Instance._notificationManager.Show(
-                                content,
-                                onClick: () =>
-                                    Process.Start(
-                                        "PotPlayerMini64.exe",
-                                        AppManager.Instance.FileName
-                                    )
-                            );
+                            content,
+                            onClick: () =>
+                                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName)
+                        );
                     }
                 })
             );
