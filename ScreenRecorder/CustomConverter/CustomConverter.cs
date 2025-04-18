@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Data;
 
 namespace CustomConverter
 {
     /// <summary>
-    ///     https://stackoverflow.com/questions/397556/how-to-bind-radiobuttons-to-an-enum
+    /// https://stackoverflow.com/questions/397556/how-to-bind-radiobuttons-to-an-enum
     /// </summary>
     public class EnumBooleanConverter : IValueConverter
     {
-        #region IValueConverter Members
-
+        
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             var parameterString = parameter as string;
@@ -41,9 +41,36 @@ namespace CustomConverter
             return Enum.Parse(targetType, parameterString);
         }
 
-        #endregion
+        
     }
 
+    public class RecentNameConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string s = value.ToString();
+            var vs = s.Split('\\');
+            return vs[vs.Length - 1];
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    public class RecentStyleConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string s = value.ToString();
+            return !File.Exists(s);
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
     public class BitrateFormatter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

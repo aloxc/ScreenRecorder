@@ -1,19 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using SharpDX;
-using SharpDX.Direct3D;
-using SharpDX.Direct3D11;
 using SharpDX.DXGI;
 
 namespace ScreenRecorder.DirectX
 {
     public class MonitorInfo : ICaptureTarget
     {
-        #region Static Methods
-        static public MonitorInfo GetPrimaryMonitorInfo()
+                static public MonitorInfo GetPrimaryMonitorInfo()
         {
             return GetActiveMonitorInfos().FirstOrDefault(x => x.IsPrimary);
         }
@@ -62,7 +55,7 @@ namespace ScreenRecorder.DirectX
 
             return monitorInfos.Count > 0 ? monitorInfos.ToArray() : null;
         }
-        #endregion
+        
 
         public string AdapterDescription { get; set; }
         public string DeviceName { get; set; }
@@ -101,7 +94,7 @@ namespace ScreenRecorder.DirectX
         {
             get
             {
-                return string.Format("{0}: {1}x{2} @ {3},{4}{5}", AdapterDescription, Width, Height, Left, Top, IsPrimary ? $" ({ScreenRecorder.Properties.Resources.PrimaryDisplay})" : "");
+                return $"{AdapterDescription}: {Width}x{Height} @ {Left},{Top}{(IsPrimary ? $" ({ScreenRecorder.Properties.Resources.PrimaryDisplay})" : "")}";
             }
         }
     }

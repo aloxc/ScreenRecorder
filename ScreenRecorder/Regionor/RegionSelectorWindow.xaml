@@ -1,0 +1,52 @@
+﻿<Window
+    x:Class="ScreenRecorder.Regionor.RegionSelectorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:CustomConverter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ScreenRecorder.Regionor"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:properties="clr-namespace:ScreenRecorder.Properties"
+    xmlns:screenRecorder="clr-namespace:ScreenRecorder"
+    Name="root"
+    Title=""
+    AllowsTransparency="True"
+    Loaded="Window_Loaded"
+    RenderOptions.BitmapScalingMode="NearestNeighbor"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    Topmost="True"
+    WindowStartupLocation="Manual"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Grid ClipToBounds="True">
+        <local:RegionSelector x:Name="regionSelector" RegionSelected="regionSelector_RegionSelected" />
+        <Canvas>
+            <Grid
+                Name="regionMenuRoot"
+                Width="1"
+                Height="1"
+                ClipToBounds="True">
+                <Border Background="#212121" CornerRadius="0,0,5,5">
+                    <Border.RenderTransform>
+                        <TranslateTransform Y="-50" />
+                    </Border.RenderTransform>
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Border.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation
+                                        BeginTime="00:00:00.300"
+                                        Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)"
+                                        From="-50"
+                                        To="0"
+                                        Duration="00:00:00.300" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                </Border>
+            </Grid>
+        </Canvas>
+    </Grid>
+</Window>

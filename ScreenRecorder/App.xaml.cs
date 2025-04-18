@@ -6,7 +6,6 @@ using System.Windows;
 namespace ScreenRecorder
 {
     /// <summary>
-    /// App.xaml에 대한 상호 작용 논리
     /// </summary>
     public partial class App : Application
     {
@@ -14,9 +13,7 @@ namespace ScreenRecorder
 
         protected override void OnStartup(StartupEventArgs e)
         {
-#if DEBUG
-            ScreenRecorder.Properties.Resources.Culture = new System.Globalization.CultureInfo("en-US");
-#endif
+
             try
             {
                 Mutex = new Mutex(true, AppConstants.AppName, out bool isNew);
@@ -26,11 +23,9 @@ namespace ScreenRecorder
                     AppManager.Instance.Initialize();
                     AppConfig.Instance.WhenChanged(() =>
                     {
-                        VideoClockEvent.Framerate = AppConfig.Instance.AdvancedSettings ?
-                            AppConfig.Instance.SelectedRecordFrameRate : 60;
+                        VideoClockEvent.Framerate = AppConfig.Instance.SelectedRecordFrameRate;
                     },
-                    nameof(AppConfig.SelectedRecordFrameRate),
-                    nameof(AppConfig.AdvancedSettings));
+                    nameof(AppConfig.SelectedRecordFrameRate));
 
                     base.OnStartup(e);
                 }
