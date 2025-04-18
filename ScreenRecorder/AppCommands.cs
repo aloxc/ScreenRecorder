@@ -1,8 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
@@ -11,6 +12,7 @@ using Microsoft.VisualBasic.FileIO;
 using Notifications.Wpf;
 using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
+using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
 using mb = System.Windows.Media.Brush;
@@ -24,6 +26,8 @@ namespace ScreenRecorder
         private static readonly object SyncRoot = new object();
         private static mb RedBrush = mbs.Red;
         private static mb DarkGrayBrush = mbs.DarkGray;
+        private static readonly string FfmpegPath = "ffmpeg";
+
         public static AppCommands Instance
         {
             get
@@ -70,6 +74,56 @@ namespace ScreenRecorder
         private ICommand _deleteAllRecentsCommand;
         private ICommand _deleteNotExistsRecentsCommand;
         private ICommand _deleteRecentCommand;
+        private ICommand _removeBackgroundSoundCommand;
+
+        private void RemoveBackgroundSound()
+        {
+            string curPath = System.Environment.CurrentDirectory;
+            var uvr5Path = Path.Combine(curPath, "uvr5.py");
+            if (!File.Exists(uvr5Path))
+            {
+                ZipFile.ExtractToDirectory(Path.Combine(curPath, "uvr5.zip"), curPath);
+            }
+            new Thread(() =>
+            {
+                string pythonScriptPath =
+                    "uvr5.py  -model_path uvr5_weights/HP2_all_vocals.pth -model_params 4band_v2 -device cuda -audio_path "
+                    + AppManager.Instance.FileName;
+                string PythonExePath = @"python.exe"; //Python 解释器路径
+                ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
+                {
+                    RedirectStandardOutput = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                };
+                using (Process process = new Process())
+                {
+                    process.StartInfo = startInfo;
+                    process.Start();
+                    //读取 Python 脚本的输出
+                    string output = process.StandardOutput.ReadToEnd();
+                    process.WaitForExit();
+                    Console.WriteLine($"Output from Python script: {output}");
+                }
+                string tempVideoPath = "temp_no_audio.mp4";
+                RemoveAudioFromVideo(AppManager.Instance.FileName, tempVideoPath);
+                MergeVideoAndAudio(
+                    tempVideoPath,
+                    AppManager.Instance.FileName.Replace(".mp4", ".wav"),
+                    AppManager.Instance.FileName
+                );
+                File.Delete(AppManager.Instance.FileName.Replace(".mp4", ".wav"));
+            }).Start();
+        }
+
+        public ICommand RemoveBackgroundSoundCommand =>
+            _removeBackgroundSoundCommand
+            ?? (
+                _removeBackgroundSoundCommand = new RelayCommand<object>(o =>
+                {
+                    RemoveBackgroundSound();
+                })
+            );
         public ICommand DeleteRecentCommand =>
             _deleteRecentCommand
             ?? (
@@ -283,6 +337,91 @@ namespace ScreenRecorder
                     RenameWindow.ShowInstance();
                 })
             );
+
+        /// <summary>
+        /// 删除视频中的音频轨道
+        /// </summary>
+        /// <param name="inputVideoPath">输入视频文件路径</param>
+        /// <param name="outputVideoPath">输出视频文件路径</param>
+        public static void RemoveAudioFromVideo(string inputVideoPath, string outputVideoPath)
+        {
+            if (!File.Exists(inputVideoPath))
+            {
+                throw new FileNotFoundException("输入视频文件不存在", inputVideoPath);
+            }
+
+            string arguments = $"-y -i \"{inputVideoPath}\" -c:v copy -an \"{outputVideoPath}\"";
+
+            ExecuteFfmpegCommand(arguments);
+        }
+
+        /// <summary>
+        /// 合并视频和音频
+        /// </summary>
+        /// <param name="videoPath">视频文件路径（无音频）</param>
+        /// <param name="audioPath">音频文件路径</param>
+        /// <param name="outputPath">输出文件路径</param>
+        /// <param name="audioDelay">音频延迟（秒）</param>
+        public static void MergeVideoAndAudio(
+            string videoPath,
+            string audioPath,
+            string outputPath,
+            double audioDelay = 0
+        )
+        {
+            if (!File.Exists(videoPath))
+            {
+                throw new FileNotFoundException("视频文件不存在", videoPath);
+            }
+
+            if (!File.Exists(audioPath))
+            {
+                throw new FileNotFoundException("音频文件不存在", audioPath);
+            }
+
+            string delayOption =
+                audioDelay != 0
+                    ? $"-itsoffset {audioDelay} -i \"{audioPath}\""
+                    : $"-i \"{audioPath}\"";
+            string arguments =
+                $"-y -i \"{videoPath}\" {delayOption} -c:v copy -c:a aac -map 0:v:0 -map 1:a:0 -shortest \"{outputPath}\"";
+
+            ExecuteFfmpegCommand(arguments);
+        }
+
+        /// <summary>
+        /// 执行FFmpeg命令
+        /// </summary>
+        /// <param name="arguments">命令行参数</param>
+        private static void ExecuteFfmpegCommand(string arguments)
+        {
+            ProcessStartInfo startInfo = new ProcessStartInfo
+            {
+                FileName = FfmpegPath,
+                Arguments = arguments,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+
+            using (Process process = new Process { StartInfo = startInfo })
+            {
+                process.Start();
+
+                // 读取输出（可选）
+                string output = process.StandardOutput.ReadToEnd();
+                string error = process.StandardError.ReadToEnd();
+
+                process.WaitForExit();
+
+                if (process.ExitCode != 0)
+                {
+                    throw new Exception($"FFmpeg执行失败: {error}");
+                }
+            }
+        }
+
         public ICommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (
@@ -381,19 +520,37 @@ namespace ScreenRecorder
                     )
                     {
                         AppManager.Instance.ScreenEncoder.Stop();
-                        var content = new NotificationContent
-                        {
-                            Title = "已保存",
-                            Message = "视频路径为\n" + AppManager.Instance.FileName,
-                            Type = NotificationType.Success,
-                        };
+
                         AppConfig.Instance.Recents.Add(AppManager.Instance.FileName);
                         AppConfig.Instance.Save();
+                        NotificationContent content = null;
+                        if (AppConfig.Instance.AutoRemoveBackgroundSound)
+                        {
+                            RemoveBackgroundSound();
+                            content = new SaveNotificationContent
+                            {
+                                Title = "已保存",
+                                Message = "视频路径为\n" + AppManager.Instance.FileName,
+                                Type = NotificationType.Success,
+                            };
+                        }
+                        else
+                        {
+                            content = new SaveNotificationContent
+                            {
+                                Title = "已保存",
+                                Message = "视频路径为\n" + AppManager.Instance.FileName,
+                                Type = NotificationType.Success,
+                            };
+                        }
                         AppManager.Instance._notificationManager.Show(
-                            content,
-                            onClick: () =>
-                                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName)
-                        );
+                                content,
+                                onClick: () =>
+                                    Process.Start(
+                                        "PotPlayerMini64.exe",
+                                        AppManager.Instance.FileName
+                                    )
+                            );
                     }
                 })
             );

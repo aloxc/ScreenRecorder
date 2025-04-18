@@ -11,8 +11,14 @@ namespace ScreenRecorder.Notifications
             {
                 return (container as FrameworkElement)?.FindResource("RedStringTemplate") as DataTemplate;
             }
+            else if (item is SaveNotificationContent)
+            {
+                return (container as FrameworkElement)?.FindResource("SaveNotificationTemplate") as DataTemplate;
 
-            
+            }
+
+
+
 
             return base.SelectTemplate(item, container);
         }

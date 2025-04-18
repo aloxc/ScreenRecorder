@@ -828,6 +828,13 @@
                                                             Margin="5,2,0,5"
                                                             HorizontalAlignment="Right"
                                                             VerticalAlignment="Center"
+                                                            Content="自动处理人声"
+                                                            Foreground="{StaticResource WhiteBrush}"
+                                                            IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=AutoRemoveBackgroundSound, Mode=TwoWay}" />
+                                                        <CheckBox
+                                                            Margin="5,2,0,5"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
                                                             Content="{x:Static properties:Resources.RecordMicrophone}"
                                                             Foreground="{StaticResource WhiteBrush}"
                                                             IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordMicrophone, Mode=TwoWay}" />
@@ -1060,12 +1067,61 @@
                                 Background="{StaticResource DarkGrayBrush}"
                                 Foreground="{StaticResource WhiteBrush}"
                                 Header="关于">
-                                <Label
-                                    Grid.Row="1"
+                                <Border
+                                    Width="400"
                                     Margin="10,10,10,0"
-                                    Content="项目来源 https://github.com/akon47/ScreenRecorder"
-                                    FontWeight="Bold"
-                                    Foreground="AliceBlue" />
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    SnapsToDevicePixels="True">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            Content="项目来源 "
+                                            FontWeight="Bold"
+                                            Foreground="AliceBlue" />
+                                        <TextBlock
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Margin="0,5,0,0">
+                                            <Hyperlink NavigateUri="https://github.com/akon47/ScreenRecorder" RequestNavigate="Hyperlink_RequestNavigate">
+                                                https://github.com/akon47/ScreenRecorder
+                                            </Hyperlink></TextBlock>
+
+                                        <Label
+                                            Grid.Row="1"
+                                            Grid.Column="0"
+                                            Content="音频处理 "
+                                            FontWeight="Bold"
+                                            Foreground="AliceBlue" />
+                                        <TextBlock
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Margin="0,5,0,0">
+                                            <Hyperlink NavigateUri="https://github.com/nscript-site/uvr5" RequestNavigate="Hyperlink_RequestNavigate">
+                                                https://github.com/nscript-site/uvr5
+                                            </Hyperlink></TextBlock>
+                                    </Grid>
+                                </Border>
+
                             </TabItem>
                         </TabControl>
                     </Popup>

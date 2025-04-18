@@ -287,6 +287,13 @@ namespace ScreenRecorder
             set => SetProperty(ref _screenCaptureCursorVisible, value);
         }
 
+        private bool _autoRemoveBackgroundSound;
+
+        public bool AutoRemoveBackgroundSound
+        {
+            get => _autoRemoveBackgroundSound;
+            set => SetProperty(ref _autoRemoveBackgroundSound, value);
+        }
 
 
 
