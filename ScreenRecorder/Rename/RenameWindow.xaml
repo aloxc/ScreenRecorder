@@ -1,0 +1,76 @@
+﻿<Window
+    x:Class="ScreenRecorder.Rename.RenameWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviors="clr-namespace:ScreenRecorder.Behaviors"
+    xmlns:capturax="clr-namespace:ScreenRecorder"
+    xmlns:local="clr-namespace:ScreenRecorder"
+    xmlns:mui="http://firstfloorsoftware.com/ModernUI"
+    xmlns:properties="clr-namespace:ScreenRecorder.Properties"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="重命名"
+    Width="420"
+    Height="40"
+    Margin="0,0,0,0"
+    Background="{StaticResource DarkGrayBrush}"
+    BorderBrush="{StaticResource BlackBrush}"
+    ResizeMode="NoResize"
+    Topmost="True"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None">
+    <DockPanel Margin="0,0,0,0">
+        <DockPanel Margin="5,0,0,0" DockPanel.Dock="Top">
+            <Label>
+                <TextBlock
+                    Width="40"
+                    Height="20"
+                    Margin="0,8,0,0"
+                    Foreground="DarkGray"
+                    Text="文件名" />
+            </Label>
+            <TextBox
+                x:Name="tbxFileName"
+                Grid.Column="1"
+                Width="280"
+                Height="20"
+                Margin="0,0,0,0"
+                BorderThickness="1"
+                FontSize="14"
+                Foreground="Gray"
+                Text="a" />
+            <Button
+                Grid.Column="2"
+                Width="50"
+                Height="20"
+                Margin="10,0,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="{StaticResource DarkGrayBrush}"
+                Click="Renameit"
+                Content="重命名"
+                Cursor="Hand"
+                Foreground="DarkGray"
+                IsDefault="True"
+                IsTabStop="False"
+                Style="{StaticResource IconButtonStyle}" />
+            <!--  开始关闭按钮  -->
+
+
+            <Button
+                Width="15"
+                Height="15"
+                Margin="5,0,5,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
+                Background="{StaticResource DarkGrayBrush}"
+                Click="CloseRename"
+                CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                Content="{StaticResource Icon_Close}"
+                RenderTransformOrigin="0.5,0.5"
+                Style="{StaticResource IconButtonStyle}"
+                ToolTip="{x:Static properties:Resources.Exit}" />
+            <!--  结束关闭按钮  -->
+        </DockPanel>
+    </DockPanel>
+</Window>

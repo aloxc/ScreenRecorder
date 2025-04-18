@@ -1,21 +1,63 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:conv="clr-namespace:CustomConverter"
-    >
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+    mc:Ignorable="d">
 
-    <!-- region Custom Converters -->
+    <!--  region Colors  -->
+
+    <Color x:Key="BlackColor">#FF000000</Color>
+    <Color x:Key="WhiteColor">#FFFFFFFF</Color>
+    <Color x:Key="DarkGrayColor">#FF434343</Color>
+    <Color x:Key="DeepDarkGrayColor">#FF212121</Color>
+    <Color x:Key="CrimsonColor">#FFDC143C</Color>
+
+    <!--  endregion  -->
+
+    <!--  region Brushes  -->
+
+    <SolidColorBrush
+        x:Key="BlackBrush"
+        opt:Freeze="True"
+        Color="{StaticResource BlackColor}" />
+    <SolidColorBrush
+        x:Key="WhiteBrush"
+        opt:Freeze="True"
+        Color="{StaticResource WhiteColor}" />
+    <SolidColorBrush
+        x:Key="DarkGrayBrush"
+        opt:Freeze="True"
+        Color="{StaticResource DarkGrayColor}" />
+    <SolidColorBrush
+        x:Key="DeepDarkGrayBrush"
+        opt:Freeze="True"
+        Color="{StaticResource DeepDarkGrayColor}" />
+    <SolidColorBrush
+        x:Key="CrimsonBrush"
+        opt:Freeze="True"
+        Color="{StaticResource CrimsonColor}" />
+
+    <!--  endregion  -->
+
+    <!--  region Custom Converters  -->
 
     <conv:EnumBooleanConverter x:Key="EnumBooleanConverter" />
     <conv:BitrateFormatter x:Key="BitrateFormatter" />
+    <conv:RecentNameConverter x:Key="RecentNameConverter" />
+    <conv:RecentStyleConverter x:Key="RecentStyleConverter" />
     <conv:TrueToParameter x:Key="TrueToParameter" />
 
-    <!-- endregion -->
+    <!--  endregion  -->
 
-    <Style x:Key="VoidToggleButtonStyle" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource {x:Static ToolBar.ToggleButtonStyleKey}}">
+    <!--  region ToggleButtons  -->
+
+    <Style
+        x:Key="VoidToggleButtonStyle"
+        BasedOn="{StaticResource {x:Static ToolBar.ToggleButtonStyleKey}}"
+        TargetType="{x:Type ToggleButton}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -34,5 +76,7 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <!--  endregion  -->
 
 </ResourceDictionary>
