@@ -75,8 +75,19 @@ namespace ScreenRecorder
         private ICommand _deleteNotExistsRecentsCommand;
         private ICommand _deleteRecentCommand;
         private ICommand _removeBackgroundSoundCommand;
+        private ICommand _removeAllBackgroundSoundCommand;
 
-        private void RemoveBackgroundSound()
+        public ICommand RemoveAllBackgroundSoundCommand =>
+            _removeAllBackgroundSoundCommand
+            ?? (_removeAllBackgroundSoundCommand = new RelayCommand<object>(o => {
+
+                for (int i = AppConfig.Instance.Recents.Count - 1; i >= 0; i--)
+                {
+                    RemoveBackgroundSound(AppConfig.Instance.Recents[i]);
+                }
+            }));
+
+        private void RemoveBackgroundSound(string vpath = null)
         {
             string curPath = System.Environment.CurrentDirectory;
             var uvr5Path = Path.Combine(curPath, "uvr5.py");
@@ -86,9 +97,13 @@ namespace ScreenRecorder
             }
             new Thread(() =>
             {
+                if (vpath == null)
+                {
+                    vpath = AppManager.Instance.FileName;
+                }
                 string pythonScriptPath =
                     "uvr5.py  -model_path uvr5_weights/HP2_all_vocals.pth -model_params 4band_v2 -device cuda -audio_path "
-                    + AppManager.Instance.FileName;
+                    + vpath;
                 string PythonExePath = @"python.exe"; //Python 解释器路径
                 ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
                 {
@@ -105,25 +120,24 @@ namespace ScreenRecorder
                     process.WaitForExit();
                     Console.WriteLine($"Output from Python script: {output}");
                     string ax = "程序执行耗时：";
-                    if (output.Contains(ax)) {
+                    if (output.Contains(ax))
+                    {
                         var content = new NotificationContent
                         {
                             Title = "背景音乐已删除",
-                            Message = "视频路径为\n" + AppManager.Instance.FileName,
+                            Message = "视频路径为\n" + vpath,
                             Type = NotificationType.Success,
                         };
-                        AppManager.Instance._notificationManager.Show(content, onClick: () =>
-                                Process.Start("PotPlayerMini64.exe", AppManager.Instance.FileName));
+                        AppManager.Instance._notificationManager.Show(
+                            content,
+                            onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
+                        );
                     }
                 }
                 string tempVideoPath = "temp_no_audio.mp4";
-                RemoveAudioFromVideo(AppManager.Instance.FileName, tempVideoPath);
-                MergeVideoAndAudio(
-                    tempVideoPath,
-                    AppManager.Instance.FileName.Replace(".mp4", ".wav"),
-                    AppManager.Instance.FileName
-                );
-                File.Delete(AppManager.Instance.FileName.Replace(".mp4", ".wav"));
+                RemoveAudioFromVideo(vpath, tempVideoPath);
+                MergeVideoAndAudio(tempVideoPath, vpath.Replace(".mp4", ".wav"), vpath);
+                File.Delete(vpath.Replace(".mp4", ".wav"));
             }).Start();
         }
 

@@ -977,14 +977,22 @@
                                     <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
                                         <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
                                             <Button
-                                                Width="190"
+                                                Width="100"
+                                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=RemoveAllBackgroundSoundCommand}"
+                                                CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                Content="删除背景音乐"
+                                                DockPanel.Dock="Right"
+                                                Foreground="DarkRed"
+                                                ToolTip="删除背景音乐" />
+                                            <Button
+                                                Width="100"
                                                 Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=DeleteAllRecentsCommand}"
                                                 CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                 Content="清除所有的记录"
-                                                DockPanel.Dock="Right"
+                                                DockPanel.Dock="Left"
                                                 ToolTip="清除最近录制列表" />
                                             <Button
-                                                Width="190"
+                                                Width="100"
                                                 Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=DeleteNotExistsRecentsCommand}"
                                                 CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                 Content="清除失效的记录"
