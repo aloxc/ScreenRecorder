@@ -102,7 +102,7 @@ namespace ScreenRecorder
                     vpath = AppManager.Instance.FileName;
                 }
                 string pythonScriptPath =
-                    "uvr5.py  -model_path uvr5_weights/HP2_all_vocals.pth -model_params 4band_v2 -device cuda -audio_path "
+                    "uvr5.py  -model_path uvr5_weights/HP5_only_main_vocal.pth -model_params 4band_v2 -device cuda -audio_path "
                     + vpath;
                 string PythonExePath = @"python.exe"; //Python 解释器路径
                 ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
@@ -132,6 +132,10 @@ namespace ScreenRecorder
                             content,
                             onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
                         );
+                    }else if (output.Contains("Error"))
+                    {
+                        AppManager.Instance._notificationManager.Show("删除背景音乐异常：\n" + output);
+                        return;
                     }
                 }
                 string tempVideoPath = "temp_no_audio.mp4";

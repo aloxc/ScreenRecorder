@@ -4,25 +4,12 @@
 
 # Screen Recorder
 
-<p>
-
-  <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2Fakon47%2FScreenRecorder&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false" />
-  <img alt="GitHub" src="https://img.shields.io/github/license/akon47/ScreenRecorder">
-  <img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/akon47/ScreenRecorder">
-  <img alt="GitHub starts" src="https://img.shields.io/github/stars/akon47/ScreenRecorder">
-</p>
-
-It is a simple recording program with the ability to record the screen.
-
-### Default Settings
 ![screenshot1_en](https://user-images.githubusercontent.com/49547202/175591292-fb399db4-8238-41c1-88ac-16a6750b95fa.png)
 
 ### Advanced Settings
 ![screenshot2_en](https://user-images.githubusercontent.com/49547202/175591254-5ee2ae21-1da0-4490-aba0-11093fa47002.png)
 
-## 📃 Usage
-- Pressing the round button starts recording and stops when pressing the square button.
-- Pressing the Cogwheel button in the lower right corner displays a pop-up menu for recording settings.
+
 
 ## 🎨 Features
 - By default, the video codec uses H.264.
@@ -50,9 +37,7 @@ It is a simple recording program with the ability to record the screen.
 - Space required: 110MB
 - Microsoft .Net Framework 4.8.1
 
-## 📚 References
-- [Softpedia review of v1.0.4](https://www.softpedia.com/get/Multimedia/Video/Video-Recording/ScreenRecorder-K.shtml)
-- [ilovefreesoftware review](https://www.ilovefreesoftware.com/08/windows-10/free-screen-recorder-for-windows-select-desired-gpu-for-recording.html)
+
 
 ## 👨‍💻 Build
 
@@ -62,8 +47,8 @@ It is a simple recording program with the ability to record the screen.
 
 The MediaEncoder project uses a shared ffmpeg library that [BtbN](https://github.com/BtbN/FFmpeg-Builds) builds and deploys.
 
-1. Create the **ffmpeg_shared_lib** folder inside the project folder.
-2. Paste the shared ffmpeg library（ffmpeg-n5.1-latest-win64-gpl-shared-5.1） "**bin, include, lib**" folder into the **fmpeg_shared_lib** folder and build it.
+1. <font color="red">在MediaEncoder下面下创建目录 **ffmpeg_shared_lib** </font>
+2. 把（ffmpeg-n5.1-latest-win64-gpl-shared-5.1）解压后的 "**bin, include, lib**" 这三个目录拷贝到 **fmpeg_shared_lib** 目录下，并编译.
 
 ## 📦 Third party libraries
 - FFmpeg: https://www.ffmpeg.org/

@@ -31,7 +31,7 @@ namespace ScreenRecorder
                 }
                 else
                 {
-                    MessageBox.Show("The program is already running", "", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("程序已运行，使用Alt+Q呼出", "", MessageBoxButton.OK, MessageBoxImage.Error);
                     Environment.Exit(-1);
                 }
             }

@@ -1112,7 +1112,8 @@
                                             Margin="0,5,0,0">
                                             <Hyperlink NavigateUri="https://github.com/akon47/ScreenRecorder" RequestNavigate="Hyperlink_RequestNavigate">
                                                 https://github.com/akon47/ScreenRecorder
-                                            </Hyperlink></TextBlock>
+                                            </Hyperlink>
+                                        </TextBlock>
 
                                         <Label
                                             Grid.Row="1"
@@ -1126,7 +1127,23 @@
                                             Margin="0,5,0,0">
                                             <Hyperlink NavigateUri="https://github.com/nscript-site/uvr5" RequestNavigate="Hyperlink_RequestNavigate">
                                                 https://github.com/nscript-site/uvr5
-                                            </Hyperlink></TextBlock>
+                                            </Hyperlink>
+                                        </TextBlock>
+
+                                        <Label
+                                            Grid.Row="2"
+                                            Grid.Column="0"
+                                            Content="视频处理"
+                                            FontWeight="Bold"
+                                            Foreground="AliceBlue" />
+                                        <TextBlock
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            Margin="0,5,0,0">
+                                            <Hyperlink NavigateUri="https://github.com/BtbN/FFmpeg-Builds" RequestNavigate="Hyperlink_RequestNavigate">
+                                                https://github.com/BtbN/FFmpeg-Builds
+                                            </Hyperlink>
+                                        </TextBlock>
                                     </Grid>
                                 </Border>
 
