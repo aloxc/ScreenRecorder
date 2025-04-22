@@ -376,6 +376,12 @@ for /F "delims=" %25%25i in ('git remote get-url --push origin') do echo public 
 echo }} &gt;&gt; $(ProjectDir)ProjectInfo.cs</PreBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
-    <PostBuildEvent>echo 结束编译</PostBuildEvent>
+    <PostBuildEvent>echo 结束编译$(ConfigurationName)
+if "$(ConfigurationName)" == "Release" (
+   echo 发行版
+) else (
+   echo 调试
+)
+</PostBuildEvent>
   </PropertyGroup>
 </Project>
