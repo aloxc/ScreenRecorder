@@ -52,11 +52,11 @@
                     <Grid Width="18" Height="18">
                         <Ellipse Margin="0" StrokeThickness="0">
                             <Ellipse.Fill>
-                                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                <RadialGradientBrush>
                                     <GradientStop Offset="0.0" Color="Red" />
-                                    <GradientStop Offset="0.5" Color="Red" />
-                                    <GradientStop Offset="1.0" Color="Red" />
-                                </LinearGradientBrush>
+                                    <GradientStop Offset="0.9" Color="Red" />
+                                    <GradientStop Offset="1.0" Color="#202020" />
+                                </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
                     </Grid>
@@ -79,14 +79,14 @@
                         <Rectangle
                             Grid.Column="0"
                             Width="7"
-                            Height="22"
+                            Height="18"
                             Margin="0,0,2,0"
                             Fill="Red"
                             StrokeThickness="1" />
                         <Rectangle
                             Grid.Column="1"
                             Width="7"
-                            Height="22"
+                            Height="18"
                             Margin="2,0,0,0"
                             Fill="Red"
                             StrokeThickness="1" />
@@ -102,8 +102,9 @@
             <Setter Property="Content">
                 <Setter.Value>
                     <Rectangle
-                        Width="18"
-                        Height="18"
+                        Width="16"
+                        Height="16"
+                        Margin="0"
                         Fill="Red"
                         StrokeThickness="1" />
                 </Setter.Value>
@@ -113,17 +114,13 @@
                     <Setter Property="Content">
                         <Setter.Value>
                             <Rectangle
-                                Width="18"
-                                Height="18"
+                                Width="16"
+                                Height="16"
+                                Margin="0"
                                 StrokeThickness="1">
                                 <Rectangle.Fill>
-                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                                        <GradientStop Offset="0.0" Color="Gray" />
-                                        <GradientStop Offset="0.5" Color="#202020" />
-                                        <GradientStop Offset="1.0" Color="Gray" />
-                                    </LinearGradientBrush>
+                                    <SolidColorBrush Color="Gray" />
                                 </Rectangle.Fill>
-
                             </Rectangle>
                         </Setter.Value>
                     </Setter>
@@ -475,6 +472,7 @@
                                 </Viewbox.Style>
                                 <Button
                                     Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}"
+                                    CommandParameter="stop"
                                     Style="{StaticResource StopRecordButtonStyle}"
                                     ToolTip="{x:Static properties:Resources.StopRecording}" />
                             </Viewbox>
@@ -596,11 +594,11 @@
                                                 </Border>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsSelected" Value="True">
-                                                        <Setter TargetName="Border" Property="Background" Value="{StaticResource BlackBrush}" />
+                                                        <Setter TargetName="Border" Property="Background" Value="Transparent" />
                                                         <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,1" />
                                                     </Trigger>
                                                     <Trigger Property="IsSelected" Value="False">
-                                                        <Setter TargetName="Border" Property="Background" Value="{StaticResource DeepDarkGrayBrush}" />
+                                                        <Setter TargetName="Border" Property="Background" Value="Transparent" />
                                                         <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,0" />
                                                     </Trigger>
                                                 </ControlTemplate.Triggers>
@@ -609,49 +607,19 @@
                                     </Setter>
                                 </Style>
                             </TabControl.Resources>
-                            <TabItem
-                                Background="{StaticResource DarkGrayBrush}"
-                                Foreground="{StaticResource WhiteBrush}"
-                                Header="设置">
+                            <TabItem Foreground="{StaticResource WhiteBrush}" Header="设置">
                                 <Border
                                     Width="400"
-                                    Background="Transparent"
-                                    BorderBrush="Transparent"
+                                    Margin="0,10,0,5"
                                     BorderThickness="0"
                                     SnapsToDevicePixels="True">
                                     <Grid>
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="*" />
                                         </Grid.RowDefinitions>
-                                        <Border
-                                            Grid.Row="0"
-                                            Grid.Column="0"
-                                            Background="{StaticResource DeepDarkGrayBrush}"
-                                            BorderBrush="{StaticResource BlackBrush}"
-                                            BorderThickness="0,0,0,1">
-                                            <Grid Margin="3">
-                                                <TextBlock
-                                                    Margin="3,0"
-                                                    VerticalAlignment="Center"
-                                                    Foreground="{StaticResource WhiteBrush}"
-                                                    Text="{x:Static properties:Resources.EncoderSettings}" />
-
-                                                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                                                    <StackPanel.Resources>
-                                                        <Style BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" TargetType="{x:Type Button}">
-                                                            <Setter Property="Margin" Value="3,0,0,0" />
-                                                            <Setter Property="Width" Value="25" />
-                                                            <Setter Property="Height" Value="25" />
-                                                        </Style>
-                                                    </StackPanel.Resources>
-                                                </StackPanel>
-                                            </Grid>
-                                        </Border>
-                                        <Grid Grid.Row="1" Grid.Column="0">
+                                        <Grid Grid.Row="0" Grid.Column="0">
                                             <Border
                                                 Margin="5"
-                                                Background="{StaticResource DeepDarkGrayBrush}"
-                                                BorderBrush="{StaticResource BlackBrush}"
                                                 BorderThickness="1"
                                                 CornerRadius="2">
                                                 <Grid IsEnabled="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStopped, Mode=OneWay}">
@@ -684,7 +652,7 @@
                                                         <!--  保存路径  -->
                                                         <RowDefinition Height="30" />
                                                         <!--  自动重命名  -->
-                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="30" />
                                                         <!--  几个复选框  -->
                                                         <RowDefinition Height="Auto" />
                                                     </Grid.RowDefinitions>
@@ -809,6 +777,7 @@
                                                     </Grid>
                                                     <Grid Grid.Row="7" Grid.Column="1">
                                                         <Border
+                                                            Height="20"
                                                             Margin="3"
                                                             Background="#E8E8E8"
                                                             BorderThickness="0"
@@ -835,6 +804,7 @@
                                                             <Border
                                                                 Grid.Row="0"
                                                                 Grid.Column="0"
+                                                                Height="20"
                                                                 Margin="3"
                                                                 Background="#E8E8E8"
                                                                 BorderThickness="0"
@@ -844,6 +814,8 @@
                                                                 <TextBox
                                                                     Height="20"
                                                                     VerticalAlignment="Center"
+                                                                    Background="#E8E8E8"
+                                                                    BorderThickness="0"
                                                                     FontSize="14"
                                                                     IsEnabled="False"
                                                                     IsReadOnly="True"
@@ -951,11 +923,8 @@
                                     </Grid>
                                 </Border>
                             </TabItem>
-                            <TabItem
-                                FontSize="14"
-                                Foreground="{StaticResource WhiteBrush}"
-                                Header="快捷键">
-                                <Grid Margin="10,0,0,5">
+                            <TabItem Foreground="{StaticResource WhiteBrush}" Header="快捷键">
+                                <Grid Margin="10,10,0,5">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
@@ -963,7 +932,10 @@
                                     </Grid.RowDefinitions>
 
                                     <!--  标题行  -->
-                                    <Border Grid.Row="0" Padding="0">
+                                    <Border
+                                        Grid.Row="0"
+                                        Margin="0,0,0,10"
+                                        Padding="0">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="50" />
@@ -991,7 +963,10 @@
                                         <ItemsControl ItemsSource="{Binding Source={x:Static sc:HotKeyDesc.Instance}, Path=HotKeys, Mode=OneWay}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border Padding="0" BorderThickness="0">
+                                                    <Border
+                                                        Margin="5,0,0,5"
+                                                        Padding="0"
+                                                        BorderThickness="0">
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="50" />
@@ -1002,6 +977,7 @@
                                                                 Grid.Column="0"
                                                                 Width="20"
                                                                 Height="20"
+                                                                HorizontalAlignment="Left"
                                                                 Data="{Binding IconData}"
                                                                 Fill="Red"
                                                                 Stretch="Uniform" />
@@ -1015,11 +991,8 @@
                                     </ScrollViewer>
                                 </Grid>
                             </TabItem>
-                            <TabItem
-                                Background="{StaticResource DarkGrayBrush}"
-                                Foreground="{StaticResource WhiteBrush}"
-                                Header="历史">
-                                <DockPanel Margin="5,0,0,0">
+                            <TabItem Foreground="{StaticResource WhiteBrush}" Header="历史">
+                                <DockPanel Margin="10,10,0,0">
                                     <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
                                         <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
                                             <Button
@@ -1117,15 +1090,10 @@
 
                                 </DockPanel>
                             </TabItem>
-                            <TabItem
-                                Background="{StaticResource DarkGrayBrush}"
-                                Foreground="{StaticResource WhiteBrush}"
-                                Header="关于">
+                            <TabItem Foreground="{StaticResource WhiteBrush}" Header="关于">
                                 <Border
                                     Width="400"
-                                    Margin="10,10,10,0"
-                                    Background="Transparent"
-                                    BorderBrush="Transparent"
+                                    Margin="5,10,10,0"
                                     BorderThickness="0"
                                     SnapsToDevicePixels="True">
                                     <Grid>
@@ -1134,29 +1102,33 @@
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <Grid.RowDefinitions>
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="25" />
                                         </Grid.RowDefinitions>
                                         <Label
                                             Grid.Row="0"
                                             Grid.Column="0"
                                             Content="项目来源 "
                                             FontWeight="Bold"
-                                            Foreground="AliceBlue" />
+                                            Foreground="{StaticResource WhiteBrush}" />
+
                                         <TextBlock
                                             Grid.Row="0"
                                             Grid.Column="1"
-                                            Margin="0,5,0,0">
-                                            <Hyperlink NavigateUri="https://github.com/akon47/ScreenRecorder" RequestNavigate="Hyperlink_RequestNavigate">
+                                            Margin="0,6,0,0">
+                                            <Hyperlink
+                                                Foreground="{StaticResource WhiteBrush}"
+                                                NavigateUri="https://github.com/akon47/ScreenRecorder"
+                                                RequestNavigate="Hyperlink_RequestNavigate">
                                                 https://github.com/akon47/ScreenRecorder
                                             </Hyperlink>
                                         </TextBlock>
@@ -1166,12 +1138,15 @@
                                             Grid.Column="0"
                                             Content="音频处理 "
                                             FontWeight="Bold"
-                                            Foreground="AliceBlue" />
+                                            Foreground="{StaticResource WhiteBrush}" />
                                         <TextBlock
                                             Grid.Row="1"
                                             Grid.Column="1"
-                                            Margin="0,5,0,0">
-                                            <Hyperlink NavigateUri="https://github.com/nscript-site/uvr5" RequestNavigate="Hyperlink_RequestNavigate">
+                                            Margin="0,6,0,0">
+                                            <Hyperlink
+                                                Foreground="{StaticResource WhiteBrush}"
+                                                NavigateUri="https://github.com/nscript-site/uvr5"
+                                                RequestNavigate="Hyperlink_RequestNavigate">
                                                 https://github.com/nscript-site/uvr5
                                             </Hyperlink>
                                         </TextBlock>
@@ -1181,15 +1156,68 @@
                                             Grid.Column="0"
                                             Content="视频处理"
                                             FontWeight="Bold"
-                                            Foreground="AliceBlue" />
+                                            Foreground="{StaticResource WhiteBrush}" />
                                         <TextBlock
                                             Grid.Row="2"
                                             Grid.Column="1"
-                                            Margin="0,5,0,0">
-                                            <Hyperlink NavigateUri="https://github.com/BtbN/FFmpeg-Builds" RequestNavigate="Hyperlink_RequestNavigate">
+                                            Margin="0,6,0,0">
+                                            <Hyperlink
+                                                Foreground="{StaticResource WhiteBrush}"
+                                                NavigateUri="https://github.com/BtbN/FFmpeg-Builds"
+                                                RequestNavigate="Hyperlink_RequestNavigate">
                                                 https://github.com/BtbN/FFmpeg-Builds
                                             </Hyperlink>
                                         </TextBlock>
+                                        <Label
+                                            Grid.Row="3"
+                                            Grid.Column="0"
+                                            Content="代码仓库"
+                                            FontWeight="Bold"
+                                            Foreground="{StaticResource WhiteBrush}" />
+                                        <TextBlock
+                                            Grid.Row="3"
+                                            Grid.Column="1"
+                                            Margin="0,6,0,0">
+                                            <Hyperlink
+                                                Foreground="{StaticResource WhiteBrush}"
+                                                NavigateUri="{Binding Source={x:Static local:ProjectInfo.Instance}, Path=remoteUrl}"
+                                                RequestNavigate="Hyperlink_RequestNavigate">
+                                                <Run Text="{Binding Source={x:Static local:ProjectInfo.Instance}, Path=remoteUrl, Mode=OneWay}" />
+                                            </Hyperlink>
+                                        </TextBlock>
+                                        <Label
+                                            Grid.Row="4"
+                                            Grid.Column="0"
+                                            Content="代码分支"
+                                            FontWeight="Bold"
+                                            Foreground="{StaticResource WhiteBrush}" />
+                                        <TextBlock
+                                            Grid.Row="4"
+                                            Grid.Column="1"
+                                            Margin="0,6,0,0"
+                                            Text="{Binding Source={x:Static local:ProjectInfo.Instance}, Path=branch}" />
+                                        <Label
+                                            Grid.Row="5"
+                                            Grid.Column="0"
+                                            Content="提交编号"
+                                            FontWeight="Bold"
+                                            Foreground="{StaticResource WhiteBrush}" />
+                                        <TextBlock
+                                            Grid.Row="5"
+                                            Grid.Column="1"
+                                            Margin="0,6,0,0"
+                                            Text="{Binding Source={x:Static local:ProjectInfo.Instance}, Path=commitId}" />
+                                        <Label
+                                            Grid.Row="6"
+                                            Grid.Column="0"
+                                            Content="编译时间"
+                                            FontWeight="Bold"
+                                            Foreground="{StaticResource WhiteBrush}" />
+                                        <TextBlock
+                                            Grid.Row="6"
+                                            Grid.Column="1"
+                                            Margin="0,6,0,0"
+                                            Text="{Binding Source={x:Static local:ProjectInfo.Instance}, Path=buildTime}" />
                                     </Grid>
                                 </Border>
 

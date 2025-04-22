@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using GlobalHotKey;
 using ScreenRecorder.Extension;
 using Keys = System.Windows.Input.Key;
@@ -40,126 +41,153 @@ namespace ScreenRecorder.Shortcut
                                         Keys.F3,
                                         Modifiers.None,
                                         true,
-                                        cmd.StartScreenRecordCommand,"Icon_Start"
+                                        cmd.StartScreenRecordCommand,
+                                        "Icon_Start"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.Pause,
                                         Keys.F4,
                                         Modifiers.None,
                                         true,
-                                        cmd.PauseScreenRecordCommand,"Icon_Pause"
+                                        cmd.PauseScreenRecordCommand,
+                                        "Icon_Pause"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig1,
                                         Keys.D1,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d1"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d1",
+                                        (int)Keys.D1
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig2,
                                         Keys.D2,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d2"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d2",
+                                        (int)Keys.D2
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig3,
                                         Keys.D3,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d3"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d3",
+                                        (int)Keys.D3
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig4,
                                         Keys.D4,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d4"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d4",
+                                        (int)Keys.D4
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig5,
                                         Keys.D5,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d5"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d5",
+                                        (int)Keys.D5
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig6,
                                         Keys.D6,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d6"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d6",
+                                        (int)Keys.D6
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig7,
                                         Keys.D7,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d7"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d7",
+                                        (int)Keys.D7
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig8,
                                         Keys.D8,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d8"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d8",
+                                        (int)Keys.D8
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ChangeConfig9,
                                         Keys.D9,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.ChangeConfigCommand,"Icon_d9"
+                                        cmd.ChangeConfigCommand,
+                                        "Icon_d9",
+                                        (int)Keys.D9
                                     ),
                                     new HotkeyModel(
                                         ServiceName.OpenFolder,
                                         Keys.O,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.OpenFolderInWindowExplorerCommand,"Icon_FolderOpen"
+                                        cmd.OpenFolderInWindowExplorerCommand,
+                                        "Icon_FolderOpen"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.OpenFile,
                                         Keys.F,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.OpenFileCommand,"Icon_FileOpen"
+                                        cmd.OpenFileCommand,
+                                        "Icon_FileOpen"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.DeleteVideo,
                                         Keys.D,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.DeleteVideoCommand,"Icon_Delete"
+                                        cmd.DeleteVideoCommand,
+                                        "Icon_Delete"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.Rename,
                                         Keys.R,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.OpenRenameWindowCommand,"Icon_Rename"
+                                        cmd.OpenRenameWindowCommand,
+                                        "Icon_Rename"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.SelectRegion,
                                         Keys.A,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.SelectRegionCommand,"Icon_CursorClick"
+                                        cmd.SelectRegionCommand,
+                                        "Icon_CursorClick"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.ShowHideUI,
                                         Keys.Q,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.WindowExpandCommand,"Icon_Expand"
+                                        cmd.WindowExpandCommand,
+                                        "Icon_Expand"
                                     ),
                                     new HotkeyModel(
                                         ServiceName.CloseApp,
                                         Keys.C,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.WindowCloseCommand,"Icon_Close"
+                                        cmd.WindowCloseCommand,
+                                        "Icon_Close"
                                     ),
                                 }
                             );
@@ -188,7 +216,7 @@ namespace ScreenRecorder.Shortcut
                 {
                     failure = true;
                     HotKeyDesc desc = new HotKeyDesc(item);
-                    message +=  desc.Key + "\t" + desc.Desc + "\n";
+                    message += desc.Key + "\t" + desc.Desc + "\n";
                 }
             }
             if (!failure)
@@ -206,14 +234,7 @@ namespace ScreenRecorder.Shortcut
                 {
                     if (hotKey.Key == item.Key && hotKey.Modifiers == item.Modifiers)
                     {
-                        if (hotKey.Key > Keys.D0 && hotKey.Key <= Keys.D9)
-                        {
-                            cmd.ChangeConfigCommand.Execute(hotKey.Key - Keys.D0);
-                        }
-                        else
-                        {
-                            item.Command.ExecuteIfCan();
-                        }
+                        item.Command.ExecuteIfCan(item.Param);
                     }
                 }
             });

@@ -19,10 +19,10 @@ namespace ScreenRecorder.Extension
         {
             return new Rect(region.Left, region.Top, region.Width, region.Height);
         }
-        public static void ExecuteIfCan(this ICommand Command)
+        public static void ExecuteIfCan(this ICommand Command,object param = null)
         {
             if (Command.CanExecute(null))
-                Command.Execute(null);
+                Command.Execute(param);
         }
 
         public static string Description(this Enum val)

@@ -80,7 +80,7 @@ namespace ScreenRecorder
             {
                 try
                 {
-                    Thread.Sleep(900);//有可能文件还没完成写入
+                    Thread.Sleep(500);//有可能文件还没完成写入
                     string newPath = System.IO.Path.Combine(AppConfig.Instance.AutoRenameDirectory, newFileName);
                     File.Move(e.FullPath, newPath);
                 }

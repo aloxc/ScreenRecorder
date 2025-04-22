@@ -196,7 +196,7 @@ namespace ScreenRecorder.Properties {
         }
         
         /// <summary>
-        ///   查找类似 设置 的本地化字符串。
+        ///   查找类似 设置av 的本地化字符串。
         /// </summary>
         public static string EncoderSettings {
             get {

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
+using System.Windows.Threading;
 using GalaSoft.MvvmLight.Command;
 using Microsoft.VisualBasic.FileIO;
 using Notifications.Wpf;
@@ -274,9 +275,9 @@ namespace ScreenRecorder
                             }
                         }
                     }
-                    else if (param is int region)
+                    else if (param is int key)
                     {
-                        _region = region;
+                        _region = key - (int)System.Windows.Input.Key.D0;
                     }
                     if (
                         AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start
@@ -557,7 +558,7 @@ namespace ScreenRecorder
                         AppManager.Instance.ScreenEncoder.Resume();
                     }
                     else if (
-                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start 
                     )
                     {
                         AppManager.Instance.ScreenEncoder.Stop();

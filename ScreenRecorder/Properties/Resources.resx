@@ -163,7 +163,7 @@
     <value>视频帧率</value>
   </data>
   <data name="EncoderSettings" xml:space="preserve">
-    <value>设置</value>
+    <value>设置av</value>
   </data>
   <data name="EncoderStatusPauseMessage" xml:space="preserve">
     <value>Recording (Pause)</value>

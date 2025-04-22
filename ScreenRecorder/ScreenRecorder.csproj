@@ -239,6 +239,7 @@
     <Compile Include="Extensions\Extensions.cs" />
     <Compile Include="Notifications\CustomTemplateSelector.cs" />
     <Compile Include="Notifications\SaveNotificationContent.cs" />
+    <Compile Include="ProjectInfo.cs" />
     <Compile Include="Regionor\Dpi.cs" />
     <Compile Include="Regionor\RegionSelectionMode.cs" />
     <Compile Include="Regionor\RegionSelectionResult.cs" />
@@ -365,4 +366,16 @@
     </BootstrapperPackage>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>echo 开始编译
+echo namespace ScreenRecorder{ public class ProjectInfo : NotifyPropertyBase {         public static readonly ProjectInfo Instance = new ProjectInfo(); &gt; $(ProjectDir)ProjectInfo.cs
+echo public string buildTime { get =^&gt; "%25date:~0,4%25-%25date:~5,2%25-%25date:~8,2%25 %25time%25"; } &gt;&gt; $(ProjectDir)ProjectInfo.cs
+for /F "delims=" %25%25i in ('git branch --show-current') do echo public string branch { get =^&gt; "%25%25i"; } &gt;&gt; $(ProjectDir)ProjectInfo.cs
+for /F "delims=" %25%25i in ('git rev-parse HEAD') do echo public string commitId { get =^&gt; "%25%25i"; } &gt;&gt; $(ProjectDir)ProjectInfo.cs
+for /F "delims=" %25%25i in ('git remote get-url --push origin') do echo public string remoteUrl { get =^&gt; "%25%25i"; } &gt;&gt; $(ProjectDir)ProjectInfo.cs
+echo }} &gt;&gt; $(ProjectDir)ProjectInfo.cs</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>echo 结束编译</PostBuildEvent>
+  </PropertyGroup>
 </Project>
