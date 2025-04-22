@@ -270,6 +270,20 @@ namespace ScreenRecorder
             set => SetProperty(ref _recordDirectory, value);
         }
 
+        private string _autoRenameDirectory;
+
+        public string AutoRenameDirectory
+        {
+            get => _autoRenameDirectory;
+            set => SetProperty(ref _autoRenameDirectory, value);
+        }
+        private string _autoRenameRemoveString;
+
+        public string AutoRenameRemoveString
+        {
+            get => _autoRenameRemoveString;
+            set => SetProperty(ref _autoRenameRemoveString, value);
+        }
         private string _screenCaptureMonitor;
 
         public string ScreenCaptureMonitor

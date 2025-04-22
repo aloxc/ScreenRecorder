@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -23,7 +24,8 @@ namespace ScreenRecorder
     {
         public static MainWindow Instance;
         private readonly ColorAnimation _colorAnimation;
-        private DispatcherTimer timer;
+        private DispatcherTimer changeIconTimer;
+        private FileSystemWatcher renameWatch;
 
         public MainWindow()
         {
@@ -45,6 +47,96 @@ namespace ScreenRecorder
 
             // 启动动画
             StartColorAnimation();
+            if (!string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory) && !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString))
+            {
+                StartWatching();
+            }
+        }
+        private void StopWatching()
+        {
+            if (renameWatch != null)
+            {
+                renameWatch.EnableRaisingEvents = false;
+                renameWatch.Created -= OnFileCreated;
+                renameWatch.Dispose();
+                renameWatch = null;
+            }
+        }
+        private void OnFileCreated(object sender, FileSystemEventArgs e)
+        {
+            // 确保 RemoveString 不为空
+            if (string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory))
+                return;
+
+            string fileName = System.IO.Path.GetFileName(e.FullPath);
+            string newFileName = fileName;
+            var index = fileName.IndexOf(AppConfig.Instance.AutoRenameRemoveString);
+            if (index != -1)
+            {
+                newFileName = fileName.Substring(0, index) + ".mp4";
+            }
+            // 如果文件名有变化，则重命名
+            if (newFileName != fileName)
+            {
+                try
+                {
+                    Thread.Sleep(900);//有可能文件还没完成写入
+                    string newPath = System.IO.Path.Combine(AppConfig.Instance.AutoRenameDirectory, newFileName);
+                    File.Move(e.FullPath, newPath);
+                }
+                catch (Exception ex)
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        AppManager.Instance._notificationManager.Show($"重命名失败: \n{ex.Message}");
+                    });
+                }
+            }
+        }
+        private void AutoRenameDirectory_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory) &&
+                       !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString))
+            {
+                StartWatching();
+            }
+            else
+            {
+                StopWatching();
+            }
+        }
+        private void AutoRenameRemoveString_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory) &&
+                !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString))
+            {
+                StartWatching();
+            }
+            else
+            {
+                StopWatching();
+            }
+        }
+        private void StartWatching()
+        {
+            // 如果已经在监控，先停止
+            StopWatching();
+
+            if (!Directory.Exists(AppConfig.Instance.AutoRenameDirectory))
+            {
+                return;
+            }
+
+
+            renameWatch = new FileSystemWatcher
+            {
+                Path = AppConfig.Instance.AutoRenameDirectory,
+                NotifyFilter = NotifyFilters.FileName,
+                Filter = "*.mp4", // 监控所有文件
+                EnableRaisingEvents = true
+            };
+
+            renameWatch.Created += OnFileCreated;
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -54,25 +146,8 @@ namespace ScreenRecorder
             SuperRegionSelectorWindow.Instance.Activate();
             SuperRegionSelectorWindow.Instance.Owner = this;
             HotKeySetup.Instance.RegisteHotKey();
-            InitRegions();
         }
 
-        private void InitRegions()
-        {
-            //var changes = HotKeySetup.Instance.AllHotKeys
-            //    .Where(x => x.Command == AppCommands.Instance.ChangeConfigCommand);
-            ////RegionButtonContainer.Children.Clear();
-            //for(int i = 1; i<=9;i++)
-            //{
-            //    var path = (Path)FindResource("Icon_d" + i);
-
-            //}
-            //foreach (var ch in changes)
-            //{
-
-            //}
-            //Console.WriteLine(changes);
-        }
 
         private void StartColorAnimation()
         {
@@ -80,14 +155,14 @@ namespace ScreenRecorder
             iconBrush.BeginAnimation(SolidColorBrush.ColorProperty, _colorAnimation);
 
             // 使用DispatcherTimer定期更新图标
-            timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+            changeIconTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
 
-            timer.Tick += (s, e) =>
+            changeIconTimer.Tick += (s, e) =>
             {
                 AppTaskbarIcon.IconSource = CreateColoredIcon(iconBrush.Color);
             };
 
-            timer.Start();
+            changeIconTimer.Start();
         }
 
         private ImageSource CreateColoredIcon(System.Windows.Media.Color color)
@@ -150,10 +225,11 @@ namespace ScreenRecorder
             {
                 SuperRegionSelectorWindow.Instance.Close();
             }
-            if (timer != null && timer.IsEnabled)
+            if (changeIconTimer != null && changeIconTimer.IsEnabled)
             {
-                timer.Stop();
+                changeIconTimer.Stop();
             }
+            StopWatching();
             AppTaskbarIcon.Dispose();
             Application.Current.Shutdown();
 
@@ -186,7 +262,10 @@ namespace ScreenRecorder
         {
             AppCommands.Instance.OpenFolderInWindowExplorerCommand.ExecuteIfCan();
         }
-
+        void SelectAutoRenameTargetFolder(object Sender, MouseButtonEventArgs E)
+        {
+            AppCommands.Instance.OpenFolderAutoRenameCommand.ExecuteIfCan();
+        }
         void MenuExit_Click(object Sender, RoutedEventArgs Args) => CloseApp();
     }
 }

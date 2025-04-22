@@ -76,16 +76,19 @@ namespace ScreenRecorder
         private ICommand _deleteRecentCommand;
         private ICommand _removeBackgroundSoundCommand;
         private ICommand _removeAllBackgroundSoundCommand;
-
+        private ICommand _openFolderAutoRenameCommand;
+        
         public ICommand RemoveAllBackgroundSoundCommand =>
             _removeAllBackgroundSoundCommand
-            ?? (_removeAllBackgroundSoundCommand = new RelayCommand<object>(o => {
-
-                for (int i = AppConfig.Instance.Recents.Count - 1; i >= 0; i--)
+            ?? (
+                _removeAllBackgroundSoundCommand = new RelayCommand<object>(o =>
                 {
-                    RemoveBackgroundSound(AppConfig.Instance.Recents[i]);
-                }
-            }));
+                    for (int i = AppConfig.Instance.Recents.Count - 1; i >= 0; i--)
+                    {
+                        RemoveBackgroundSound(AppConfig.Instance.Recents[i]);
+                    }
+                })
+            );
 
         private void RemoveBackgroundSound(string vpath = null)
         {
@@ -132,9 +135,12 @@ namespace ScreenRecorder
                             content,
                             onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
                         );
-                    }else if (output.Contains("Error"))
+                    }
+                    else if (output.Contains("Error"))
                     {
-                        AppManager.Instance._notificationManager.Show("删除背景音乐异常：\n" + output);
+                        AppManager.Instance._notificationManager.Show(
+                            "删除背景音乐异常：\n" + output
+                        );
                         return;
                     }
                 }
@@ -647,6 +653,37 @@ namespace ScreenRecorder
                         }
                     }
                     catch { }
+                })
+            );
+
+        public ICommand OpenFolderAutoRenameCommand =>
+            _openFolderAutoRenameCommand
+            ?? (
+                _openFolderAutoRenameCommand = new RelayCommand<object>(param =>
+                {
+                    string currentFolder = null;
+
+                    try
+                    {
+                        currentFolder = AppConfig.Instance.AutoRenameDirectory;
+                    }
+                    catch
+                    {
+                        // Error can happen if current folder is inaccessible
+                    }
+                    using (
+                        var dlg = new FolderBrowserDialog
+                        {
+                            SelectedPath = currentFolder,
+                            Description = "选择输出目录",
+                        }
+                    )
+                    {
+                        if (dlg.ShowDialog() == DialogResult.OK)
+                        {
+                            AppConfig.Instance.AutoRenameDirectory = dlg.SelectedPath;
+                        }
+                    }
                 })
             );
 
