@@ -1,0 +1,1 @@
+xcopy /Y /e ..\bin\x64\Release\ D:\greensoft\ScreenRecorder
