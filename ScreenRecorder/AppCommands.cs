@@ -95,10 +95,6 @@ namespace ScreenRecorder
         {
             string curPath = System.Environment.CurrentDirectory;
             var uvr5Path = Path.Combine(curPath, "uvr5.py");
-            if (!File.Exists(uvr5Path))
-            {
-                ZipFile.ExtractToDirectory(Path.Combine(curPath, "uvr5.zip"), curPath);
-            }
             new Thread(() =>
             {
                 if (vpath == null)
