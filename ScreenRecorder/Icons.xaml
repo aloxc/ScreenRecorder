@@ -46,14 +46,37 @@
                                 Text="{Binding Message}"
                                 TextWrapping="Wrap" />
                         </DockPanel>
-                        <DockPanel Grid.Row="1" LastChildFill="False">
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="110" />
+                            </Grid.ColumnDefinitions>
+                            <Button
+                                x:Name="DeleteCurrentVideo"
+                                Grid.Column="0"
+                                Width="110"
+                                HorizontalAlignment="Center"
+                                controls:Notification.CloseOnClick="True"
+                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=DeleteVideoCommand}"
+                                Content="删除视频文件" />
+                            <Button
+                                x:Name="RenameCurrentVideo"
+                                Grid.Column="1"
+                                Width="110"
+                                HorizontalAlignment="Center"
+                                controls:Notification.CloseOnClick="True"
+                                Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=OpenRenameWindowCommand}"
+                                Content="重命名视频文件" />
                             <Button
                                 x:Name="RemoveBackgroundSound"
+                                Grid.Column="2"
+                                Width="110"
+                                HorizontalAlignment="Center"
                                 controls:Notification.CloseOnClick="True"
                                 Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=RemoveBackgroundSoundCommand}"
-                                Content="去除背景音乐"
-                                DockPanel.Dock="Right" />
-                        </DockPanel>
+                                Content="去除背景音乐" />
+                        </Grid>
                     </Grid>
                 </Border>
                 <DataTemplate.Triggers>
