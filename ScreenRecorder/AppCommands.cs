@@ -216,6 +216,7 @@ namespace ScreenRecorder
                         UIOption.OnlyErrorDialogs,
                         RecycleOption.SendToRecycleBin
                     );
+                    AppManager.Instance._notificationManager.Show("文件已删除到回收站\n" + AppManager.Instance.FileName);
                     AppManager.Instance.FileName = string.Empty;
                 })
             );
