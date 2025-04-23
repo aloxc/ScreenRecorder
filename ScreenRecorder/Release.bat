@@ -1,1 +1,1 @@
-xcopy /Y /e ..\bin\x64\Release\ D:\greensoft\ScreenRecorder
+xcopy /Y /e d:\ideaprojects\ScreenRecorder\bin\x64\Release\ D:\greensoft\ScreenRecorder

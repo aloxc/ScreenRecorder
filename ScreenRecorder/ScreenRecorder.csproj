@@ -336,6 +336,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Release.bat" />
     <None Include="ScreenRecorder_TemporaryKey.pfx" />
     <None Include="uvr5.zip">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
