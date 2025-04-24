@@ -2,6 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using ScreenRecorder.Util;
 
 namespace ScreenRecorder
 {

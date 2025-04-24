@@ -11,7 +11,7 @@ using System.IO;
 using System.ComponentModel;
 using System.Linq;
 
-namespace ScreenRecorder
+namespace ScreenRecorder.Util
 {
     public static class Utils
     {

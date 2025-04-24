@@ -5,6 +5,7 @@ using System.Threading;
 using System.Windows;
 using MediaEncoder;
 using ScreenRecorder.AudioSource;
+using ScreenRecorder.Util;
 using ScreenRecorder.VideoSource;
 
 namespace ScreenRecorder.Encoder

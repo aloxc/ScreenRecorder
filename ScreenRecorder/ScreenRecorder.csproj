@@ -277,12 +277,12 @@
     <Compile Include="Shortcut\HotkeyModel.cs" />
     <Compile Include="Shortcut\HotKeySetup.cs" />
     <Compile Include="Shortcut\ServiceName.cs" />
+    <Compile Include="Util\Utils.cs" />
     <Compile Include="VideoSource\IVideoSource.cs" />
     <Compile Include="Reactive\NotifyPropertyBase.cs" />
     <Compile Include="Reactive\ReactiveExtensions.cs" />
     <Compile Include="VideoSource\ScreenVideoSource.cs" />
     <Compile Include="VideoClockEvent.cs" />
-    <Compile Include="Utils.cs" />
     <Compile Include="VideoSource\VideoSize.cs" />
     <Compile Include="Behaviors\PopupBehavior.cs" />
     <Page Include="Icons.xaml">
@@ -354,9 +354,6 @@
     </None>
     <None Include="Release.bat" />
     <None Include="ScreenRecorder_TemporaryKey.pfx" />
-    <None Include="uvr5.zip">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -10,6 +10,7 @@ using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Notifications;
 using ScreenRecorder.Shortcut;
+using ScreenRecorder.Util;
 
 namespace ScreenRecorder
 {

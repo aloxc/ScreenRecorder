@@ -6,6 +6,7 @@ using MediaEncoder;
 using ScreenRecorder.AudioSource;
 using ScreenRecorder.DirectX;
 using ScreenRecorder.VideoSource;
+using ScreenRecorder.Util;
 
 namespace ScreenRecorder.Encoder
 {

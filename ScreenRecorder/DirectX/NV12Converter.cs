@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using ScreenRecorder.Util;
 using SharpDX.Direct3D11;
 using SharpDX.DXGI;
 
