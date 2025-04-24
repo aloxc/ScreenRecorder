@@ -69,7 +69,8 @@
             <tb:TaskbarIcon
                 x:Name="AppTaskbarIcon"
                 IconSource="./icon.ico"
-                MenuActivation="RightClick"
+                MenuActivation="LeftClick"
+                PopupActivation="LeftClick"
                 ToolTipText="屏幕录像机"
                 TrayMouseDoubleClick="ShowHideMainWindow">
                 <tb:TaskbarIcon.ContextMenu>
