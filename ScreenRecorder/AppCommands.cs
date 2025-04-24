@@ -76,7 +76,7 @@ namespace ScreenRecorder
         private ICommand _removeBackgroundSoundCommand;
         private ICommand _removeAllBackgroundSoundCommand;
         private ICommand _openFolderAutoRenameCommand;
-        
+
         public ICommand RemoveAllBackgroundSoundCommand =>
             _removeAllBackgroundSoundCommand
             ?? (
@@ -553,13 +553,8 @@ namespace ScreenRecorder
                         }
                     }
                     else if (
-                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
-                    )
-                    {
-                        AppManager.Instance.ScreenEncoder.Resume();
-                    }
-                    else if (
-                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start 
+                        AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Start
+                        || AppManager.Instance.ScreenEncoder.Status == Encoder.EncoderStatus.Pause
                     )
                     {
                         AppManager.Instance.ScreenEncoder.Stop();
@@ -603,6 +598,10 @@ namespace ScreenRecorder
                     if (AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Start)
                     {
                         AppManager.Instance.ScreenEncoder.Pause();
+                    }
+                    else if (AppManager.Instance.ScreenEncoder.Status == EncoderStatus.Pause)
+                    {
+                        AppManager.Instance.ScreenEncoder.Resume();
                     }
                 })
             );
