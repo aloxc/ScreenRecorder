@@ -1197,6 +1197,7 @@
                 <Button
                     Grid.Row="2"
                     Grid.Column="0"
+                    Width="18"
                     Margin="3"
                     behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
                     Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=WindowExpandCommand}"
