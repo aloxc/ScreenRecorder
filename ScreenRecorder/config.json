@@ -1,80 +1,74 @@
 {
-  "ScreenCaptureMonitor": "primary_display",
-  "ScreenCaptureCursorVisible": "False",
-  "SelectedRecordFormat": "mp4",
-  "SelectedRecordVideoCodec": "H264",
-  "SelectedRecordAudioCodec": "Aac",
-  "SelectedRecordVideoBitrate": 5000000,
-  "SelectedRecordAudioBitrate": 160000,
-  "SelectedRecordFrameRate": 30,
-  "RecordDirectory": "C:\\Users\\mcncl\\Desktop",
-  "RegionSelectionMode": "UserRegion",
-  "RecordMicrophone": "False",
-  "WindowLeft": 1538,
-  "WindowTop": 934,
+  "AutoRemoveBackgroundSound": false,
+  "AutoRenameDirectory": "D:\\台词素材",
+  "AutoRenameRemoveString": "_no_sub",
+  "Recents": [],
+  "RecordDirectory": "D:\\屏幕录制",
+  "RecordMicrophone": false,
   "Regions": [
     {
-      "RegionName": "B站",
-      "Left": 193,
+      "Left": 1,
+      "Top": 1,
+      "Width": 1918,
+      "Height": 1078
+    },
+    {
+      "Left": 192,
       "Top": 283,
-      "Width": 1078,
+      "Width": 1080,
       "Height": 604
     },
     {
-      "RegionName": "全屏",
-      "Left": 5,
-      "Top": 5,
-      "Width": 1910,
-      "Height": 1070
-    },
-    {
-      "RegionName": "大地影院",
-      "Left": 463,
-      "Top": 297,
-      "Width": 985,
-      "Height": 514
-    },
-    {
-      "RegionName": "金牌影视电影",
-      "Left": 258,
-      "Top": 258,
-      "Width": 1392,
-      "Height": 777
-    },
-    {
-      "RegionName": "金牌影视电视剧",
-      "Left": 258,
-      "Top": 264,
+      "Left": 255,
+      "Top": 257,
       "Width": 1036,
-      "Height": 568
+      "Height": 574
     },
     {
-      "RegionName": "杰克影音",
-      "Left": 381,
+      "Left": 256,
+      "Top": 264,
+      "Width": 1394,
+      "Height": 768
+    },
+    {
+      "Left": 462,
+      "Top": 298,
+      "Width": 984,
+      "Height": 510
+    },
+    {
+      "Left": 218,
       "Top": 445,
       "Width": 856,
       "Height": 473
     },
     {
-      "RegionName": "por",
-      "Left": 295,
+      "Left": 218,
       "Top": 253,
       "Width": 1316,
       "Height": 740
     },
     {
-      "RegionName": "配置7a",
       "Left": 340,
       "Top": 29,
       "Width": 640,
       "Height": 640
     },
     {
-      "RegionName": "配置8axx",
-      "Left": 193,
-      "Top": 283,
-      "Width": 1078,
-      "Height": 604
+      "Left": 192,
+      "Top": 282,
+      "Width": 1080,
+      "Height": 606
     }
-  ]
+  ],
+  "ScreenCaptureCursorVisible": false,
+  "ScreenCaptureMonitor": "primary_display",
+  "SelectedRecordAudioBitrate": 160000,
+  "SelectedRecordAudioCodec": "Aac",
+  "SelectedRecordFormat": "mp4",
+  "SelectedRecordFrameRate": 30,
+  "SelectedRecordVideoBitrate": 5000000,
+  "SelectedRecordVideoCodec": "H264",
+  "WindowLeft": 1596.0,
+  "WindowTop": 667.0
 }
