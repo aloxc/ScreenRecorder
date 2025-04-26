@@ -124,7 +124,7 @@ namespace ScreenRecorder
                         var content = new NotificationContent
                         {
                             Title = "背景音乐已删除",
-                            Message = "视频路径为\n" + vpath,
+                            Message = "耗时：" + output.Substring(output.IndexOf(ax) + ax.Length) + "视频路径为\n" + vpath,
                             Type = NotificationType.Success,
                         };
                         AppManager.Instance._notificationManager.Show(
@@ -140,12 +140,6 @@ namespace ScreenRecorder
                         return;
                     }
                 }
-                /*string tempVideoPath = "temp_no_audio.mp4";
-                Console.WriteLine("分离音频");
-                RemoveAudioFromVideo(vpath, tempVideoPath);
-                Console.WriteLine("合并音频");
-                MergeVideoAndAudio(tempVideoPath, vpath.Replace(".mp4", ".wav"), vpath);
-                File.Delete(vpath.Replace(".mp4", ".wav"));*/
             }).Start();
         }
 

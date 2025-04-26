@@ -19,6 +19,7 @@ import time
 import ffmpeg
 
 
+
 def ensure_directory_exists(file_path):
     directory = os.path.dirname(file_path)
     if not os.path.exists(directory):
@@ -54,20 +55,18 @@ class AudioSeparator:
 
         self.mp = mp
         self.model = model
+        self.temp_no_audio = "./temp_no_audio.mp4"
+        self.temp_audio = "./temp_audio.wav"
 
-    def removeOldSound(self,oldVideoPath,tempVideoPath):
-        print("视频："+oldVideoPath)
-        print("保存路径："+tempVideoPath)
+    def removeOldSound(self,oldVideoPath):
         input_stream = ffmpeg.input(oldVideoPath)
         video = input_stream.video
-        stream = ffmpeg.output(video, tempVideoPath, vcodec='copy')
+        stream = ffmpeg.output(video, self.temp_no_audio, vcodec='copy')
         ffmpeg.run(stream,overwrite_output=True, quiet=True)
-        print("删除音频轨道成功")
 
-    def margeAudioAndVideo(self,oldVideoPath,videoPath):
-        audioPath = oldVideoPath.replace(".mp4",".wav")
-        video = ffmpeg.input(videoPath)
-        audio = ffmpeg.input(audioPath)
+    def margeAudioAndVideo(self,oldVideoPath):
+        video = ffmpeg.input(self.temp_no_audio)
+        audio = ffmpeg.input(self.temp_audio)
 
         # 合并视频和音频（视频流不变，替换音频）
         stream = ffmpeg.output(
@@ -80,20 +79,17 @@ class AudioSeparator:
         )
 
         ffmpeg.run(stream,overwrite_output=True, quiet=True)
-        os.remove(audioPath)
-        os.remove(videoPath)
+        os.remove(self.temp_no_audio)
+        os.remove(self.temp_audio)
 
 
-    def separate(self, music_file, ins_file_path=None, model_params=None, format="flac"):#3个VR模型vocal和ins是反的
+    def separate(self, music_file, model_params=None, format="flac"):#3个VR模型vocal和ins是反的
         name = os.path.basename(music_file)
-        if ins_file_path is not None and ins_file_path != '':
-            ensure_directory_exists(ins_file_path)
 
         directory = os.path.dirname(music_file)
         base_name, extension = os.path.splitext(music_file)
 
-        vocal_file_path = base_name + "." + format
-
+        vocal_file_path = self.temp_audio
         if vocal_file_path is not None and vocal_file_path != '':
             ensure_directory_exists(vocal_file_path)
 
@@ -157,27 +153,6 @@ class AudioSeparator:
         y_spec_m = pred * X_phase
         v_spec_m = X_spec_m - y_spec_m
 
-        if ins_file_path is not None and ins_file_path != '':
-            if self.data["high_end_process"].startswith("mirroring"):
-                input_high_end_ = spec_utils.mirroring(
-                    self.data["high_end_process"], y_spec_m, input_high_end, self.mp
-                )
-                wav_instrument = spec_utils.cmb_spectrogram_to_wave(
-                    y_spec_m, self.mp, input_high_end_h, input_high_end_
-                )
-            else:
-                wav_instrument = spec_utils.cmb_spectrogram_to_wave(y_spec_m, self.mp)
-            print("%s instruments done" % name)
-            if model_params == "4band_v2":
-                sf.write(
-                    ins_file_path,
-                    (np.array(wav_instrument) * 32768).astype("int16"), self.mp.param["sr"],
-                )  #
-            if model_params == "4band_v3":
-                sf.write(
-                    ins_file_path,
-                    (np.array(wav_instrument) * 32768).astype("int16"), self.mp.param["sr"],
-                )  #
         if vocal_file_path is not None and vocal_file_path != '':
             if self.data["high_end_process"].startswith("mirroring"):
                 input_high_end_ = spec_utils.mirroring(
@@ -188,7 +163,7 @@ class AudioSeparator:
                 )
             else:
                 wav_vocals = spec_utils.cmb_spectrogram_to_wave(v_spec_m, self.mp)
-            print("%s vocals done" % name)
+            # print("%s vocals done" % name)
             if model_params == "4band_v2":
                 sf.write(
                     vocal_file_path,
@@ -208,7 +183,6 @@ if __name__ == "__main__":
     parser.add_argument("-model_path", default="uvr5_weights/2_HP-UVR.pth", help="Path to the model weights")
     parser.add_argument("-agg", type=int, default=10, help="Aggregation parameter")
     parser.add_argument("-audio_path", required=True, help="Path to the audio file")
-    parser.add_argument("-output_background_path", default='', help="Path to save the output background audio file")
     parser.add_argument("-model_params", default="4band_v2", choices=["4band_v3", "4band_v2"], help="model params")
     parser.add_argument("-format", choices=["wav", "flac"], default="wav",)
     args = parser.parse_args()
@@ -225,15 +199,15 @@ if __name__ == "__main__":
         print("开始分离人声")
         separator.separate(
             args.audio_path,
-            args.output_background_path,
             args.model_params,
             args.format
         )
+        print("结束分离人声")
         print("开始删除原音频轨道")
-        separator.removeOldSound(args.audio_path,"temp_no_audio.mp4")
+        separator.removeOldSound(args.audio_path)
         print("结束删除原音频轨道")
         print("开始合并新音频轨道")
-        separator.margeAudioAndVideo(args.audio_path,"temp_no_audio.mp4")
+        separator.margeAudioAndVideo(args.audio_path)
         print("结束合并新音频轨道")
         end_time = time.time()
         elapsed_time = end_time - start_time  # 计算程序执行的总时间
