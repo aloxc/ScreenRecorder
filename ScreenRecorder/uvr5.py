@@ -211,6 +211,7 @@ if __name__ == "__main__":
         print("结束合并新音频轨道")
         end_time = time.time()
         elapsed_time = end_time - start_time  # 计算程序执行的总时间
+        elapsed_time = "{:.1f}".format(elapsed_time)
         print(f"程序执行耗时：{elapsed_time}秒")
     except Exception as e:
         print("Error")
