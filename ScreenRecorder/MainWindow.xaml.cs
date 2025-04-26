@@ -62,6 +62,49 @@ namespace ScreenRecorder
                 renameWatch = null;
             }
         }
+        private void Mp4File_DragOver(object sender, DragEventArgs e)
+        {
+            // 检查拖拽内容是否为文件
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                // 设置拖拽效果为复制
+                e.Effects = DragDropEffects.Copy;
+            }
+            else
+            {
+                e.Effects = DragDropEffects.None;
+            }
+            e.Handled = true;
+        }
+        private void Mp4File_Drop(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetData(DataFormats.FileDrop) is string[] filePaths)
+            {
+                // 处理所有拖入的文件
+                foreach (var filePath in filePaths)
+                {
+                    // 示例：仅处理图片文件
+                    if (filePath.EndsWith(".mp4"))
+                    {
+                        Console.WriteLine($"拖入文件: {filePath}");
+                        AppCommands.Instance.RemoveBackgroundSoundCommand.ExecuteIfCan(filePath);
+                    }
+                }
+            }
+        }
+
+        private void Mp4File_DragEnter(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                this.Background = Brushes.LightBlue;
+            }
+        }
+
+        private void Window_DragLeave(object sender, DragEventArgs e)
+        {
+            this.Background = Brushes.White;
+        }
         private void OnFileCreated(object sender, FileSystemEventArgs e)
         {
             // 确保 RemoveString 不为空

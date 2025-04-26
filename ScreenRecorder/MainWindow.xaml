@@ -14,8 +14,12 @@
     Title="屏幕录像机"
     Height="72"
     MinWidth="220"
+    AllowDrop="True"
     AllowsTransparency="False"
     Background="Transparent"
+    DragEnter="Mp4File_DragEnter"
+    DragOver="Mp4File_DragOver"
+    Drop="Mp4File_Drop"
     Icon="pack://application:,,,/icon.ico"
     Left="{Binding Source={x:Static local:AppConfig.Instance}, Path=WindowLeft, Mode=TwoWay, Delay=500}"
     ResizeMode="NoResize"
@@ -1079,7 +1083,7 @@
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
-                                            <RowDefinition Height="25" />
+                                            <RowDefinition Height="100" />
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
@@ -1188,6 +1192,18 @@
                                             Grid.Column="1"
                                             Margin="0,6,0,0"
                                             Text="{Binding Source={x:Static local:ProjectInfo.Instance}, Path=buildTime}" />
+                                        <TextBlock
+                                            Grid.Row="7"
+                                            Grid.ColumnSpan="2"
+                                            Margin="5,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            xml:space="preserve"
+                                            FontWeight="Bold"
+                                            Foreground="Red"
+                                            LineHeight="20"
+                                            TextAlignment="Left"
+                                            TextWrapping="Wrap">可拖入.mp4文件到窗体中,拖入后会自动去除视频的背景音乐
+                                        </TextBlock>
                                     </Grid>
                                 </Border>
 

@@ -100,8 +100,8 @@ namespace ScreenRecorder
                     vpath = AppManager.Instance.FileName;
                 }
                 string pythonScriptPath =
-                    "uvr5.py  -model_path uvr5_weights/HP5_only_main_vocal.pth -model_params 4band_v2 -device cuda -audio_path "
-                    + vpath;
+                    "uvr5.py  -model_path uvr5_weights/HP5_only_main_vocal.pth -model_params 4band_v2 -device cuda -audio_path \""
+                    + vpath + "\"";
                 string PythonExePath = @"python.exe"; //Python 解释器路径
                 ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
                 {
@@ -151,7 +151,7 @@ namespace ScreenRecorder
             ?? (
                 _removeBackgroundSoundCommand = new RelayCommand<object>(o =>
                 {
-                    RemoveBackgroundSound();
+                    RemoveBackgroundSound(o as string);
                 })
             );
         public ICommand DeleteRecentCommand =>
