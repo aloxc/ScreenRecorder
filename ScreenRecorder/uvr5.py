@@ -16,6 +16,7 @@ from uvr5_pack.lib_v5.nets_new import CascadedNet
 from uvr5_pack.lib_v5 import nets_61968KB as nets
 import argparse
 import time
+import ffmpeg
 
 
 def ensure_directory_exists(file_path):
@@ -53,13 +54,38 @@ class AudioSeparator:
 
         self.mp = mp
         self.model = model
+
+    def removeOldSound(self,oldVideoPath,tempVideoPath):
+        print("视频："+oldVideoPath)
+        print("保存路径："+tempVideoPath)
+        input_stream = ffmpeg.input(oldVideoPath)
+        video = input_stream.video
+        stream = ffmpeg.output(video, tempVideoPath, vcodec='copy')
+        ffmpeg.run(stream,overwrite_output=True, quiet=True)
+        print("删除音频轨道成功")
+
+    def margeAudioAndVideo(self,oldVideoPath,videoPath):
+        audioPath = oldVideoPath.replace(".mp4",".wav")
+        video = ffmpeg.input(videoPath)
+        audio = ffmpeg.input(audioPath)
+
+        # 合并视频和音频（视频流不变，替换音频）
+        stream = ffmpeg.output(
+            video.video,  # 只取视频
+            audio.audio,  # 只取音频
+            oldVideoPath,
+            vcodec='copy',  # 视频流直接复制（不重新编码）
+            acodec='aac',  # 音频编码为 AAC（常用格式）
+            shortest=None  # 以较短的流为准（避免音频/视频长度不同）
+        )
+
+        ffmpeg.run(stream,overwrite_output=True, quiet=True)
+        os.remove(audioPath)
+        os.remove(videoPath)
+
+
     def separate(self, music_file, ins_file_path=None, model_params=None, format="flac"):#3个VR模型vocal和ins是反的
         name = os.path.basename(music_file)
-        # args.audio_path,
-        # args.output_vocal_path,
-        # args.output_background_path,
-        # args.model_params,
-        # args.format
         if ins_file_path is not None and ins_file_path != '':
             ensure_directory_exists(ins_file_path)
 
@@ -203,6 +229,12 @@ if __name__ == "__main__":
             args.model_params,
             args.format
         )
+        print("开始删除原音频轨道")
+        separator.removeOldSound(args.audio_path,"temp_no_audio.mp4")
+        print("结束删除原音频轨道")
+        print("开始合并新音频轨道")
+        separator.margeAudioAndVideo(args.audio_path,"temp_no_audio.mp4")
+        print("结束合并新音频轨道")
         end_time = time.time()
         elapsed_time = end_time - start_time  # 计算程序执行的总时间
         print(f"程序执行耗时：{elapsed_time}秒")

@@ -14,6 +14,7 @@ using ScreenRecorder.Extension;
 using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.Rename;
+using SharpDX.DXGI;
 using mb = System.Windows.Media.Brush;
 using mbs = System.Windows.Media.Brushes;
 
@@ -139,10 +140,12 @@ namespace ScreenRecorder
                         return;
                     }
                 }
-                string tempVideoPath = "temp_no_audio.mp4";
+                /*string tempVideoPath = "temp_no_audio.mp4";
+                Console.WriteLine("分离音频");
                 RemoveAudioFromVideo(vpath, tempVideoPath);
+                Console.WriteLine("合并音频");
                 MergeVideoAndAudio(tempVideoPath, vpath.Replace(".mp4", ".wav"), vpath);
-                File.Delete(vpath.Replace(".mp4", ".wav"));
+                File.Delete(vpath.Replace(".mp4", ".wav"));*/
             }).Start();
         }
 
@@ -375,96 +378,7 @@ namespace ScreenRecorder
                 })
             );
 
-        /// <summary>
-        /// 删除视频中的音频轨道
-        /// </summary>
-        /// <param name="inputVideoPath">输入视频文件路径</param>
-        /// <param name="outputVideoPath">输出视频文件路径</param>
-        public static void RemoveAudioFromVideo(string inputVideoPath, string outputVideoPath)
-        {
-            if (!File.Exists(inputVideoPath))
-            {
-                throw new FileNotFoundException("输入视频文件不存在", inputVideoPath);
-            }
-
-            string arguments = $"-y -i \"{inputVideoPath}\" -c:v copy -an \"{outputVideoPath}\"";
-
-            ExecuteFfmpegCommand(arguments);
-        }
-
-        /// <summary>
-        /// 合并视频和音频
-        /// </summary>
-        /// <param name="videoPath">视频文件路径（无音频）</param>
-        /// <param name="audioPath">音频文件路径</param>
-        /// <param name="outputPath">输出文件路径</param>
-        /// <param name="audioDelay">音频延迟（秒）</param>
-        public static void MergeVideoAndAudio(
-            string videoPath,
-            string audioPath,
-            string outputPath,
-            double audioDelay = 0
-        )
-        {
-            if (!File.Exists(videoPath))
-            {
-                AppManager.Instance._notificationManager.Show(
-                    "视频文件不存在,无法进一步处理\n" + videoPath
-                );
-                return;
-            }
-
-            if (!File.Exists(audioPath))
-            {
-                AppManager.Instance._notificationManager.Show(
-                    "音频文件不存在,无法进一步处理\n" + audioPath
-                );
-                return;
-            }
-
-            string delayOption =
-                audioDelay != 0
-                    ? $"-itsoffset {audioDelay} -i \"{audioPath}\""
-                    : $"-i \"{audioPath}\"";
-            string arguments =
-                $"-y -i \"{videoPath}\" {delayOption} -c:v copy -c:a aac -map 0:v:0 -map 1:a:0 -shortest \"{outputPath}\"";
-
-            ExecuteFfmpegCommand(arguments);
-        }
-
-        /// <summary>
-        /// 执行FFmpeg命令
-        /// </summary>
-        /// <param name="arguments">命令行参数</param>
-        private static void ExecuteFfmpegCommand(string arguments)
-        {
-            ProcessStartInfo startInfo = new ProcessStartInfo
-            {
-                FileName = FfmpegPath,
-                Arguments = arguments,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-            };
-
-            using (Process process = new Process { StartInfo = startInfo })
-            {
-                process.Start();
-
-                // 读取输出（可选）
-                string output = process.StandardOutput.ReadToEnd();
-                string error = process.StandardError.ReadToEnd();
-
-                process.WaitForExit();
-
-                if (process.ExitCode != 0)
-                {
-                    throw new Exception($"FFmpeg执行失败: {error}");
-                }
-            }
-        }
-
+       
         public ICommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (
