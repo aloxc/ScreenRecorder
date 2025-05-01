@@ -52,6 +52,8 @@ namespace ScreenRecorder
                 StartWatching();
             }
         }
+        public Border WindowArea { get => windowArea; }
+        public Border MainArea { get => mainArea; }
         private void StopWatching()
         {
             if (renameWatch != null)

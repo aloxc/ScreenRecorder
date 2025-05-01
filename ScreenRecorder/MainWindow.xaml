@@ -61,9 +61,10 @@
 
     </Window.Resources>
     <Border
+        x:Name="windowArea"
         behaviors:DragMoveBehavior.IsActivated="True"
-        Background="{StaticResource DarkGrayBrush}"
-        BorderBrush="{StaticResource BlackBrush}"
+        Background="{Binding Source={x:Static local:AppManager.Instance}, Path=WindowBackground, Mode=OneWay}"
+        BorderBrush="{Binding Source={x:Static local:AppManager.Instance}, Path=BorderBrush, Mode=OneWay}"
         BorderThickness="1">
         <Grid>
             <Grid.ColumnDefinitions>
@@ -215,10 +216,11 @@
                 </tb:TaskbarIcon.ContextMenu>
             </tb:TaskbarIcon>
             <Border
+                x:Name="mainArea"
                 Grid.Column="0"
                 Margin="5,5,3,5"
-                Background="{StaticResource DeepDarkGrayBrush}"
-                BorderBrush="{StaticResource BlackBrush}"
+                Background="{Binding Source={x:Static local:AppManager.Instance}, Path=MainBackground, Mode=OneWay}"
+                BorderBrush="{Binding Source={x:Static local:AppManager.Instance}, Path=BorderBrush, Mode=OneWay}"
                 BorderThickness="1"
                 CornerRadius="2">
                 <Grid>

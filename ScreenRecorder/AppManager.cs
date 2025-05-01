@@ -21,6 +21,7 @@ namespace ScreenRecorder
         private static object _syncRoot = new object();
         public readonly NotificationManager _notificationManager = new NotificationManager();
 
+
         public static AppManager Instance
         {
             get
@@ -46,6 +47,7 @@ namespace ScreenRecorder
             
         }
 
+
         private string _fileName = null;
 
         public string FileName
@@ -54,6 +56,28 @@ namespace ScreenRecorder
             set => SetProperty(ref _fileName, value);
         }
 
+        private Brush _borderBrush = new SolidColorBrush(Color.FromArgb(255,0,0,0));
+
+        public Brush BorderBrush
+        {
+            get => _borderBrush;
+            set => SetProperty(ref _borderBrush, value);
+        }
+        private Brush _windowBackground = new SolidColorBrush(Color.FromArgb(255, 67, 67, 67));
+
+        public Brush WindowBackground
+        {
+            get => _windowBackground;
+            set => SetProperty(ref _windowBackground, value);
+        }
+
+        private Brush _mainBackground = new SolidColorBrush(Color.FromArgb(255, 33, 33, 33));
+
+        public Brush MainBackground
+        {
+            get => _mainBackground;
+            set => SetProperty(ref _mainBackground, value);
+        }
 
         private bool _isInitialized = false;
 

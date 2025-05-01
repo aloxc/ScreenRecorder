@@ -6,6 +6,8 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.VisualBasic.FileIO;
 using Notifications.Wpf;
@@ -27,7 +29,7 @@ namespace ScreenRecorder
         private static mb RedBrush = mbs.Red;
         private static mb DarkGrayBrush = mbs.DarkGray;
         private static readonly string FfmpegPath = "ffmpeg";
-
+        private static SolidColorBrush OrangeBrush = new SolidColorBrush(Colors.Orange);
         public static AppCommands Instance
         {
             get
@@ -100,9 +102,18 @@ namespace ScreenRecorder
                 {
                     vpath = AppManager.Instance.FileName;
                 }
+
+                var MainBackground = AppManager.Instance.MainBackground;
+                var WindowBackground = AppManager.Instance.WindowBackground;
+                var BorderBrush = AppManager.Instance.BorderBrush;
+                AppManager.Instance.MainBackground = OrangeBrush;
+                AppManager.Instance.WindowBackground = OrangeBrush;
+                AppManager.Instance.BorderBrush = OrangeBrush;
+
                 string pythonScriptPath =
                     "uvr5.py  -model_path uvr5_weights/HP5_only_main_vocal.pth -model_params 4band_v2 -device cuda -audio_path \""
-                    + vpath + "\"";
+                    + vpath
+                    + "\"";
                 string PythonExePath = @"python.exe"; //Python 解释器路径
                 ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
                 {
@@ -124,7 +135,11 @@ namespace ScreenRecorder
                         var content = new NotificationContent
                         {
                             Title = "背景音乐已删除",
-                            Message = "耗时：" + output.Substring(output.IndexOf(ax) + ax.Length) + "视频路径为\n" + vpath,
+                            Message =
+                                "耗时："
+                                + output.Substring(output.IndexOf(ax) + ax.Length)
+                                + "视频路径为\n"
+                                + vpath,
                             Type = NotificationType.Success,
                         };
                         AppManager.Instance._notificationManager.Show(
@@ -140,6 +155,9 @@ namespace ScreenRecorder
                         return;
                     }
                 }
+                AppManager.Instance.MainBackground = MainBackground;
+                AppManager.Instance.WindowBackground = WindowBackground;
+                AppManager.Instance.BorderBrush = BorderBrush;
             }).Start();
         }
 
@@ -372,7 +390,6 @@ namespace ScreenRecorder
                 })
             );
 
-       
         public ICommand StartScreenRecordCommand =>
             _startScreenRecordCommand
             ?? (
