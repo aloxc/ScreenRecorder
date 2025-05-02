@@ -14,6 +14,7 @@ using System.Windows.Threading;
 using Notifications.Wpf;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Regionor;
+using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
 using ScreenRecorder.Shortcut;
 using SharpDX;
@@ -47,13 +48,24 @@ namespace ScreenRecorder
 
             // 启动动画
             StartColorAnimation();
-            if (!string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory) && !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString))
+            if (
+                !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory)
+                && !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString)
+            )
             {
                 StartWatching();
             }
         }
-        public Border WindowArea { get => windowArea; }
-        public Border MainArea { get => mainArea; }
+
+        public Border WindowArea
+        {
+            get => windowArea;
+        }
+        public Border MainArea
+        {
+            get => mainArea;
+        }
+
         private void StopWatching()
         {
             if (renameWatch != null)
@@ -64,6 +76,7 @@ namespace ScreenRecorder
                 renameWatch = null;
             }
         }
+
         private void Mp4File_DragOver(object sender, DragEventArgs e)
         {
             // 检查拖拽内容是否为文件
@@ -78,6 +91,7 @@ namespace ScreenRecorder
             }
             e.Handled = true;
         }
+
         private void Mp4File_Drop(object sender, DragEventArgs e)
         {
             if (e.Data.GetData(DataFormats.FileDrop) is string[] filePaths)
@@ -107,6 +121,7 @@ namespace ScreenRecorder
         {
             this.Background = Brushes.White;
         }
+
         private void OnFileCreated(object sender, FileSystemEventArgs e)
         {
             // 确保 RemoveString 不为空
@@ -125,23 +140,31 @@ namespace ScreenRecorder
             {
                 try
                 {
-                    Thread.Sleep(500);//有可能文件还没完成写入
-                    string newPath = System.IO.Path.Combine(AppConfig.Instance.AutoRenameDirectory, newFileName);
+                    Thread.Sleep(500); //有可能文件还没完成写入
+                    string newPath = System.IO.Path.Combine(
+                        AppConfig.Instance.AutoRenameDirectory,
+                        newFileName
+                    );
                     File.Move(e.FullPath, newPath);
                 }
                 catch (Exception ex)
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        AppManager.Instance._notificationManager.Show($"重命名失败: \n{ex.Message}");
+                        AppManager.Instance._notificationManager.Show(
+                            $"重命名失败: \n{ex.Message}"
+                        );
                     });
                 }
             }
         }
+
         private void AutoRenameDirectory_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory) &&
-                       !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString))
+            if (
+                !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory)
+                && !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString)
+            )
             {
                 StartWatching();
             }
@@ -150,10 +173,13 @@ namespace ScreenRecorder
                 StopWatching();
             }
         }
+
         private void AutoRenameRemoveString_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory) &&
-                !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString))
+            if (
+                !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameDirectory)
+                && !string.IsNullOrWhiteSpace(AppConfig.Instance.AutoRenameRemoveString)
+            )
             {
                 StartWatching();
             }
@@ -162,6 +188,7 @@ namespace ScreenRecorder
                 StopWatching();
             }
         }
+
         private void StartWatching()
         {
             // 如果已经在监控，先停止
@@ -172,13 +199,12 @@ namespace ScreenRecorder
                 return;
             }
 
-
             renameWatch = new FileSystemWatcher
             {
                 Path = AppConfig.Instance.AutoRenameDirectory,
                 NotifyFilter = NotifyFilters.FileName,
                 Filter = "*.mp4", // 监控所有文件
-                EnableRaisingEvents = true
+                EnableRaisingEvents = true,
             };
 
             renameWatch.Created += OnFileCreated;
@@ -192,7 +218,6 @@ namespace ScreenRecorder
             SuperRegionSelectorWindow.Instance.Owner = this;
             HotKeySetup.Instance.RegisteHotKey();
         }
-
 
         private void StartColorAnimation()
         {
@@ -228,6 +253,11 @@ namespace ScreenRecorder
             if (Visibility == Visibility.Visible)
             {
                 Hide();
+
+                if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
+                {
+                    RemoveSubtitleWindow.Instance.Close();
+                }
                 if (RenameWindow.Instance != null && RenameWindow.HasWindow)
                 {
                     RenameWindow.Instance.Close();
@@ -252,15 +282,21 @@ namespace ScreenRecorder
                 Activate();
             }
         }
+
         private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
         {
             Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
             e.Handled = true;
         }
+
         void CloseButton_Click(object Sender, RoutedEventArgs Args) => CloseApp();
 
         public void CloseApp()
         {
+            if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
+            {
+                RemoveSubtitleWindow.Instance.Close();
+            }
             if (RenameWindow.Instance != null && RenameWindow.HasWindow)
             {
                 RenameWindow.Instance.Close();
@@ -286,16 +322,30 @@ namespace ScreenRecorder
             TextBlock tb = Sender as TextBlock;
             string path = tb.ToolTip as string;
             bool pressAlt = Keyboard.IsKeyDown(Key.LeftAlt) || Keyboard.IsKeyDown(Key.RightAlt);
+            bool pressCtrl = Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl);
+            bool pressShift =
+                Keyboard.IsKeyDown(Key.LeftShift) || Keyboard.IsKeyDown(Key.RightShift);
             if (!File.Exists(path))
             {
-                AppManager.Instance._notificationManager.Show(pressAlt? "文件已被删除,无法重命名" : "文件已被删除,无法播放\n" + path);
+                AppManager.Instance._notificationManager.Show(
+                    pressAlt ? "文件已被删除,无法重命名" : "文件已被删除,无法播放\n" + path
+                );
                 AppConfig.Instance.Recents.Remove(path);
                 AppConfig.Instance.Save();
                 return;
             }
             if (pressAlt)
             {
+                //RemoveSubtitleWindow.ShowInstance(path);
                 RenameWindow.ShowInstance(path);
+            }
+            else if (pressCtrl)
+            {
+                AppCommands.Instance.RemoveBackgroundSoundCommand.ExecuteIfCan(path);
+            }
+            else if (pressShift)
+            {
+                AppCommands.Instance.RemoveSubtitleCommand.ExecuteIfCan(path);
             }
             else
             {
@@ -307,10 +357,12 @@ namespace ScreenRecorder
         {
             AppCommands.Instance.OpenFolderInWindowExplorerCommand.ExecuteIfCan();
         }
+
         void SelectAutoRenameTargetFolder(object Sender, MouseButtonEventArgs E)
         {
             AppCommands.Instance.OpenFolderAutoRenameCommand.ExecuteIfCan();
         }
+
         void MenuExit_Click(object Sender, RoutedEventArgs Args) => CloseApp();
     }
 }

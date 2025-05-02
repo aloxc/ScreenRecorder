@@ -993,11 +993,25 @@
                                                 DockPanel.Dock="Right"
                                                 ToolTip="清除不存在的录制列表" />
                                         </DockPanel>
-                                        <Label
-                                            Height="25"
-                                            Margin="0,3,0,0"
-                                            Content="按住Alt键点击可以重命名该视频"
-                                            Foreground="Red" />
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="25" />
+                                                <RowDefinition Height="25" />
+                                            </Grid.RowDefinitions>
+                                            <Label
+                                                Grid.Row="0"
+                                                Margin="0,3,0,0"
+                                                Content="按住Alt键点击可以重命名该视频 按住Ctrl键点击可以删除背景音乐"
+                                                FontSize="10"
+                                                Foreground="Red" />
+                                            <Label
+                                                Grid.Row="1"
+                                                Margin="0,3,0,0"
+                                                Content="按住Shift键点击可以删除字幕和背景音乐"
+                                                FontSize="10"
+                                                Foreground="Red" />
+                                        </Grid>
+
                                     </DockPanel>
                                     <ScrollViewer Margin="0,0,0,0" VerticalScrollBarVisibility="Auto">
                                         <ItemsControl Margin="0,0,0,0" ItemsSource="{Binding Source={x:Static local:AppConfig.Instance}, Path=Recents, Mode=OneWay}">

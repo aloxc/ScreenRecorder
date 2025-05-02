@@ -15,6 +15,7 @@ using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
+using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
 using SharpDX.DXGI;
 using mb = System.Windows.Media.Brush;
@@ -77,6 +78,7 @@ namespace ScreenRecorder
         private ICommand _deleteNotExistsRecentsCommand;
         private ICommand _deleteRecentCommand;
         private ICommand _removeBackgroundSoundCommand;
+        private ICommand _removeSubtitleCommand;
         private ICommand _removeAllBackgroundSoundCommand;
         private ICommand _openFolderAutoRenameCommand;
 
@@ -167,6 +169,116 @@ namespace ScreenRecorder
                 _removeBackgroundSoundCommand = new RelayCommand<object>(o =>
                 {
                     RemoveBackgroundSound(o as string);
+                })
+            );
+
+        private void RemoveSubtitle(string vpath = null)
+        {
+            string curPath = System.Environment.CurrentDirectory;
+            var uvr5Path = Path.Combine(curPath, "uvr5.py");
+            new Thread(() =>
+            {
+                if (vpath == null)
+                {
+                    vpath = AppManager.Instance.FileName;
+                }
+
+                var MainBackground = AppManager.Instance.MainBackground;
+                var WindowBackground = AppManager.Instance.WindowBackground;
+                var BorderBrush = AppManager.Instance.BorderBrush;
+                AppManager.Instance.MainBackground = OrangeBrush;
+                AppManager.Instance.WindowBackground = OrangeBrush;
+                AppManager.Instance.BorderBrush = OrangeBrush;
+
+                string pythonScriptPath =
+                    "D:\\greensoft\\vsr\\resources\\backend\\main1.py  --remove_file \""
+                    + vpath
+                    + "\"";
+                string PythonExePath = @"d:\greensoft\vsr\Python\python.exe"; //Python 解释器路径
+                ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
+                {
+                    RedirectStandardOutput = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                };
+                using (Process process = new Process())
+                {
+                    process.StartInfo = startInfo;
+                    process.Start();
+                    //读取 Python 脚本的输出
+                    string output = process.StandardOutput.ReadToEnd();
+                    process.WaitForExit();
+                    Console.WriteLine($"Output from Python script: {output}");
+                    string ax = "去字幕处理完成";
+                    if (output.Contains(ax))
+                    {
+                       pythonScriptPath =
+                        "uvr5.py  -model_path uvr5_weights/HP5_only_main_vocal.pth -model_params 4band_v2 -device cuda -audio_path \""
+                        + vpath
+                        + "\"";
+                        PythonExePath = @"python.exe"; //Python 解释器路径
+                        ProcessStartInfo startInfo1 = new ProcessStartInfo(PythonExePath, pythonScriptPath)
+                        {
+                            RedirectStandardOutput = true,
+                            UseShellExecute = false,
+                            CreateNoWindow = true,
+                        };
+                        using (Process process1 = new Process())
+                        {
+                            process1.StartInfo = startInfo;
+                            process1.Start();
+                            //读取 Python 脚本的输出
+                            string output1 = process.StandardOutput.ReadToEnd();
+                            process1.WaitForExit();
+                            Console.WriteLine($"Output from Python script: {output1}");
+                            ax = "程序执行耗时：";
+                            if (output1.Contains(ax))
+                            {
+                                var content = new NotificationContent
+                                {
+                                    Title = "背景音乐和字幕已删除",
+                                    Message =
+                                        "耗时："
+                                        + output.Substring(output.IndexOf(ax) + ax.Length)
+                                        + "视频路径为\n"
+                                        + vpath,
+                                    Type = NotificationType.Success,
+                                };
+                                AppManager.Instance._notificationManager.Show(
+                                    content,
+                                    onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
+                                );
+                            }
+                            else if (output.Contains("Error"))
+                            {
+                                AppManager.Instance._notificationManager.Show(
+                                    "删除背景音乐和字幕异常：\n" + output
+                                );
+                                return;
+                            }
+                        }
+                       
+                    }
+                    else if (output.Contains("Error"))
+                    {
+                        AppManager.Instance._notificationManager.Show(
+                            "删除背景音乐和字幕异常：\n" + output
+                        );
+                        return;
+                    }
+                }
+                AppManager.Instance.MainBackground = MainBackground;
+                AppManager.Instance.WindowBackground = WindowBackground;
+                AppManager.Instance.BorderBrush = BorderBrush;
+            }).Start();
+        }
+
+        public ICommand RemoveSubtitleCommand =>
+            _removeSubtitleCommand
+            ?? (
+                _removeSubtitleCommand = new RelayCommand<object>(o =>
+                {
+                    RemoveSubtitle(o as string);
                 })
             );
         public ICommand DeleteRecentCommand =>
@@ -563,7 +675,8 @@ namespace ScreenRecorder
                         else
                         {
                             if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
-                                System.Windows.MessageBox.Show("未设置保存路径",
+                                System.Windows.MessageBox.Show(
+                                    "未设置保存路径",
                                     "请设置一个保存目录",
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Error
@@ -656,6 +769,10 @@ namespace ScreenRecorder
             ?? (
                 _windowExpandCommand = new RelayCommand<object>(param =>
                 {
+                    if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
+                    {
+                        RemoveSubtitleWindow.Instance.Close();
+                    }
                     if (RenameWindow.Instance != null && RenameWindow.HasWindow)
                     {
                         RenameWindow.Instance.Close();

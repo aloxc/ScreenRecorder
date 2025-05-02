@@ -212,6 +212,7 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -256,6 +257,11 @@
     <Compile Include="Notifications\CustomTemplateSelector.cs" />
     <Compile Include="Notifications\SaveNotificationContent.cs" />
     <Compile Include="ProjectInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Regionor\Dpi.cs" />
     <Compile Include="Regionor\RegionSelectionMode.cs" />
     <Compile Include="Regionor\RegionSelectionResult.cs" />
@@ -269,9 +275,6 @@
       <DependentUpon>SuperRegionSelectorWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Regionor\WindowRegion.cs" />
-    <Compile Include="RemoveSubtitle\RemoveSubtitleWindow.xaml.cs">
-      <DependentUpon>RemoveSubtitleWindow.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Rename\RenameWindow.xaml.cs">
       <DependentUpon>RenameWindow.xaml</DependentUpon>
     </Compile>
@@ -312,10 +315,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="RemoveSubtitle\RemoveSubtitleWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Rename\RenameWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -337,6 +336,7 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="..\README.md">
       <Link>README.md</Link>
@@ -459,9 +459,9 @@
     <None Include="requirements.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <Resource Include="test.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
+    <None Include="test.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <Content Include="uvr5.py">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
