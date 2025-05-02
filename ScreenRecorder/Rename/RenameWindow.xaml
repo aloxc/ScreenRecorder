@@ -6,7 +6,6 @@
     xmlns:capturax="clr-namespace:ScreenRecorder"
     xmlns:local="clr-namespace:ScreenRecorder"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI"
-    xmlns:properties="clr-namespace:ScreenRecorder.Properties"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     Title="重命名"
     Width="420"
@@ -69,7 +68,7 @@
                 Content="{StaticResource Icon_Close}"
                 RenderTransformOrigin="0.5,0.5"
                 Style="{StaticResource IconButtonStyle}"
-                ToolTip="{x:Static properties:Resources.Exit}" />
+                ToolTip="关闭" />
             <!--  结束关闭按钮  -->
         </DockPanel>
     </DockPanel>

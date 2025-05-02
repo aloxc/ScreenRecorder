@@ -11,8 +11,8 @@
         public const string PrimaryCaptureTargetDeviceName = "primary_display";
         public const string ByUserChoiceTargetDeviceName = "user_region";
 
-        public static readonly CaptureTarget PrimaryDisplay = new CaptureTarget(PrimaryCaptureTargetDeviceName, ScreenRecorder.Properties.Resources.PrimaryDisplay);
-        public static readonly CaptureTarget ByUserChoiceCaptureTarget = new CaptureTarget(ByUserChoiceTargetDeviceName, ScreenRecorder.Properties.Resources.CaptureRegionByUserSelection);
+        public static readonly CaptureTarget PrimaryDisplay = new CaptureTarget(PrimaryCaptureTargetDeviceName, "主显示器");
+        public static readonly CaptureTarget ByUserChoiceCaptureTarget = new CaptureTarget(ByUserChoiceTargetDeviceName, "框选区域");
 
         public string DeviceName { get; }
         public string Description { get; }

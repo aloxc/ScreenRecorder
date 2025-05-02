@@ -94,7 +94,7 @@ namespace ScreenRecorder.DirectX
         {
             get
             {
-                return $"{AdapterDescription}: {Width}x{Height} @ {Left},{Top}{(IsPrimary ? $" ({ScreenRecorder.Properties.Resources.PrimaryDisplay})" : "")}";
+                return $"{AdapterDescription}: {Width}x{Height} @ {Left},{Top}{(IsPrimary ? $" (主显示器)" : "")}";
             }
         }
     }

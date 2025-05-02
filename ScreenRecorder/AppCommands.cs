@@ -344,7 +344,7 @@ namespace ScreenRecorder
                 if (region.Width < 100 || region.Height < 100)
                 {
                     System.Windows.MessageBox.Show(
-                        ScreenRecorder.Properties.Resources.RegionSizeError,
+                        "最小录屏区域100*100像素",
                         AppConstants.AppName,
                         MessageBoxButton.OK,
                         MessageBoxImage.Error
@@ -469,7 +469,7 @@ namespace ScreenRecorder
                             catch (Exception ex)
                             {
                                 System.Windows.MessageBox.Show(
-                                    Properties.Resources.FailedToStartRecording,
+                                    "录屏失败",
                                     AppConstants.AppName,
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Error
@@ -537,7 +537,7 @@ namespace ScreenRecorder
                 _selectRecordDirectory = new RelayCommand<object>(o =>
                 {
                     var folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
-                    folderBrowserDialog.Description = Properties.Resources.SetsTheRecordingPath;
+                    folderBrowserDialog.Description = "设置保存路径";
                     folderBrowserDialog.SelectedPath = AppConfig.Instance.RecordDirectory;
                     if (folderBrowserDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                     {
@@ -563,16 +563,15 @@ namespace ScreenRecorder
                         else
                         {
                             if (string.IsNullOrWhiteSpace(AppConfig.Instance.RecordDirectory))
-                                System.Windows.MessageBox.Show(
-                                    Properties.Resources.TheRecordingPathIsNotSet,
-                                    Properties.Resources.OpenEncodingFolderInFileExplorer,
+                                System.Windows.MessageBox.Show("未设置保存路径",
+                                    "请设置一个保存目录",
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Error
                                 );
                             else
                                 System.Windows.MessageBox.Show(
-                                    Properties.Resources.RecordingPathDoesNotExist,
-                                    Properties.Resources.OpenEncodingFolderInFileExplorer,
+                                    "保存目录不存在",
+                                    "请设置一个保存目录",
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Error
                                 );

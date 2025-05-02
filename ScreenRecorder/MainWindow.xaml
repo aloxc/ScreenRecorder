@@ -7,7 +7,6 @@
     xmlns:local="clr-namespace:ScreenRecorder"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mediaEncoder="clr-namespace:MediaEncoder;assembly=MediaEncoder"
-    xmlns:properties="clr-namespace:ScreenRecorder.Properties"
     xmlns:sc="clr-namespace:ScreenRecorder.Shortcut"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:tb="http://www.hardcodet.net/taskbar"
@@ -343,7 +342,7 @@
                             <Button Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=StartScreenRecordCommand}">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource RecordButtonBaseStyle}" TargetType="{x:Type Button}">
-                                        <Setter Property="ToolTip" Value="{x:Static properties:Resources.StartRecording}" />
+                                        <Setter Property="ToolTip" Value="点击录屏(F3)" />
                                         <Setter Property="Content">
                                             <Setter.Value>
                                                 <Grid Width="18" Height="18">
@@ -361,7 +360,7 @@
                                         </Setter>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding Source={x:Static local:AppManager.Instance}, Path=ScreenEncoder.IsStopped, Mode=OneWay}" Value="False">
-                                                <Setter Property="ToolTip" Value="{x:Static properties:Resources.StopRecording}" />
+                                                <Setter Property="ToolTip" Value="停止录屏(F3)" />
                                                 <Setter Property="Content">
                                                     <Setter.Value>
                                                         <Grid Width="18" Height="18">
@@ -393,7 +392,7 @@
                                 </Button.RenderTransform>
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource RecordButtonBaseStyle}" TargetType="{x:Type Button}">
-                                        <Setter Property="ToolTip" Value="{x:Static properties:Resources.StartRecording}" />
+                                        <Setter Property="ToolTip" Value="点击录屏(F3)" />
                                         <Setter Property="Content">
                                             <Setter.Value>
                                                 <Path
@@ -526,7 +525,7 @@
                     Click="CloseButton_Click"
                     Content="{StaticResource Icon_Close}"
                     Style="{StaticResource IconButtonStyle}"
-                    ToolTip="{x:Static properties:Resources.Exit}" />
+                    ToolTip="退出" />
                 <Grid Grid.Row="1" Grid.Column="0">
                     <ToggleButton
                         Name="RecordSetting"
@@ -536,7 +535,7 @@
                         behaviors:ToolTipBehavior.IgnoreToolTipWhenEncoderStarted="True"
                         Content="{StaticResource Icon_Settings}"
                         Style="{StaticResource VoidToggleButtonStyle}"
-                        ToolTip="{x:Static properties:Resources.EncoderSettings}" />
+                        ToolTip="设置" />
                     <Popup
                         behaviors:PopupBehavior.DisplayedOnlyMonitor="True"
                         IsOpen="{Binding Path=IsChecked, ElementName=RecordSetting, Mode=TwoWay}"
@@ -636,42 +635,42 @@
                                                         Grid.Row="0"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderFileFormat}" />
+                                                        Text="视频格式" />
                                                     <TextBlock
                                                         Grid.Row="1"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderVideoCodec}" />
+                                                        Text="视频编码" />
                                                     <TextBlock
                                                         Grid.Row="2"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderVideoBitrate}" />
+                                                        Text="视频码率" />
                                                     <TextBlock
                                                         Grid.Row="3"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderAudioCodec}" />
+                                                        Text="音频编码" />
                                                     <TextBlock
                                                         Grid.Row="4"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderAudioBitrate}" />
+                                                        Text="音频码率" />
                                                     <TextBlock
                                                         Grid.Row="5"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderFrameRate}" />
+                                                        Text="视频帧率" />
                                                     <TextBlock
                                                         Grid.Row="6"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderCaptureDisplay}" />
+                                                        Text="录屏对象" />
                                                     <TextBlock
                                                         Grid.Row="7"
                                                         Grid.Column="0"
                                                         Margin="3"
-                                                        Text="{x:Static properties:Resources.EncoderBaseDirectory}" />
+                                                        Text="保存路径" />
                                                     <TextBlock
                                                         Grid.Row="8"
                                                         Grid.Column="0"
@@ -738,7 +737,7 @@
                                                             VerticalAlignment="Center"
                                                             Foreground="{StaticResource CrimsonBrush}"
                                                             IsHitTestVisible="False"
-                                                            Text="{x:Static properties:Resources.DisplayNotFound}">
+                                                            Text="没有发现设置的录屏对象">
                                                             <TextBlock.Style>
                                                                 <Style TargetType="{x:Type TextBlock}">
                                                                     <Setter Property="Visibility" Value="Hidden" />
@@ -829,14 +828,14 @@
                                                             Margin="5,2,0,5"
                                                             HorizontalAlignment="Right"
                                                             VerticalAlignment="Center"
-                                                            Content="{x:Static properties:Resources.RecordMicrophone}"
+                                                            Content="录屏耳麦音源"
                                                             Foreground="{StaticResource WhiteBrush}"
                                                             IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=RecordMicrophone, Mode=TwoWay}" />
                                                         <CheckBox
                                                             Margin="5,2,0,5"
                                                             HorizontalAlignment="Right"
                                                             VerticalAlignment="Center"
-                                                            Content="{x:Static properties:Resources.CaptureCursor}"
+                                                            Content="录制指针"
                                                             Foreground="{StaticResource WhiteBrush}"
                                                             IsChecked="{Binding Source={x:Static local:AppConfig.Instance}, Path=ScreenCaptureCursorVisible, Mode=TwoWay}" />
                                                     </WrapPanel>
@@ -887,7 +886,7 @@
                                                                 Grid.Column="1"
                                                                 MaxWidth="320"
                                                                 Margin="0,0,5,0"
-                                                                Text="{x:Static properties:Resources.HardwareEncoderNotFoundWarning}"
+                                                                Text="未发现硬件编码器"
                                                                 TextAlignment="Center"
                                                                 TextTrimming="None"
                                                                 TextWrapping="WrapWithOverflow" />
@@ -1222,7 +1221,7 @@
                     Command="{Binding Source={x:Static local:AppCommands.Instance}, Path=WindowExpandCommand}"
                     Content="{StaticResource Icon_Expand}"
                     Style="{StaticResource IconButtonStyle}"
-                    ToolTip="{x:Static properties:Resources.Hide}" />
+                    ToolTip="隐藏窗口(Alt+H)" />
             </Grid>
         </Grid>
     </Border>
