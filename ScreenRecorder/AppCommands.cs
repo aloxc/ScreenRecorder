@@ -15,7 +15,6 @@ using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
-using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
 using SharpDX.DXGI;
 using mb = System.Windows.Media.Brush;
@@ -769,10 +768,6 @@ namespace ScreenRecorder
             ?? (
                 _windowExpandCommand = new RelayCommand<object>(param =>
                 {
-                    if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
-                    {
-                        RemoveSubtitleWindow.Instance.Close();
-                    }
                     if (RenameWindow.Instance != null && RenameWindow.HasWindow)
                     {
                         RenameWindow.Instance.Close();

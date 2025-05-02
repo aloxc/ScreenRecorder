@@ -14,7 +14,6 @@ using System.Windows.Threading;
 using Notifications.Wpf;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Regionor;
-using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
 using ScreenRecorder.Shortcut;
 using SharpDX;
@@ -254,10 +253,6 @@ namespace ScreenRecorder
             {
                 Hide();
 
-                if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
-                {
-                    RemoveSubtitleWindow.Instance.Close();
-                }
                 if (RenameWindow.Instance != null && RenameWindow.HasWindow)
                 {
                     RenameWindow.Instance.Close();
@@ -293,10 +288,6 @@ namespace ScreenRecorder
 
         public void CloseApp()
         {
-            if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
-            {
-                RemoveSubtitleWindow.Instance.Close();
-            }
             if (RenameWindow.Instance != null && RenameWindow.HasWindow)
             {
                 RenameWindow.Instance.Close();
