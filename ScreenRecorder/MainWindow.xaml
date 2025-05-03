@@ -1001,7 +1001,7 @@
                                             Grid.Row="0"
                                             Height="25"
                                             Margin="0,3,0,0"
-                                            Content="点击加按键，Alt:重命名，Ctrl:删除音乐，Shift:删除字幕和音乐"
+                                            Content="点击加按键，Alt:重命名，Ctrl:删除音乐，Shift:删除字幕"
                                             Foreground="Red" />
                                     </DockPanel>
                                     <ScrollViewer Margin="0,0,0,0" VerticalScrollBarVisibility="Auto">
