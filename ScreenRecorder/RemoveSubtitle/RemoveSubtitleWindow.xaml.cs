@@ -20,6 +20,8 @@ using System.Windows.Shapes;
 using Path = System.IO.Path;
 using System.Security.Cryptography;
 using System.Reflection;
+using System.Windows.Documents;
+using System.Collections.Generic;
 namespace ScreenRecorder.RemoveSubtitle
 {
     /// <summary>
@@ -32,6 +34,7 @@ namespace ScreenRecorder.RemoveSubtitle
         public static bool HasWindow = false;
         private string videoPath;
         private int frameCount = 0;
+        private float scale = 1;
 
         public RemoveSubtitleWindow()
         {
@@ -52,15 +55,15 @@ namespace ScreenRecorder.RemoveSubtitle
             int maxWidth = 1280;
             int w = image.Width;
             int h = image.Height;
-            float scale = (float)maxWidth / (float)w;
+            scale = (float)maxWidth / (float)w;
             w = maxWidth;
             h = (int)(h * scale);
             var scaleImage = ScaleImage(image, w, h);
             picBox.Image = scaleImage;
             picBox.Height = h;
             picBox.Width = w;
-            this.Width = picBox.Width;
-            this.Height = picBox.Height;
+            this.Width = w;
+            this.Height = h + 30;
             picBox.Focus();
         }
 
@@ -149,10 +152,31 @@ namespace ScreenRecorder.RemoveSubtitle
             {
                 System.Windows.MessageBox.Show("未选择字幕区域！");
             }
-            else { }
+            else {
+                List<object> infos = new List<object> { this.videoPath ,this.maskX,this.maskY,this.maskWidth,this.maskHeight};
+                AppCommands.Instance.RemoveSubtitleCommand.ExecuteIfCan(infos);
+                Close();
+            }
         }
 
-        void OpenVideo_Click(object Sender, RoutedEventArgs Args) { }
+        void OpenVideo_Click(object Sender, RoutedEventArgs Args) {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            string filter = "视频文件(*.mp4)|*.mp4";
+            openFileDialog.Filter = filter;
+            openFileDialog.RestoreDirectory = true;
+            openFileDialog.FilterIndex = 1;
+            if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                this.videoPath = openFileDialog.FileName;
+                this.GetVideoFrameCount();
+                this.ResetPicbox_Click(null, null);
+            }
+            else
+            {
+                return;
+            }
+
+        }
 
         void CloseButton_Click(object Sender, RoutedEventArgs Args)
         {
@@ -219,9 +243,11 @@ namespace ScreenRecorder.RemoveSubtitle
         {
             HasWindow = true;
             Instance.ShowAndFocus();
-            Instance.videoPath = path;
-            Instance.GetVideoFrameCount();
-            Instance.ResetPicbox_Click(null,null);
+            if (path != null) { 
+                Instance.videoPath = path;
+                Instance.GetVideoFrameCount();
+                Instance.ResetPicbox_Click(null,null);
+            }
         }
 
         //需要做水印处理的x
@@ -257,7 +283,10 @@ namespace ScreenRecorder.RemoveSubtitle
                 e.Graphics.DrawRectangle(pen, maskX, maskY, maskWidth, maskHeight);
                 draw = true;
                 blnDraw = true;
-
+                maskX = (int)(maskX / this.scale);
+                maskY = (int)(maskY / this.scale);
+                maskWidth = (int)(maskWidth / this.scale);
+                maskHeight = (int)(maskHeight / this.scale);
                 Console.WriteLine(
                     "画完了"
                         + "\tmaskX:"

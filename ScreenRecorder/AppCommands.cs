@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -78,8 +79,20 @@ namespace ScreenRecorder
         private ICommand _deleteRecentCommand;
         private ICommand _removeBackgroundSoundCommand;
         private ICommand _removeSubtitleCommand;
+        private ICommand _OpenRemoveSubtitleCommand;
         private ICommand _removeAllBackgroundSoundCommand;
         private ICommand _openFolderAutoRenameCommand;
+
+
+        public ICommand OpenRemoveSubtitleCommand =>
+            _OpenRemoveSubtitleCommand
+            ?? (
+                _OpenRemoveSubtitleCommand = new RelayCommand<object>(o =>
+                {
+                    RemoveSubtitleWindow.ShowInstance();
+                })
+            );
+
 
         public ICommand RemoveAllBackgroundSoundCommand =>
             _removeAllBackgroundSoundCommand
@@ -171,16 +184,22 @@ namespace ScreenRecorder
                 })
             );
 
-        private void RemoveSubtitle(string vpath = null)
+        private void RemoveSubtitle(object o)
         {
             string curPath = System.Environment.CurrentDirectory;
-            var uvr5Path = Path.Combine(curPath, "uvr5.py");
             new Thread(() =>
             {
+                if (o == null) return;
+                List<object> list = (List<object>)o;
+                string vpath = list[0] as string; 
                 if (vpath == null)
                 {
                     vpath = AppManager.Instance.FileName;
                 }
+                int xmin = (int)list[1];
+                int ymin = (int)list[2];
+                int xmax = (int)list[3] + xmin;
+                int ymax = (int)list[4] + ymin;
 
                 var MainBackground = AppManager.Instance.MainBackground;
                 var WindowBackground = AppManager.Instance.WindowBackground;
@@ -188,11 +207,8 @@ namespace ScreenRecorder
                 AppManager.Instance.MainBackground = OrangeBrush;
                 AppManager.Instance.WindowBackground = OrangeBrush;
                 AppManager.Instance.BorderBrush = OrangeBrush;
-
                 string pythonScriptPath =
-                    "D:\\greensoft\\vsr\\resources\\backend\\main1.py  --remove_file \""
-                    + vpath
-                    + "\"";
+                    $"D:\\greensoft\\vsr\\resources\\backend\\main1.py --xmin {xmin} --xmax {xmax} --ymin {ymin} --ymax {ymax}  --remove_file \"{vpath}\"" ;
                 string PythonExePath = @"d:\greensoft\vsr\Python\python.exe"; //Python 解释器路径
                 ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
                 {
@@ -241,7 +257,7 @@ namespace ScreenRecorder
             ?? (
                 _removeSubtitleCommand = new RelayCommand<object>(o =>
                 {
-                    RemoveSubtitle(o as string);
+                    RemoveSubtitle(o);
                 })
             );
         public ICommand DeleteRecentCommand =>

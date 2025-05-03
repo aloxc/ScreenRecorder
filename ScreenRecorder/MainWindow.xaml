@@ -65,6 +65,7 @@
         Background="{Binding Source={x:Static local:AppManager.Instance}, Path=WindowBackground, Mode=OneWay}"
         BorderBrush="{Binding Source={x:Static local:AppManager.Instance}, Path=BorderBrush, Mode=OneWay}"
         BorderThickness="1">
+
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -966,7 +967,10 @@
                                     </ScrollViewer>
                                 </Grid>
                             </TabItem>
-                            <TabItem Foreground="{StaticResource WhiteBrush}" Header="历史">
+                            <TabItem
+                                Foreground="{StaticResource WhiteBrush}"
+                                Header="历史"
+                                Selector.IsSelected="True">
                                 <DockPanel Margin="10,10,0,0">
                                     <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
                                         <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top">
@@ -1206,7 +1210,7 @@
                                             LineHeight="20"
                                             TextAlignment="Left"
                                             TextWrapping="Wrap">可拖入.mp4文件到窗体中,拖入后会自动去除视频的背景音乐
-                                        </TextBlock>
+                                            </TextBlock>
                                     </Grid>
                                 </Border>
 
@@ -1226,5 +1230,6 @@
                     ToolTip="隐藏窗口(Alt+H)" />
             </Grid>
         </Grid>
+
     </Border>
 </Window>

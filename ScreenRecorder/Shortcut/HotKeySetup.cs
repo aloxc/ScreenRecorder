@@ -194,7 +194,7 @@ namespace ScreenRecorder.Shortcut
                                         Keys.S,
                                         Modifiers.Alt,
                                         true,
-                                        cmd.RemoveSubtitleCommand,
+                                        cmd.OpenRemoveSubtitleCommand,
                                         "Icon_Subtitle"
                                     ),
                                 }
