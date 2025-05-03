@@ -31,7 +31,6 @@ namespace ScreenRecorder.Encoder
         {
             if (base.IsRunning)
                 return;
-
             // to be on the safe side
             Debug.Assert(_screenVideoSource == null);
             Debug.Assert(_loopbackAudioSource == null);

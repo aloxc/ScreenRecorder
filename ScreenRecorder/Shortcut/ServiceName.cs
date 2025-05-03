@@ -41,6 +41,8 @@ namespace ScreenRecorder.Shortcut
         [Description("关闭屏幕录像机")]
         CloseApp,
         [Description("选择区域")]
-        SelectRegion
+        SelectRegion,
+        [Description("删除字幕")]
+        RemoveSubtitle
     }
 }

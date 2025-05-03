@@ -1,0 +1,104 @@
+﻿<Window
+    x:Class="ScreenRecorder.RemoveSubtitle.RemoveSubtitleWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviors="clr-namespace:ScreenRecorder.Behaviors"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ScreenRecorder.RemoveSubtitle"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+    Title="RemoveSubtitleWindow"
+    Width="1300"
+    Height="800"
+    Background="{StaticResource BlackBrush}"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style
+            x:Key="IconButtonStyle"
+            BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+            TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="1000" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Label
+                Grid.Column="0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                behaviors:DragMoveBehavior.IsActivated="True"
+                Content="字幕区域选择器"
+                Foreground="Red" />
+            <Label
+                x:Name="lblFilePath"
+                Grid.Column="1"
+                Grid.ColumnSpan="2"
+                Width="1000"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                behaviors:DragMoveBehavior.IsActivated="True"
+                Content="C:\Users\mcncl\Desktop\新建文件夹\6_2001943.jpg"
+                Foreground="Red" />
+            <DockPanel
+                Grid.Column="2"
+                HorizontalAlignment="Right"
+                behaviors:DragMoveBehavior.IsActivated="True">
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="3"
+                    Click="OpenVideo_Click"
+                    Content="{StaticResource Icon_FolderOpen}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="打开其它文件" />
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="3"
+                    Click="ResetPicbox_Click"
+                    Content="{StaticResource Icon_Reset}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="重新获取缩率图" />
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="3"
+                    Click="OKButton_Click"
+                    Content="{StaticResource Icon_OK}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="确定" />
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="3"
+                    Click="CloseButton_Click"
+                    Content="{StaticResource Icon_Close}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="退出" />
+            </DockPanel>
+        </Grid>
+
+        <WindowsFormsHost Grid.Row="1">
+            <!--  引用wpf中没有的数字显示框  -->
+            <wf:PictureBox
+                x:Name="picBox"
+                MouseDown="picBox_MouseDown"
+                MouseMove="picBox_MouseMove"
+                MouseUp="picBox_MouseUp"
+                Paint="picBox_Paint" />
+        </WindowsFormsHost>
+
+    </Grid>
+</Window>

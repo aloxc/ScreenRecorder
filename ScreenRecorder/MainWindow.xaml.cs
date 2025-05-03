@@ -14,6 +14,7 @@ using System.Windows.Threading;
 using Notifications.Wpf;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Regionor;
+using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
 using ScreenRecorder.Shortcut;
 using SharpDX;
@@ -30,7 +31,17 @@ namespace ScreenRecorder
         public MainWindow()
         {
             InitializeComponent();
-
+            string rootPath = Directory.GetCurrentDirectory();
+            DirectoryInfo root = new DirectoryInfo(rootPath);
+            FileInfo[] files = root.GetFiles();
+            foreach (FileInfo f in files)
+            {
+                string fName = f.Name;
+                if (fName.StartsWith(RemoveSubtitleWindow.imageFileStart))
+                {
+                    File.Delete("./" + fName);
+                }
+            }
             Loaded += MainWindow_Loaded;
 
             Instance = this;
@@ -288,6 +299,10 @@ namespace ScreenRecorder
 
         public void CloseApp()
         {
+            if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
+            {
+                RemoveSubtitleWindow.Instance.Close();
+            }
             if (RenameWindow.Instance != null && RenameWindow.HasWindow)
             {
                 RenameWindow.Instance.Close();
@@ -336,7 +351,8 @@ namespace ScreenRecorder
             }
             else if (pressShift)
             {
-                AppCommands.Instance.RemoveSubtitleCommand.ExecuteIfCan(path);
+                RemoveSubtitleWindow.ShowInstance(path);
+                //AppCommands.Instance.RemoveSubtitleCommand.ExecuteIfCan(path);
             }
             else
             {

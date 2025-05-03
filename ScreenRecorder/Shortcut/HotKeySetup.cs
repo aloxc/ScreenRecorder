@@ -189,6 +189,14 @@ namespace ScreenRecorder.Shortcut
                                         cmd.WindowCloseCommand,
                                         "Icon_Close"
                                     ),
+                                    new HotkeyModel(
+                                        ServiceName.RemoveSubtitle,
+                                        Keys.S,
+                                        Modifiers.Alt,
+                                        true,
+                                        cmd.RemoveSubtitleCommand,
+                                        "Icon_Subtitle"
+                                    ),
                                 }
                             );
                         }

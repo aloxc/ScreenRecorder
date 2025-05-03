@@ -15,6 +15,7 @@ using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
 using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
+using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
 using SharpDX.DXGI;
 using mb = System.Windows.Media.Brush;
@@ -28,7 +29,6 @@ namespace ScreenRecorder
         private static readonly object SyncRoot = new object();
         private static mb RedBrush = mbs.Red;
         private static mb DarkGrayBrush = mbs.DarkGray;
-        private static readonly string FfmpegPath = "ffmpeg";
         private static SolidColorBrush OrangeBrush = new SolidColorBrush(Colors.Orange);
         public static AppCommands Instance
         {
@@ -211,58 +211,22 @@ namespace ScreenRecorder
                     string ax = "去字幕处理完成";
                     if (output.Contains(ax))
                     {
-                       pythonScriptPath =
-                        "uvr5.py  -model_path uvr5_weights/HP5_only_main_vocal.pth -model_params 4band_v2 -device cuda -audio_path \""
-                        + vpath
-                        + "\"";
-                        PythonExePath = @"python.exe"; //Python 解释器路径
-                        ProcessStartInfo startInfo1 = new ProcessStartInfo(PythonExePath, pythonScriptPath)
+                        var content = new NotificationContent
                         {
-                            RedirectStandardOutput = true,
-                            UseShellExecute = false,
-                            CreateNoWindow = true,
+                            Title = "字幕已删除",
+                            Message =
+                                "视频路径为\n"
+                                + vpath,
+                            Type = NotificationType.Success,
                         };
-                        using (Process process1 = new Process())
-                        {
-                            process1.StartInfo = startInfo;
-                            process1.Start();
-                            //读取 Python 脚本的输出
-                            string output1 = process.StandardOutput.ReadToEnd();
-                            process1.WaitForExit();
-                            Console.WriteLine($"Output from Python script: {output1}");
-                            ax = "程序执行耗时：";
-                            if (output1.Contains(ax))
-                            {
-                                var content = new NotificationContent
-                                {
-                                    Title = "背景音乐和字幕已删除",
-                                    Message =
-                                        "耗时："
-                                        + output.Substring(output.IndexOf(ax) + ax.Length)
-                                        + "视频路径为\n"
-                                        + vpath,
-                                    Type = NotificationType.Success,
-                                };
-                                AppManager.Instance._notificationManager.Show(
-                                    content,
-                                    onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
-                                );
-                            }
-                            else if (output.Contains("Error"))
-                            {
-                                AppManager.Instance._notificationManager.Show(
-                                    "删除背景音乐和字幕异常：\n" + output
-                                );
-                                return;
-                            }
-                        }
-                       
+                        AppManager.Instance._notificationManager.Show(
+                            content,
+                            onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
+                        );
                     }
                     else if (output.Contains("Error"))
                     {
-                        AppManager.Instance._notificationManager.Show(
-                            "删除背景音乐和字幕异常：\n" + output
-                        );
+                        AppManager.Instance._notificationManager.Show("删除字幕异常：\n" + output);
                         return;
                     }
                 }
@@ -768,6 +732,10 @@ namespace ScreenRecorder
             ?? (
                 _windowExpandCommand = new RelayCommand<object>(param =>
                 {
+                    if (RemoveSubtitleWindow.Instance != null && RemoveSubtitleWindow.HasWindow)
+                    {
+                        RemoveSubtitleWindow.Instance.Close();
+                    }
                     if (RenameWindow.Instance != null && RenameWindow.HasWindow)
                     {
                         RenameWindow.Instance.Close();
