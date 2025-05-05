@@ -54,7 +54,7 @@ namespace ScreenRecorder.LogView {
         /// <summary>
         /// Allows to customize date and time format. Default value is "hh:mm:ss".
         /// </summary>
-        public string TimeStampFormat { get; set; } = "hh:mm:ss";
+        public string TimeStampFormat { get; set; } = "mm:ss";
     #endregion
 
 

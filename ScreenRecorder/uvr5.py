@@ -188,7 +188,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     start_time = time.time()
     try:
-        print("开始分离音频")
+        print("分离音频",flush=True)
         separator = AudioSeparator(
             model_path=args.model_path,
             device=args.device,
@@ -196,24 +196,21 @@ if __name__ == "__main__":
             agg=args.agg,
             model_params=args.model_params
         )
-        print("开始分离人声")
+        print("分离人声",flush=True)
         separator.separate(
             args.audio_path,
             args.model_params,
             args.format
         )
-        print("结束分离人声")
-        print("开始删除原音频轨道")
+        print("删除原音频轨道",flush=True)
         separator.removeOldSound(args.audio_path)
-        print("结束删除原音频轨道")
-        print("开始合并新音频轨道")
+        print("合并新音频轨道",flush=True)
         separator.margeAudioAndVideo(args.audio_path)
-        print("结束合并新音频轨道")
         end_time = time.time()
         elapsed_time = end_time - start_time  # 计算程序执行的总时间
         elapsed_time = "{:.1f}".format(elapsed_time)
-        print(f"程序执行耗时：{elapsed_time}秒")
+        print(f"耗时：{elapsed_time}秒",flush=True)
     except Exception as e:
-        print("Error")
+        print("Error",flush=True)
         print(e)
         exit

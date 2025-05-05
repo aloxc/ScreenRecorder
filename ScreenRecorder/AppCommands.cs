@@ -115,7 +115,8 @@ namespace ScreenRecorder
                 {
                     vpath = AppManager.Instance.FileName;
                 }
-
+                tempFilePath = vpath;
+                tempTitle = "背景音乐已删除";
                 var MainBackground = AppManager.Instance.MainBackground;
                 var WindowBackground = AppManager.Instance.WindowBackground;
                 var BorderBrush = AppManager.Instance.BorderBrush;
@@ -133,41 +134,30 @@ namespace ScreenRecorder
                     RedirectStandardOutput = true,
                     UseShellExecute = false,
                     CreateNoWindow = true,
+                    RedirectStandardError = true,
                 };
                 using (Process process = new Process())
                 {
+                    process.EnableRaisingEvents = true;
                     process.StartInfo = startInfo;
+                    process.Exited += new EventHandler(p_Exited);
+                    process.OutputDataReceived += new DataReceivedEventHandler(
+                        p_OutputDataReceived
+                    );
+                    process.ErrorDataReceived += new DataReceivedEventHandler(p_ErrorDataReceived);
+
                     process.Start();
-                    //读取 Python 脚本的输出
-                    string output = process.StandardOutput.ReadToEnd();
-                    process.WaitForExit();
-                    Console.WriteLine($"Output from Python script: {output}");
-                    string ax = "程序执行耗时：";
-                    if (output.Contains(ax))
+                    //开始异步读取输出
+                    process.BeginOutputReadLine();
+                    process.BeginErrorReadLine();
+                    System.Windows.Application.Current.Dispatcher.Invoke(() =>
                     {
-                        var content = new NotificationContent
-                        {
-                            Title = "背景音乐已删除",
-                            Message =
-                                "耗时："
-                                + output.Substring(output.IndexOf(ax) + ax.Length)
-                                + "视频路径为\n"
-                                + vpath,
-                            Type = NotificationType.Success,
-                        };
-                        AppManager.Instance._notificationManager.Show(
-                            content,
-                            onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
-                        );
-                    }
-                    else if (output.Contains("Error"))
-                    {
-                        AppManager.Instance._notificationManager.Show(
-                            "删除背景音乐异常：\n" + output
-                        );
-                        return;
-                    }
+                        MainWindow.Instance.ActionAreaGrid.Visibility = Visibility.Hidden;
+                        MainWindow.Instance.RegionAreaGrid.Visibility = Visibility.Hidden;
+                        MainWindow.Instance.LogAreaGrid.Visibility = Visibility.Visible;
+                    });
                 }
+                
                 AppManager.Instance.MainBackground = MainBackground;
                 AppManager.Instance.WindowBackground = WindowBackground;
                 AppManager.Instance.BorderBrush = BorderBrush;
@@ -197,6 +187,7 @@ namespace ScreenRecorder
                     vpath = AppManager.Instance.FileName;
                 }
                 tempFilePath = vpath;
+                tempTitle = "字幕已删除";
                 int xmin = (int)list[1];
                 int ymin = (int)list[2];
                 int xmax = (int)list[3] + xmin;
@@ -238,31 +229,6 @@ namespace ScreenRecorder
                         MainWindow.Instance.RegionAreaGrid.Visibility = Visibility.Hidden;
                         MainWindow.Instance.LogAreaGrid.Visibility = Visibility.Visible;
                     });
-                    ////读取 Python 脚本的输出
-                    //string output = process.StandardOutput.ReadToEnd();
-                    //process.WaitForExit();
-                    //Console.WriteLine($"Output from Python script: {output}");
-                    //string ax = "去字幕处理完成";
-                    //if (output.Contains(ax))
-                    //{
-                    //    var content = new NotificationContent
-                    //    {
-                    //        Title = "字幕已删除",
-                    //        Message =
-                    //            "视频路径为\n"
-                    //            + vpath,
-                    //        Type = NotificationType.Success,
-                    //    };
-                    //    AppManager.Instance._notificationManager.Show(
-                    //        content,
-                    //        onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
-                    //    );
-                    //}
-                    //else if (output.Contains("Error"))
-                    //{
-                    //    AppManager.Instance._notificationManager.Show("删除字幕异常：\n" + output);
-                    //    return;
-                    //}
                 }
                 AppManager.Instance.MainBackground = MainBackground;
                 AppManager.Instance.WindowBackground = WindowBackground;
@@ -270,6 +236,7 @@ namespace ScreenRecorder
             }).Start();
         }
         private string tempFilePath = null;
+        private string tempTitle = "";
         private void p_ErrorDataReceived(object sender, DataReceivedEventArgs e)
         {
             //Console.WriteLine("Error" + e.Data + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"));
@@ -291,7 +258,7 @@ namespace ScreenRecorder
                         MainWindow.Instance.LogAreaGrid.Visibility = Visibility.Hidden;
                         var content = new NotificationContent
                         {
-                            Title = "字幕已删除",
+                            Title = tempTitle,
                             Message =
                                 "视频路径为\n"
                                 + tempFilePath,
