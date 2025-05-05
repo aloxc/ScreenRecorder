@@ -13,6 +13,7 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using Notifications.Wpf;
 using ScreenRecorder.Extension;
+using ScreenRecorder.LogView;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
@@ -240,11 +241,12 @@ namespace ScreenRecorder
             changeIconTimer.Tick += (s, e) =>
             {
                 AppTaskbarIcon.IconSource = CreateColoredIcon(iconBrush.Color);
+                //LogViewerUI.WriteLine("新内容",StringStyleEnum.errorText);
             };
 
             changeIconTimer.Start();
         }
-
+        
         private ImageSource CreateColoredIcon(System.Windows.Media.Color color)
         {
             var drawing = new GeometryDrawing(

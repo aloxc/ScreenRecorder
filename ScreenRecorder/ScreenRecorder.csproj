@@ -274,6 +274,8 @@
     <Compile Include="Encoder\EncoderVideoCodec.cs" />
     <Compile Include="Encoder\ScreenEncoder.cs" />
     <Compile Include="Extensions\Extensions.cs" />
+    <Compile Include="LogView\LogViewer.cs" />
+    <Compile Include="LogView\StyledString.cs" />
     <Compile Include="Notifications\CustomTemplateSelector.cs" />
     <Compile Include="Notifications\SaveNotificationContent.cs" />
     <Compile Include="ProjectInfo.cs" />

@@ -5,6 +5,7 @@
     xmlns:behaviors="clr-namespace:ScreenRecorder.Behaviors"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:ScreenRecorder"
+    xmlns:logv="clr-namespace:ScreenRecorder.LogView"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mediaEncoder="clr-namespace:MediaEncoder;assembly=MediaEncoder"
     xmlns:sc="clr-namespace:ScreenRecorder.Shortcut"
@@ -225,14 +226,16 @@
                 CornerRadius="2">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="195" />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <Grid Grid.Row="0" Grid.Column="0">
+                    <Grid
+                        x:Name="RegionAreaGrid"
+                        Grid.Row="0"
+                        Grid.Column="0">
                         <StackPanel
                             Grid.Row="0"
                             Grid.Column="0"
@@ -325,7 +328,10 @@
                             </StackPanel>
                         </StackPanel>
                     </Grid>
-                    <Grid Grid.Row="1" Grid.Column="0">
+                    <Grid
+                        x:Name="ActionAreaGrid"
+                        Grid.Row="1"
+                        Grid.Column="0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -507,6 +513,19 @@
                                     TextOptions.TextFormattingMode="Display" />
                             </Grid>
                         </Border>
+                    </Grid>
+                    <Grid
+                        x:Name="LogAreaGrid"
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        Visibility="Hidden">
+                        <logv:LogViewer
+                            x:Name="LogViewerUI"
+                            Width="195"
+                            Height="60"
+                            Background="{Binding Source={x:Static local:AppManager.Instance}, Path=MainBackground, Mode=OneWay}"
+                            BorderBrush="{Binding Source={x:Static local:AppManager.Instance}, Path=BorderBrush, Mode=OneWay}" />
                     </Grid>
                 </Grid>
             </Border>

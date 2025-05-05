@@ -14,6 +14,7 @@ using Microsoft.VisualBasic.FileIO;
 using Notifications.Wpf;
 using ScreenRecorder.Encoder;
 using ScreenRecorder.Extension;
+using ScreenRecorder.LogView;
 using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.RemoveSubtitle;
@@ -83,7 +84,6 @@ namespace ScreenRecorder
         private ICommand _removeAllBackgroundSoundCommand;
         private ICommand _openFolderAutoRenameCommand;
 
-
         public ICommand OpenRemoveSubtitleCommand =>
             _OpenRemoveSubtitleCommand
             ?? (
@@ -92,7 +92,6 @@ namespace ScreenRecorder
                     RemoveSubtitleWindow.ShowInstance();
                 })
             );
-
 
         public ICommand RemoveAllBackgroundSoundCommand =>
             _removeAllBackgroundSoundCommand
@@ -189,13 +188,15 @@ namespace ScreenRecorder
             string curPath = System.Environment.CurrentDirectory;
             new Thread(() =>
             {
-                if (o == null) return;
+                if (o == null)
+                    return;
                 List<object> list = (List<object>)o;
-                string vpath = list[0] as string; 
+                string vpath = list[0] as string;
                 if (vpath == null)
                 {
                     vpath = AppManager.Instance.FileName;
                 }
+                tempFilePath = vpath;
                 int xmin = (int)list[1];
                 int ymin = (int)list[2];
                 int xmax = (int)list[3] + xmin;
@@ -208,48 +209,114 @@ namespace ScreenRecorder
                 AppManager.Instance.WindowBackground = OrangeBrush;
                 AppManager.Instance.BorderBrush = OrangeBrush;
                 string pythonScriptPath =
-                    $"D:\\greensoft\\vsr\\resources\\backend\\main1.py --xmin {xmin} --xmax {xmax} --ymin {ymin} --ymax {ymax}  --remove_file \"{vpath}\"" ;
+                    $"D:\\greensoft\\vsr\\resources\\backend\\main1.py --xmin {xmin} --xmax {xmax} --ymin {ymin} --ymax {ymax}  --remove_file \"{vpath}\"";
                 string PythonExePath = @"d:\greensoft\vsr\Python\python.exe"; //Python 解释器路径
                 ProcessStartInfo startInfo = new ProcessStartInfo(PythonExePath, pythonScriptPath)
                 {
                     RedirectStandardOutput = true,
                     UseShellExecute = false,
                     CreateNoWindow = true,
+                    RedirectStandardError = true,
                 };
                 using (Process process = new Process())
                 {
+                    process.EnableRaisingEvents = true;
                     process.StartInfo = startInfo;
+                    process.Exited += new EventHandler(p_Exited);
+                    process.OutputDataReceived += new DataReceivedEventHandler(
+                        p_OutputDataReceived
+                    );
+                    process.ErrorDataReceived += new DataReceivedEventHandler(p_ErrorDataReceived);
+
                     process.Start();
-                    //读取 Python 脚本的输出
-                    string output = process.StandardOutput.ReadToEnd();
-                    process.WaitForExit();
-                    Console.WriteLine($"Output from Python script: {output}");
-                    string ax = "去字幕处理完成";
-                    if (output.Contains(ax))
+                    //开始异步读取输出
+                    process.BeginOutputReadLine();
+                    process.BeginErrorReadLine();
+                    System.Windows.Application.Current.Dispatcher.Invoke(() =>
                     {
-                        var content = new NotificationContent
-                        {
-                            Title = "字幕已删除",
-                            Message =
-                                "视频路径为\n"
-                                + vpath,
-                            Type = NotificationType.Success,
-                        };
-                        AppManager.Instance._notificationManager.Show(
-                            content,
-                            onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
-                        );
-                    }
-                    else if (output.Contains("Error"))
-                    {
-                        AppManager.Instance._notificationManager.Show("删除字幕异常：\n" + output);
-                        return;
-                    }
+                        MainWindow.Instance.ActionAreaGrid.Visibility = Visibility.Hidden;
+                        MainWindow.Instance.RegionAreaGrid.Visibility = Visibility.Hidden;
+                        MainWindow.Instance.LogAreaGrid.Visibility = Visibility.Visible;
+                    });
+                    ////读取 Python 脚本的输出
+                    //string output = process.StandardOutput.ReadToEnd();
+                    //process.WaitForExit();
+                    //Console.WriteLine($"Output from Python script: {output}");
+                    //string ax = "去字幕处理完成";
+                    //if (output.Contains(ax))
+                    //{
+                    //    var content = new NotificationContent
+                    //    {
+                    //        Title = "字幕已删除",
+                    //        Message =
+                    //            "视频路径为\n"
+                    //            + vpath,
+                    //        Type = NotificationType.Success,
+                    //    };
+                    //    AppManager.Instance._notificationManager.Show(
+                    //        content,
+                    //        onClick: () => Process.Start("PotPlayerMini64.exe", vpath)
+                    //    );
+                    //}
+                    //else if (output.Contains("Error"))
+                    //{
+                    //    AppManager.Instance._notificationManager.Show("删除字幕异常：\n" + output);
+                    //    return;
+                    //}
                 }
                 AppManager.Instance.MainBackground = MainBackground;
                 AppManager.Instance.WindowBackground = WindowBackground;
                 AppManager.Instance.BorderBrush = BorderBrush;
             }).Start();
+        }
+        private string tempFilePath = null;
+        private void p_ErrorDataReceived(object sender, DataReceivedEventArgs e)
+        {
+            //Console.WriteLine("Error" + e.Data + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"));
+        }
+
+        private void p_OutputDataReceived(object sender, DataReceivedEventArgs e)
+        {
+            string msg = e.Data;
+            if (msg != null)
+            {
+                if (msg.Contains("耗时"))
+                {
+                    //结束
+                    System.Windows.Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        MainWindow.Instance.LogViewerUI.WriteLine(msg, StringStyleEnum.errorText);
+                        MainWindow.Instance.ActionAreaGrid.Visibility = Visibility.Visible;
+                        MainWindow.Instance.RegionAreaGrid.Visibility = Visibility.Visible;
+                        MainWindow.Instance.LogAreaGrid.Visibility = Visibility.Hidden;
+                        var content = new NotificationContent
+                        {
+                            Title = "字幕已删除",
+                            Message =
+                                "视频路径为\n"
+                                + tempFilePath,
+                            Type = NotificationType.Success,
+                        };
+                        AppManager.Instance._notificationManager.Show(
+                            content,
+                            onClick: () => Process.Start("PotPlayerMini64.exe", tempFilePath)
+                        );
+                    });
+                }
+                else
+                {
+                    System.Windows.Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        MainWindow.Instance.LogViewerUI.WriteLine(msg, StringStyleEnum.errorText);
+                    });
+                }
+            }
+            else { }
+        }
+
+        private void p_Exited(object sender, EventArgs e)
+        {
+            //Console.WriteLine("Exit!" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"));
         }
 
         public ICommand RemoveSubtitleCommand =>
