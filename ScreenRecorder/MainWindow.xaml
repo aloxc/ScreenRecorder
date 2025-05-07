@@ -1109,7 +1109,7 @@
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
-                                            <RowDefinition Height="100" />
+                                            <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
                                             <RowDefinition Height="25" />
@@ -1230,6 +1230,18 @@
                                             TextAlignment="Left"
                                             TextWrapping="Wrap">可拖入.mp4文件到窗体中,拖入后会自动去除视频的背景音乐
                                             </TextBlock>
+                                        <TextBlock
+                                            Grid.Row="8"
+                                            Grid.ColumnSpan="2"
+                                            Margin="5,5,0,0"
+                                            HorizontalAlignment="Left"
+                                            xml:space="preserve"
+                                            FontWeight="Bold"
+                                            Foreground="Red"
+                                            LineHeight="20"
+                                            TextAlignment="Left"
+                                            TextWrapping="Wrap">按住Alt拖入.mp4文件到窗体中,会自动去除视频的字幕或者水印
+                                        </TextBlock>
                                     </Grid>
                                 </Border>
 

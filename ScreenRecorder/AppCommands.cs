@@ -89,7 +89,7 @@ namespace ScreenRecorder
             ?? (
                 _OpenRemoveSubtitleCommand = new RelayCommand<object>(o =>
                 {
-                    RemoveSubtitleWindow.ShowInstance();
+                    RemoveSubtitleWindow.ShowInstance(o as string);
                 })
             );
 

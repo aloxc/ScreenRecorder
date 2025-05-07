@@ -98,16 +98,37 @@ namespace ScreenRecorder
             }
             else
             {
-                e.Effects = DragDropEffects.None;
+                Dispatcher.Invoke(() =>
+                {
+                    AppManager.Instance._notificationManager.Show(
+                        $"只允许拖入文件,不支持文件夹！"
+                    );
+                });
+                return;
             }
             e.Handled = true;
         }
 
         private void Mp4File_Drop(object sender, DragEventArgs e)
         {
-            if (e.Data.GetData(DataFormats.FileDrop) is string[] filePaths)
+            bool isAltPressed = (e.KeyStates & DragDropKeyStates.AltKey) == DragDropKeyStates.AltKey;
+            string[] filePaths = e.Data.GetData(DataFormats.FileDrop) as string[];
+            filePaths = filePaths.Where(x => x.EndsWith(".mp4")).ToArray();
+            if (isAltPressed)
             {
-                // 处理所有拖入的文件
+                if (filePaths.Length != 1)
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        AppManager.Instance._notificationManager.Show(
+                            $"只支持单文件移除字幕！"
+                        );
+                    });
+                }
+                AppCommands.Instance.OpenRemoveSubtitleCommand.ExecuteIfCan(filePaths[0]);
+            }
+            else
+            {
                 foreach (var filePath in filePaths)
                 {
                     // 示例：仅处理图片文件
