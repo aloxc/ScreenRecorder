@@ -111,7 +111,7 @@ namespace ScreenRecorder
 
         private void Mp4File_Drop(object sender, DragEventArgs e)
         {
-            bool isAltPressed = (e.KeyStates & DragDropKeyStates.AltKey) == DragDropKeyStates.AltKey;
+            bool isAltPressed = (e.KeyStates & DragDropKeyStates.ShiftKey) == DragDropKeyStates.ShiftKey;
             string[] filePaths = e.Data.GetData(DataFormats.FileDrop) as string[];
             filePaths = filePaths.Where(x => x.EndsWith(".mp4")).ToArray();
             if (isAltPressed)

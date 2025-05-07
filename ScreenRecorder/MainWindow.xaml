@@ -1240,7 +1240,7 @@
                                             Foreground="Red"
                                             LineHeight="20"
                                             TextAlignment="Left"
-                                            TextWrapping="Wrap">按住Alt拖入.mp4文件到窗体中,会自动去除视频的字幕或者水印
+                                            TextWrapping="Wrap">按住Shift拖入.mp4文件到窗体中,会自动去除视频的字幕或者水印
                                         </TextBlock>
                                     </Grid>
                                 </Border>
