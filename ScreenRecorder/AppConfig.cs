@@ -8,8 +8,6 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 using ScreenRecorder.Config;
-using ScreenRecorder.Properties;
-using ScreenRecorder.Regionor;
 
 namespace ScreenRecorder
 {

@@ -8,7 +8,6 @@ using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.VisualBasic.FileIO;
 using Notifications.Wpf;
@@ -19,7 +18,6 @@ using ScreenRecorder.Notifications;
 using ScreenRecorder.Regionor;
 using ScreenRecorder.RemoveSubtitle;
 using ScreenRecorder.Rename;
-using SharpDX.DXGI;
 using mb = System.Windows.Media.Brush;
 using mbs = System.Windows.Media.Brushes;
 
